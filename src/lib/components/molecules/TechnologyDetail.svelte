@@ -1,6 +1,4 @@
-<script>
-  import Button from '$lib/components/atoms/Button.svelte';
-  
+<script>  
   let { technology } = $props();
   let imageOrientation = $state('');
 
