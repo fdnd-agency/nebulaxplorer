@@ -53,6 +53,36 @@
         padding-top: 15rem;
         margin-bottom: var(--spacing-xl)
     }
+
+    /* https://www.youtube.com/watch?v=LuiDzpHH35E */
+    .breadcrumbs {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        list-style: none;
+        padding: 0;
+        margin-bottom: var(--spacing-lg);
+
+        a {
+            color: var(--color-neutral-light);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+            
+        }
+    }
+    .breadcrumbs li:not(:last-child)::after {
+        content: ">";
+        margin-left: var(--spacing-sm);
+        color: var(--color-neutral-light);
+    }
+
+    .breadcrumbs li.active {
+        color: var(--color-accent-dark);
+    }
+
     .landscape {
         p {
             max-width: 900px;
