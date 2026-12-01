@@ -3,6 +3,10 @@ import { createSelectionHighlight } from './SelectionHighlight.js'
 import { computeRenderableBounds, getVisibleBox } from '../bounds.js'
 import { getFitDistance } from '../camera.js'
 import { getObjectPath, normalizeCadName } from '../cadNames.js'
+import {
+	componentMeshNames,
+	getComponentFromPath,
+} from './satelliteComponents.js'
 import { mapMaterials } from '../materials.js'
 import { createModelLoader } from '../modelLoader.js'
 import { findAncestor } from '../objectTree.js'
@@ -18,53 +22,6 @@ const instrumentModelUrl = new URL(
 ).href
 const satelliteName = 'NebulaSatellite'
 const instrumentName = 'InstrumentAssembly'
-
-// Which CAD nodes belong to each component. These are node names from the
-// STEP assembly as they arrive in the GLB (see cadNames.js for how they are
-// normalised); a name also matches its numbered instances (`_1`, `_2`, ...).
-// After a new STEP export, check these names: `npm run verify:satellite`
-// (scripts/verify/models.mjs) fails when a component loses its parts.
-const componentMeshNames = {
-	xrayInstrument: [
-		'Instrument19-6_C',
-		'InstrumentHexa_B',
-		'Concentrator_Sunshields',
-		'Concentrator_Sunshades',
-		'Instrument_Electronics_Module',
-	],
-	starTrackerModule: [
-		'ST-16RT2-LRB',
-		'StarTracker_Mounting',
-		'StarTracker_BracketPlate_C4',
-		'StarTracker_Cap_C4',
-		'Mounting_Bracket_1(STBT)',
-	],
-	dawn4UCubeDrive: [
-		'PropulsionModule',
-		'PropulsionModule_Box_SD5_1',
-		'PropulsionModule_FuelTank_SD5_1',
-		'PropulsionModule_OxidizerTank_SD5_1',
-		'PropulsionModule_MountingPlate_SD5_1',
-	],
-	sBandAntenna: [
-		'S-Band_PatchAntenna_ISISpace',
-		'S-BandQuadPatchAntenna',
-		'S-Band_Diplexer',
-	],
-	sunSensor: ['SunSensor_Bison64'],
-	magnetorquers: ['MagnetoTorquer_MT10-2-H'],
-	solarPanel: [
-		'Solar Panels_step',
-		'Solar Panels',
-		'Deployed 910x570 Sparkwing',
-		'SARA_',
-		'SARA_Mounting_SolarArray',
-		'SARA-v02.01.00.001_CASING_REV00_stp_1',
-	],
-}
-const componentPaths = Object.entries(componentMeshNames).map(
-	([component, names]) => [component, names.map(normalizeCadName)],
-)
 
 export const satelliteComponents = Object.keys(componentMeshNames)
 
@@ -117,6 +74,7 @@ let instrumentRoot = null
 let instrumentLoadPromise = null
 let currentView = 'satellite'
 let satelliteHighlight = null
+let highlightShown = false
 
 export function loadSatellite(scene, { onLoad, onError } = {}) {
 	loadModel(satelliteModelUrl, satelliteName)
@@ -216,6 +174,7 @@ export function setView(viewName) {
 	if (satelliteRoot) {
 		satelliteRoot.visible = currentView !== 'instrument'
 		setSatelliteInterior(currentView === 'interior')
+		updateInsideParts()
 	}
 	if (instrumentRoot) instrumentRoot.visible = currentView === 'instrument'
 
@@ -251,7 +210,11 @@ export function getSelectableComponentMeshes() {
 }
 
 export function highlightComponent(component) {
-	satelliteHighlight?.apply(componentMeshes.get(component) ?? [])
+	const meshes = componentMeshes.get(component) ?? []
+
+	highlightShown = meshes.length > 0
+	satelliteHighlight?.apply(meshes)
+	if (satelliteRoot) updateInsideParts()
 }
 
 export function previewComponent(component) {
@@ -353,21 +316,12 @@ function freezeMatrices(root) {
 }
 
 function registerMeshComponent(mesh) {
-	const objectPath = getObjectPath(mesh)
-	const match = componentPaths.find(([, paths]) =>
-		matchesComponentPath(objectPath, paths),
-	)
+	const component = getComponentFromPath(getObjectPath(mesh))
 
-	if (!match) return
+	if (!component) return
 
-	meshComponents.set(mesh, match[0])
-	getOrCreate(componentMeshes, match[0], () => []).push(mesh)
-}
-
-function matchesComponentPath(objectPath, paths) {
-	const tokens = objectPath.split(' ')
-
-	return paths.some((path) => tokens.some((token) => token.startsWith(path)))
+	meshComponents.set(mesh, component)
+	getOrCreate(componentMeshes, component, () => []).push(mesh)
 }
 
 // The X-ray cutaway hides the outer panels and the instrument's housing
@@ -383,6 +337,14 @@ function setSatelliteInterior(interior) {
 			delete object.userData.wasHiddenByInterior
 		}
 	})
+}
+
+// Performance: the parts inside the satellite (CadInstances.js) are only drawn
+// when you can see them: in the interior view, or when a selection turns the
+// other parts into see-through ghosts
+function updateInsideParts() {
+	satelliteRoot.userData.showInside =
+		currentView === 'interior' || highlightShown
 }
 
 function isOuterPart(mesh) {

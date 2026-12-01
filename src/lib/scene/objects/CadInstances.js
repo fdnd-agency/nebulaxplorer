@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { toFloat32Array } from '../geometry.js'
-import { isVisibleWithin } from '../objectTree.js'
+import { findAncestor, isVisibleWithin } from '../objectTree.js'
 import { getOrCreate } from '../../utils/getOrCreate.js'
 
 // Performance: the CAD model has about 1800 separate meshes, which would be
@@ -10,6 +10,11 @@ import { getOrCreate } from '../../utils/getOrCreate.js'
 // material and component, which gives about 150 draw calls. The original meshes
 // stay (hidden) for picking and highlights; `sync` keeps the batches in step
 // with what is visible and highlighted.
+//
+// Parts that can't be seen from outside are marked `insideOnly` in the model
+// (scripts/mark-inside-parts.mjs). They get their own batches, which are only
+// drawn when the model's `userData.showInside` is on: in the interior view or
+// while the other parts are see-through ghosts.
 
 // Groups with this many meshes or fewer are merged instead of instanced
 const largestMergedGroup = 8
@@ -72,11 +77,13 @@ function collectSources(root, getComponent) {
 		// Mirrored meshes and meshes with several materials stay as they are
 		if (matrix.determinant() <= 0 || Array.isArray(mesh.material)) return
 
-		const key = `${mesh.geometry.uuid}/${mesh.material.uuid}/${getComponent(mesh) ?? 'other'}`
+		const insideOnly = Boolean(findAncestor(mesh, isInsideOnly, root))
+		const key = `${mesh.geometry.uuid}/${mesh.material.uuid}/${getComponent(mesh) ?? 'other'}/${insideOnly}`
 		const entry = {
 			mesh,
 			matrix,
 			mask: mesh.layers.mask,
+			insideOnly,
 			visible: undefined,
 		}
 
@@ -85,6 +92,10 @@ function collectSources(root, getComponent) {
 	})
 
 	return { groups, sources }
+}
+
+function isInsideOnly(object) {
+	return object.userData.insideOnly === true
 }
 
 function getInverseWorldMatrix(object) {
@@ -103,7 +114,7 @@ function createBatches(groups, getComponent) {
 		if (isMergeable(entries, getComponent))
 			getOrCreate(
 				merged,
-				getMergeKey(entries[0].mesh, getComponent),
+				getMergeKey(entries[0], getComponent),
 				() => [],
 			).push(...entries)
 		else instanced.push(createInstancedBatch(entries))
@@ -127,7 +138,7 @@ function isMergeable(entries, getComponent) {
 	)
 }
 
-function getMergeKey(mesh, getComponent) {
+function getMergeKey({ mesh, insideOnly }, getComponent) {
 	const attributes = Object.entries(mesh.geometry.attributes)
 		.map(
 			([name, attribute]) =>
@@ -136,7 +147,7 @@ function getMergeKey(mesh, getComponent) {
 		.sort()
 		.join(',')
 
-	return `${mesh.material.uuid}/${getComponent(mesh) ?? 'other'}/${Boolean(mesh.geometry.index)}/${attributes}`
+	return `${mesh.material.uuid}/${getComponent(mesh) ?? 'other'}/${Boolean(mesh.geometry.index)}/${insideOnly}/${attributes}`
 }
 
 function createInstancedBatch(entries) {
@@ -224,7 +235,7 @@ function updateVisibility(entries, root) {
 	let changed = false
 
 	for (const entry of entries) {
-		const visible = isVisibleWithin(entry.mesh, root)
+		const visible = isDrawn(entry, root)
 
 		if (entry.visible !== visible) {
 			entry.visible = visible
@@ -233,6 +244,13 @@ function updateVisibility(entries, root) {
 	}
 
 	return changed
+}
+
+function isDrawn(entry, root) {
+	return (
+		isVisibleWithin(entry.mesh, root) &&
+		(!entry.insideOnly || root.userData.showInside === true)
+	)
 }
 
 function updateInstances(mesh, visibleEntries) {

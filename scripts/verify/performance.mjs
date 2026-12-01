@@ -90,7 +90,16 @@ function renderTriangles(model) {
 		0,
 	)
 }
-assert.equal(renderTriangles(root), sum(originals))
+// The outside view skips the parts that are only visible inside
+const isInsideOnly = (mesh) => {
+	for (let node = mesh; node && node !== root; node = node.parent)
+		if (node.userData.insideOnly) return true
+	return false
+}
+const outsideTriangles = sum(originals.filter((mesh) => !isInsideOnly(mesh)))
+assert(originals.some(isInsideOnly))
+assert(outsideTriangles < sum(originals) * 0.8)
+assert.equal(renderTriangles(root), outsideTriangles)
 const fullCalls = renderMeshes(root).length
 assert(fullCalls < originals.length * 0.2)
 showSatelliteInterior()
@@ -129,7 +138,14 @@ assert(ray.intersectObject(sensor, false).some((hit) => hit.object === sensor))
 highlightComponent(null)
 showSatellite()
 instances.sync()
+assert.equal(renderTriangles(root), outsideTriangles)
+// A selection turns the rest into see-through ghosts, so the inside is drawn
+highlightComponent('starTrackerModule')
+instances.sync()
 assert.equal(renderTriangles(root), sum(originals))
+highlightComponent(null)
+instances.sync()
+assert.equal(renderTriangles(root), outsideTriangles)
 for (const mesh of originals)
 	assert.equal(mesh.material, savedMaterials.get(mesh))
 instances.dispose()
@@ -243,6 +259,7 @@ console.log(
 	JSON.stringify({
 		sourceTriangles: sum(sourceMeshes),
 		viewerTriangles: sum(originals),
+		outsideTriangles,
 		satelliteCalls: fullCalls,
 		instrumentCalls,
 		sourceColors: colors(originals).size,
