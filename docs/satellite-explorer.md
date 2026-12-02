@@ -108,7 +108,7 @@ Only confirmed texts from SRON are used; an item without a confirmed description
 
 ## A new STEP file
 
-The viewer loads `src/lib/assets/models/satellite/Satellite.viewer.glb` (and `instrument/Instrument.viewer.glb` for the detailed instrument). It is made from a STEP export in two steps.
+The viewer loads `src/lib/assets/models/satellite/Satellite.viewer.glb` (and `instrument/Instrument.viewer.glb` for the detailed instrument). It is made from a STEP export in three steps.
 
 1. **STEP to GLB with the CAD colours.** This needs Python 3.12 with OpenCascade (`pip install cadquery-ocp`):
 
@@ -122,14 +122,20 @@ The viewer loads `src/lib/assets/models/satellite/Satellite.viewer.glb` (and `in
 
    ```sh
    npm install --no-save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions
-   node scripts/optimize-model.mjs src/lib/assets/models/source/Satellite.source-colors.glb src/lib/assets/models/satellite/Satellite.viewer.glb 0.3 0.002
+   node scripts/optimize-model.mjs src/lib/assets/models/source/Satellite.source-colors.glb src/lib/assets/models/satellite/Satellite.viewer.glb 0.25
    ```
 
-   The numbers are the share of triangles kept (`0.3`) and the allowed error (`0.002`).
+   The number is the largest error in millimetres (`0.25`), measured at the real size of each part in the satellite. Small parts like screws and washers lose the detail you can't see, large surfaces stay sharp. A larger number gives a lighter model; check the close-ups when you change it.
+
+3. **Mark the parts inside.** This renders the model in Chrome from 600 sides and marks every part that never shows a pixel as `insideOnly`. The outside view skips those parts, the interior view and a selection (where the rest turns see-through) still draw them. It takes a few minutes and uses the Chrome of Playwright (`npx playwright install chromium` once).
+
+   ```sh
+   node scripts/mark-inside-parts.mjs src/lib/assets/models/satellite/Satellite.viewer.glb
+   ```
 
 **Then check the CAD names.**
-- The explorer finds components by the names of CAD nodes (`componentMeshNames` and `satelliteInteriorHideNames` in `Satellite.js`; names are lowercased, and spaces, colons, dots and dashes become `_`).
-- Run `npm run verify:satellite`. `scripts/verify/models.mjs` checks that every component still has its parts and that the cutaway hides the outer panels. When a name changed in the new export, it fails with the component's name; update the name in `Satellite.js` and in that check.
+- The explorer finds components by the names of CAD nodes (`componentMeshNames` in `satelliteComponents.js` and `interiorHidePaths` in `Satellite.js`; names are lowercased, and spaces, colons, dots and dashes become `_`).
+- Run `npm run verify:satellite`. `scripts/verify/models.mjs` checks that every component still has its parts and that the cutaway hides the outer panels. When a name changed in the new export, it fails with the component's name; update the name in `satelliteComponents.js` (or `Satellite.js` for the cutaway) and in that check.
 - Then click every component in the 3D view and use **Outer panels** to check the cutaway.
 
 When the model changes, also render the images for the page without JavaScript again (next section).
@@ -174,7 +180,7 @@ No 3D model is downloaded. More in [`responsive-design.md`](responsive-design.md
 | What is shown per item, camera framing, slow turn | `src/lib/scene/explorerScene.js` |
 | Camera flights | `src/lib/scene/updateCamera.js`, `src/lib/scene/camera.js` |
 | Highlight of the selection | `src/lib/scene/objects/SelectionHighlight.js` |
-| Performance (draw calls, simplified meshes, quality steps) | `src/lib/scene/objects/CadInstances.js`, `objects/MotionDetail.js`, `renderQuality.js` |
+| Performance (draw calls, parts inside, simplified meshes, quality steps) | `src/lib/scene/objects/CadInstances.js`, `objects/MotionDetail.js`, `renderQuality.js`, `scripts/optimize-model.mjs`, `scripts/mark-inside-parts.mjs` |
 | The link between page and 3D scene | `src/lib/scene/viewerController.js` |
 | Shared helpers of the 3D code | `src/lib/scene/cadNames.js` (CAD names), `bounds.js` (sizes of models), `objectTree.js` (parents, visibility), `geometry.js`, `materials.js`, `modelLoader.js` |
 | Visitor settings (reduced motion, data saver) and small helpers | `src/lib/utils/preferences.js`, `src/lib/utils/getOrCreate.js` |

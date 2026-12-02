@@ -29,7 +29,7 @@ const interfaceCopy = {
 			'Interactive 3D model of the NEBULA Xplorer satellite. Use the satellite explorer for the same information.',
 		posterText:
 			'Data saver is on, so the 3D model is not loaded automatically. All information is available in the explorer.',
-		loadModel: 'Load 3D model (about 5.5 MB)',
+		loadModel: 'Load 3D model (about 3.9 MB)',
 		itemsInside: ' items inside',
 		missionCredit: 'A student-driven mission in collaboration with',
 		onSpacecraft: 'On the spacecraft',
@@ -75,7 +75,7 @@ const interfaceCopy = {
 			'Interactief 3D-model van de NEBULA Xplorer-satelliet. Gebruik de satellietverkenner voor dezelfde informatie.',
 		posterText:
 			'Databesparing staat aan, dus het 3D-model wordt niet automatisch geladen. Alle informatie staat in de verkenner.',
-		loadModel: '3D-model laden (ca. 5,5 MB)',
+		loadModel: '3D-model laden (ca. 3,9 MB)',
 		itemsInside: ' onderdelen binnenin',
 		missionCredit: 'Een studentenmissie in samenwerking met',
 		onSpacecraft: 'Op de satelliet',
