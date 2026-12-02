@@ -1,4 +1,5 @@
 <script>
+	import { tick } from 'svelte'
 	import { Button, Heading, Paragraph } from '$lib/components/atoms'
 	import { ExplorerCredits, ExplorerHero } from '$lib/components/molecules'
 	import { ExplorerBar, ExplorerNode } from '$lib/components/organisms'
@@ -82,12 +83,13 @@
 				explorer.toggleSelectedItem()
 				return
 			}
+			const fromPath = Boolean(link.closest('.explorer-breadcrumb'))
+			const keyboard = event.detail === 0
 			explorer.navigate(id, {
-				source: link.closest('.explorer-breadcrumb')
-					? 'breadcrumb'
-					: 'list',
-				keyboard: event.detail === 0,
+				source: fromPath ? 'breadcrumb' : 'list',
+				keyboard,
 			})
+			if (fromPath && keyboard) focusCurrentPathItem()
 			return
 		}
 		if (
@@ -96,6 +98,15 @@
 			!event.target.closest('a, button')
 		)
 			explorer.setSheetState(SHEET_STATES.EXPANDED)
+	}
+
+	// A link in the path turns into the current item once it is followed, so
+	// keyboard focus moves to that current item instead of getting lost
+	async function focusCurrentPathItem() {
+		await tick()
+		document
+			.querySelector('.explorer-breadcrumb [aria-current]')
+			?.focus({ preventScroll: true })
 	}
 
 	function previewFromEvent(event) {
