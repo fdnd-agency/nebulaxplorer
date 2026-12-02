@@ -127,15 +127,15 @@ The viewer loads `src/lib/assets/models/satellite/Satellite.viewer.glb` (and `in
 
    The number is the largest error in millimetres (`0.25`), measured at the real size of each part in the satellite. Small parts like screws and washers lose the detail you can't see, large surfaces stay sharp. A larger number gives a lighter model; check the close-ups when you change it.
 
-3. **Mark the parts inside.** This renders the model in Chrome from 600 sides and marks every part that never shows a pixel as `insideOnly`. The outside view skips those parts, the interior view and a selection (where the rest turns see-through) still draw them. It takes a few minutes.
+3. **Mark the parts inside.** This renders the model in Chrome from 600 sides and marks every part that never shows a pixel as `insideOnly`. The outside view skips those parts, the interior view and a selection (where the rest turns see-through) still draw them. It takes a few minutes and uses the Chrome of Playwright (`npx playwright install chromium` once).
 
    ```sh
    node scripts/mark-inside-parts.mjs src/lib/assets/models/satellite/Satellite.viewer.glb
    ```
 
 **Then check the CAD names.**
-- The explorer finds components by the names of CAD nodes (`componentPaths` and `interiorHidePaths` in `Satellite.js`; names are lowercased, and spaces, colons, dots and dashes become `_`).
-- Run `npm run verify:satellite`. `scripts/verify/models.mjs` checks that every component still has its parts and that the cutaway hides the outer panels. When a name changed in the new export, it fails with the component's name; update the name in `Satellite.js` and in that check.
+- The explorer finds components by the names of CAD nodes (`componentMeshNames` in `satelliteComponents.js` and `interiorHidePaths` in `Satellite.js`; names are lowercased, and spaces, colons, dots and dashes become `_`).
+- Run `npm run verify:satellite`. `scripts/verify/models.mjs` checks that every component still has its parts and that the cutaway hides the outer panels. When a name changed in the new export, it fails with the component's name; update the name in `satelliteComponents.js` (or `Satellite.js` for the cutaway) and in that check.
 - Then click every component in the 3D view and use **Outer panels** to check the cutaway.
 
 When the model changes, also render the images for the page without JavaScript again (next section).
