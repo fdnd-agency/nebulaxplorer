@@ -60,47 +60,45 @@
 		id="{id}-content"
 		inert={state.enhanced && !expanded}
 	>
-		<div class="explorer-node-content">
-			{#if exhibit}
-				<Link
-					href={backHref}
-					text={text(depth === 1 ? 'allComponents' : 'allParts')}
-					size="sm"
-					color="var(--explorer-text)"
-					classes="explorer-back"
+		{#if exhibit}
+			<Link
+				href={backHref}
+				text={text(depth === 1 ? 'allComponents' : 'allParts')}
+				size="sm"
+				color="var(--explorer-text)"
+				classes="explorer-back"
+			/>
+			<ComponentViews {item} {scope} />
+		{:else if catalogue && item.map}
+			<InstrumentMap map={item.map} parts={children} />
+		{:else if catalogue && image}
+			<figure
+				class="explorer-node-figure"
+				class:is-schematic={image.schematic}
+			>
+				<ComponentImage
+					{image}
+					sizes="(min-width: 1100px) 300px, 40vw"
 				/>
-				<ComponentViews {item} {scope} />
-			{:else if catalogue && item.map}
-				<InstrumentMap map={item.map} parts={children} />
-			{:else if catalogue && image}
-				<figure
-					class="explorer-node-figure"
-					class:is-schematic={image.schematic}
-				>
-					<ComponentImage
-						{image}
-						sizes="(min-width: 1100px) 300px, 40vw"
+				{#if image.schematic}
+					<figcaption>{text('schematic')}</figcaption>
+				{/if}
+			</figure>
+		{/if}
+		<ExplorerItemContent {blocks} enhanced={state.enhanced} />
+		{#if children.length}
+			<ol class="explorer-tree">
+				{#each children as child, index (child.id)}
+					<ExplorerNode
+						item={child}
+						depth={depth + 1}
+						number={String(index + 1).padStart(2, '0')}
+						{explorer}
+						parentId={id}
 					/>
-					{#if image.schematic}
-						<figcaption>{text('schematic')}</figcaption>
-					{/if}
-				</figure>
-			{/if}
-			<ExplorerItemContent {blocks} enhanced={state.enhanced} />
-			{#if children.length}
-				<ol class="explorer-tree">
-					{#each children as child, index (child.id)}
-						<ExplorerNode
-							item={child}
-							depth={depth + 1}
-							number={String(index + 1).padStart(2, '0')}
-							{explorer}
-							parentId={id}
-						/>
-					{/each}
-				</ol>
-			{/if}
-		</div>
+				{/each}
+			</ol>
+		{/if}
 	</div>
 {/snippet}
 
@@ -162,6 +160,18 @@
 	   the level in the list (1 = the seven main components). */
 	.explorer-node {
 		position: relative;
+
+		/* With the 3D view a row opens and closes with an animation: the
+		   heading is the first grid row, the body the second */
+		:global(.js-enhanced) & {
+			display: grid;
+			grid-template-rows: auto 0fr;
+			transition: grid-template-rows 260ms var(--ease);
+		}
+
+		:global(.js-enhanced) &.is-expanded {
+			grid-template-rows: auto 1fr;
+		}
 
 		/* Earlier anchors (aliases) take no room */
 		> span[id] {
@@ -281,21 +291,6 @@
 		line-height: var(--line-height-normal);
 	}
 
-	.explorer-node-content {
-		:global(.js-enhanced) & {
-			padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-sm)
-				2.5rem;
-
-			@container explorer (width >= 520px) {
-				padding-left: var(--spacing-xl);
-			}
-		}
-
-		:global(.js-enhanced) .explorer-node:not([data-depth='1']) > * > & {
-			padding-left: 2rem;
-		}
-	}
-
 	/* The parts of an item */
 	.explorer-tree {
 		margin: 0;
@@ -313,7 +308,7 @@
 		}
 
 		/* The parts list of the X-ray instrument in its exhibit */
-		.is-exhibit .explorer-node-content > & {
+		.is-exhibit .explorer-node-body > & {
 			margin-top: var(--spacing-xl);
 			border-top: 1px solid var(--explorer-line);
 		}
@@ -323,24 +318,27 @@
 		}
 	}
 
-	/* With the 3D view a row opens and closes with an animation */
+	/* The text and parts of an item. With the 3D view it is the second grid
+	   row of the item: closed only its padding is left (min-height: 0) */
 	.explorer-node-body {
 		:global(.js-enhanced) & {
-			display: grid;
-			grid-template-rows: 0fr;
+			min-height: 0;
+			overflow: hidden;
+			padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-sm)
+				2.5rem;
 			opacity: 0;
-			transition:
-				grid-template-rows 260ms var(--ease),
-				opacity 200ms var(--ease);
+			transition: opacity 200ms var(--ease);
 
-			> .explorer-node-content {
-				min-height: 0;
-				overflow: hidden;
+			@container explorer (width >= 520px) {
+				padding-left: var(--spacing-xl);
 			}
 		}
 
+		:global(.js-enhanced) .explorer-node:not([data-depth='1']) > & {
+			padding-left: 2rem;
+		}
+
 		.is-expanded > & {
-			grid-template-rows: 1fr;
 			opacity: 1;
 		}
 	}
@@ -568,20 +566,17 @@
 			column-gap: var(--spacing-xl);
 
 			> .explorer-node-heading,
-			> .explorer-node-body > .explorer-node-content > * {
+			> .explorer-node-body > * {
 				grid-column: 2;
 			}
 
-			> .explorer-node-body
-				> .explorer-node-content
-				> .explorer-node-figure {
+			> .explorer-node-body > .explorer-node-figure {
 				grid-column: 1;
 				grid-row: 1 / span 4;
 			}
 		}
 
-		> .explorer-node-body,
-		> .explorer-node-body > .explorer-node-content {
+		> .explorer-node-body {
 			display: contents;
 		}
 
@@ -617,10 +612,7 @@
 			text-transform: uppercase;
 		}
 
-		.explorer-disclosure
-			> .explorer-node-body
-			> .explorer-node-content
-			> & {
+		.explorer-disclosure > .explorer-node-body > & {
 			max-width: 720px;
 			margin: var(--spacing-sm) 0 var(--spacing-lg);
 		}
