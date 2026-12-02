@@ -56,7 +56,7 @@
 
 	// --- Cursor interaction settings ---
 	const reach = 0.5;
-	const strength = 0.7;
+	const strength = 1;
 
 	const raycaster = new THREE.Raycaster();
 	const globeShape = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1);
