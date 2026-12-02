@@ -113,6 +113,7 @@
 	}
 
 	.explorer-breadcrumb-more {
+		min-width: 1.5rem;
 		padding: 0.125rem 2px;
 		border: 0;
 		color: inherit;
