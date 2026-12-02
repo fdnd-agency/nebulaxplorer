@@ -1,11 +1,11 @@
 <script>
 	import { T, useTask } from '@threlte/core';
 	import * as THREE from 'three';
+	import gsap from 'gsap'; // NEW
 
 	let { dragX = 0, dragY = 0, pointer = null } = $props();
 
-
-	// --- Build the particle positions (same as step 2) ---
+	// --- Build the particle positions ---
 	const count = 2500;
 	const positions = new Float32Array(count * 3);
 	const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -20,69 +20,97 @@
 		positions[i * 3 + 2] = Math.sin(angle) * radius;
 	}
 
-    	const original = positions.slice(); // a copy of the perfect sphere that we never change
+	const original = positions.slice();
+
+	// NEW: a random "exploded" position for every particle
+	const scattered = new Float32Array(count * 3);
+
+	for (let i = 0; i < count * 3; i += 3) {
+		const distance = 1.5 + Math.random() * 2; // how far out this particle flies
+		scattered[i] = original[i] * distance + (Math.random() - 0.5);
+		scattered[i + 1] = original[i + 1] * distance + (Math.random() - 0.5);
+		scattered[i + 2] = original[i + 2] * distance + (Math.random() - 0.5);
+	}
 
 	const geometry = new THREE.BufferGeometry();
 	geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-    	// --- References to Three.js objects (filled in by bind:ref) ---
+	// --- References to Three.js objects ---
 	let camera = $state();
 	let points = $state();
 
 	// --- Cursor interaction settings ---
-	const reach = 0.5; // how far from the cursor particles are affected
-	const strength = 0.7; // how far they get pushed out (0.3 = 30%)
+	const reach = 0.5;
+	const strength = 0.7;
 
 	const raycaster = new THREE.Raycaster();
 	const globeShape = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1);
 	const hit = new THREE.Vector3();
 
+	// --- NEW: Explosion (GSAP animates explosion.amount, useTask uses it) ---
+	const explosion = { amount: 0 }; // 0 = sphere, 1 = fully exploded
+	let timeline;
+
+	export function explode() {
+		if (timeline?.isActive()) return; // ignore clicks while it's already playing
+
+		timeline = gsap.timeline();
+		timeline.to(explosion, { amount: 1, duration: 1.2, ease: 'power3.out' });
+		timeline.to(explosion, { amount: 0, duration: 1.6, ease: 'power2.inOut', delay: 0.5 });
+	}
+
 	// --- Rotation ---
-	const speed = 0.3; // radians per second
+	const speed = 0.2;
 	let rotationY = $state(0);
 
 	useTask((delta) => {
 		rotationY += delta * speed;
 
-		// 1. Find where the cursor's "laser" hits the globe
+		// 1. Find where the cursor hits the globe
 		let hasHit = false;
 
 		if (pointer && camera && points) {
 			raycaster.setFromCamera(pointer, camera);
 
 			if (raycaster.ray.intersectSphere(globeShape, hit)) {
-				points.updateMatrixWorld(); // make sure the globe's latest rotation is used
-				points.worldToLocal(hit); // world space → globe's own space
+				points.updateMatrixWorld();
+				points.worldToLocal(hit);
 				hasHit = true;
 			}
 		}
 
 		// 2. Move every particle a step towards where it should be
+		const amount = explosion.amount; // NEW
+
 		for (let i = 0; i < count; i++) {
 			const ox = original[i * 3];
 			const oy = original[i * 3 + 1];
 			const oz = original[i * 3 + 2];
 
-			let scale = 1; // 1 = stay on the sphere
+			let scale = 1;
 
 			if (hasHit) {
 				const distance = Math.hypot(ox - hit.x, oy - hit.y, oz - hit.z);
 				if (distance < reach) {
-					scale = 1 + strength * (1 - distance / reach); // closer = pushed further
+					scale = 1 + strength * (1 - distance / reach);
 				}
 			}
 
-			positions[i * 3] += (ox * scale - positions[i * 3]) * 0.1;
-			positions[i * 3 + 1] += (oy * scale - positions[i * 3 + 1]) * 0.1;
-			positions[i * 3 + 2] += (oz * scale - positions[i * 3 + 2]) * 0.1;
+			// NEW: blend between "sphere (with cursor bump)" and "scattered"
+			const tx = ox * scale + (scattered[i * 3] - ox * scale) * amount;
+			const ty = oy * scale + (scattered[i * 3 + 1] - oy * scale) * amount;
+			const tz = oz * scale + (scattered[i * 3 + 2] - oz * scale) * amount;
+
+			positions[i * 3] += (tx - positions[i * 3]) * 0.1;
+			positions[i * 3 + 1] += (ty - positions[i * 3 + 1]) * 0.1;
+			positions[i * 3 + 2] += (tz - positions[i * 3 + 2]) * 0.1;
 		}
 
-		// 3. Tell Three.js to send the new positions to the GPU
 		geometry.attributes.position.needsUpdate = true;
 	});
 </script>
 
-<T.PerspectiveCamera makeDefault position={[0, 0, 4]} bind:ref={camera} />
+<T.PerspectiveCamera makeDefault position={[0, 0, 3]} bind:ref={camera} />
 
 <T.Points bind:ref={points} rotation.x={dragX} rotation.y={rotationY + dragY}>
 	<T is={geometry} />

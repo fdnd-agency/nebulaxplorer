@@ -2,25 +2,28 @@
 	import { Canvas } from '@threlte/core';
 	import Scene from './Scene.svelte';
 
-	const sensitivity = 0.001; // radians per pixel dragged
+	const sensitivity = 0.001;
 
-	let dragX = $state(0); // tilt (up/down)
-	let dragY = $state(0); // spin (left/right)
-	let pointer = $state(null); // NEW: cursor position from -1 to 1, or null when outside
+	let dragX = $state(0);
+	let dragY = $state(0);
+	let pointer = $state(null);
+
+	let scene; // NEW: reference to the Scene component, so we can call scene.explode()
 
 	let isDragging = false;
+	let dragDistance = 0; // NEW: how many pixels moved while held down
 	let lastX = 0;
 	let lastY = 0;
 
 	function onpointerdown(event) {
 		isDragging = true;
+		dragDistance = 0; // NEW
 		lastX = event.clientX;
 		lastY = event.clientY;
 		event.currentTarget.setPointerCapture(event.pointerId);
 	}
 
 	function onpointermove(event) {
-		// NEW: convert pixels to the -1...1 range the Raycaster needs
 		const box = event.currentTarget.getBoundingClientRect();
 		pointer = {
 			x: ((event.clientX - box.left) / box.width) * 2 - 1,
@@ -29,41 +32,58 @@
 
 		if (!isDragging) return;
 
-		dragY += (event.clientX - lastX) * sensitivity;
-		dragX += (event.clientY - lastY) * sensitivity;
+		const dx = event.clientX - lastX;
+		const dy = event.clientY - lastY;
+
+		dragY += dx * sensitivity;
+		dragX += dy * sensitivity;
 		dragX = Math.max(-1, Math.min(1, dragX));
+
+		dragDistance += Math.abs(dx) + Math.abs(dy); // NEW
 
 		lastX = event.clientX;
 		lastY = event.clientY;
 	}
 
 	function onpointerup() {
+		// NEW: barely moved? Then it was a click, not a drag
+		if (isDragging && dragDistance < 5) {
+			scene.explode();
+		}
 		isDragging = false;
 	}
 
-	// NEW: cursor left the box, so particles go back to normal
+	// NEW: separate from pointerup. A cancelled gesture should never explode.
+	function onpointercancel() {
+		isDragging = false;
+	}
+
 	function onpointerleave() {
 		pointer = null;
 	}
-
 </script>
 
 <svelte:head>
 	<title>Creative Coding Spike 1 | Isaac</title>
 </svelte:head>
 
+
 <div
 	class="scene"
 	{onpointerdown}
 	{onpointermove}
 	{onpointerup}
+	{onpointercancel}
 	{onpointerleave}
-	onpointercancel={onpointerup}
 >
 	<Canvas>
-		<Scene {dragX} {dragY} {pointer} />
+		<Scene bind:this={scene} {dragX} {dragY} {pointer} />
 	</Canvas>
 </div>
+
+<!-- NEW: keyboard and screen reader users can't click the canvas, so give them a real button -->
+<button type="button" onclick={() => scene.explode()}>Explode the globe</button>
+
 <style>
 .scene {
 		height: 80vh;
