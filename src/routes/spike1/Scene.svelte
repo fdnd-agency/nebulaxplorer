@@ -6,7 +6,7 @@
 	let { dragX = 0, dragY = 0, pointer = null } = $props();
 
 	// --- Build the particle positions ---
-	const count = 2500;
+	const count = 7500;
 	const positions = new Float32Array(count * 3);
 	const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
@@ -75,7 +75,7 @@
 	}
 
 	// --- Rotation ---
-	const speed = 0.2;
+	const speed = 0.1;
 	let rotationY = $state(0);
 
 	useTask((delta) => {
@@ -136,5 +136,5 @@
 <!-- Globe: hsl value of --color-accent-dark from stylesheet.css -->
 <T.Points bind:ref={points} rotation.x={dragX} rotation.y={rotationY + dragY}>
 	<T is={geometry} />
-	<T.PointsMaterial size={0.03} color="hsl(13, 82%, 46%)" />
+	<T.PointsMaterial size={0.02} color="hsl(13, 82%, 46%)" />
 </T.Points>
