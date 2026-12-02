@@ -2,6 +2,9 @@
 	import { T, useTask } from '@threlte/core';
 	import * as THREE from 'three';
 
+    	let { dragX = 0, dragY = 0 } = $props(); // NEW
+
+
 	// --- Build the particle positions (same as step 2) ---
 	const count = 1000;
 	const positions = new Float32Array(count * 3);
@@ -31,7 +34,7 @@
 
 <T.PerspectiveCamera makeDefault position={[0, 0, 5]} />
 
-<T.Points rotation.y={rotationY} rotation.x={0.2}>
+<T.Points rotation.x={dragX} rotation.y={rotationY + dragY}>
 	<T is={geometry} />
 	<T.PointsMaterial size={0.03} color="royalblue" />
 </T.Points>
