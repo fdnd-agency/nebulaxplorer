@@ -91,8 +91,8 @@
 		touch-action: pan-y;
 		background: radial-gradient(
 			circle,
-			var(--color-brand-mid),
-			var(--color-brand-darkest) 65%
+			var(--color-accent-darkest),
+			var(--color-brand-darkest) 50%
 		);
 	}
 
