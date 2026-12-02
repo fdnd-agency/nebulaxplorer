@@ -35,6 +35,21 @@
 	const geometry = new THREE.BufferGeometry();
 	geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
+	// --- Background stars: random spots 15–40 units away in every direction ---
+	const starCount = 10000;
+	const starPositions = new Float32Array(starCount * 3);
+	const direction = new THREE.Vector3();
+
+	for (let i = 0; i < starCount; i++) {
+		direction.randomDirection().multiplyScalar(15 + Math.random() * 25);
+		starPositions[i * 3] = direction.x;
+		starPositions[i * 3 + 1] = direction.y;
+		starPositions[i * 3 + 2] = direction.z;
+	}
+
+	const starGeometry = new THREE.BufferGeometry();
+	starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+
 	// --- References to Three.js objects ---
 	let camera = $state();
 	let points = $state();
@@ -112,7 +127,14 @@
 
 <T.PerspectiveCamera makeDefault position={[0, 0, 3]} bind:ref={camera} />
 
+<!-- Stars: size in pixels, turning at 10% of the globe's speed -->
+<T.Points rotation.y={rotationY * 0.1}>
+	<T is={starGeometry} />
+	<T.PointsMaterial size={1.5} sizeAttenuation={false} color="white" />
+</T.Points>
+
+<!-- Globe: hsl value of --color-accent-dark from stylesheet.css -->
 <T.Points bind:ref={points} rotation.x={dragX} rotation.y={rotationY + dragY}>
 	<T is={geometry} />
-	<T.PointsMaterial size={0.03} color="royalblue" />
+	<T.PointsMaterial size={0.03} color="hsl(13, 82%, 46%)" />
 </T.Points>

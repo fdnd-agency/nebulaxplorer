@@ -85,10 +85,15 @@
 <button type="button" onclick={() => scene.explode()}>Explode the globe</button>
 
 <style>
-.scene {
-		height: 80vh;
+	.scene {
+		height: 100vh;
 		cursor: grab;
 		touch-action: pan-y;
+		background: radial-gradient(
+			circle,
+			var(--color-brand-mid),
+			var(--color-brand-darkest) 65%
+		);
 	}
 
 	.scene:active {
