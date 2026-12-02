@@ -5,19 +5,25 @@
 
 	let { dragX = 0, dragY = 0, pointer = null } = $props();
 
-	// --- Build the particle positions ---
-	const count = 7500;
+	// --- Build the particle positions: dots along vertical lines (meridians), like a globe ---
+	const meridians = 75; // how many vertical lines around the globe
+	const pointsPerMeridian = 80; // how many dots on each line, from bottom to top
+	const count = meridians * pointsPerMeridian;
 	const positions = new Float32Array(count * 3);
-	const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-	for (let i = 0; i < count; i++) {
-		const y = 1 - (i / (count - 1)) * 2;
-		const radius = Math.sqrt(1 - y * y);
-		const angle = goldenAngle * i;
+	let i = 0;
 
-		positions[i * 3] = Math.cos(angle) * radius;
-		positions[i * 3 + 1] = y;
-		positions[i * 3 + 2] = Math.sin(angle) * radius;
+	for (let m = 0; m < meridians; m++) {
+		const longitude = (m / meridians) * Math.PI * 2; // around: 0 → 360°
+
+		for (let p = 0; p < pointsPerMeridian; p++) {
+			const latitude = ((p + 0.5) / pointsPerMeridian) * Math.PI - Math.PI / 2; // up: -90° → 90°
+
+			positions[i * 3] = Math.cos(latitude) * Math.cos(longitude); // x
+			positions[i * 3 + 1] = Math.sin(latitude); // y
+			positions[i * 3 + 2] = Math.cos(latitude) * Math.sin(longitude); // z
+			i++;
+		}
 	}
 
 	const original = positions.slice();
