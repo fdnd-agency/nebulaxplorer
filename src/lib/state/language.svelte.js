@@ -97,6 +97,34 @@ const storageKey = 'nebula-xplorer-language'
 
 export const language = $state({ current: 'en' })
 
+// A text of the interface, in English when the current language lacks it
+export function text(key) {
+	return interfaceCopy[language.current][key] ?? interfaceCopy.en[key]
+}
+
+// The current language of a text from explorerContent.js ({ en, nl })
+export function pick(copy) {
+	return copy?.[language.current] ?? copy?.en ?? ''
+}
+
+// Copy that tells visitors to rotate or select something has a `withoutScript`
+// version for the page without the 3D model
+export function pickFor(enhanced, copy) {
+	return pick(enhanced ? copy : (copy?.withoutScript ?? copy))
+}
+
+// English unless the choice is Dutch. The choice is remembered for the next
+// visit.
+export function setLanguage(nextLanguage, { store = true } = {}) {
+	language.current = nextLanguage === 'nl' ? 'nl' : 'en'
+	if (store) storeLanguage(language.current)
+}
+
+export function restoreLanguage() {
+	setLanguage(readStoredLanguage(), { store: false })
+}
+
+// localStorage can be blocked (private windows, strict cookie settings)
 function readStoredLanguage() {
 	try {
 		return localStorage.getItem(storageKey)
@@ -109,27 +137,4 @@ function storeLanguage(value) {
 	try {
 		localStorage.setItem(storageKey, value)
 	} catch {}
-}
-
-export function text(key) {
-	return interfaceCopy[language.current][key] ?? interfaceCopy.en[key]
-}
-
-export function pick(copy) {
-	return copy?.[language.current] ?? copy?.en ?? ''
-}
-
-// Copy that tells visitors to rotate or select something has a `withoutScript`
-// version for the page without the 3D model
-export function pickFor(enhanced, copy) {
-	return pick(enhanced ? copy : (copy?.withoutScript ?? copy))
-}
-
-export function setLanguage(nextLanguage, { store = true } = {}) {
-	language.current = nextLanguage === 'nl' ? 'nl' : 'en'
-	if (store) storeLanguage(language.current)
-}
-
-export function restoreLanguage() {
-	setLanguage(readStoredLanguage() === 'nl' ? 'nl' : 'en', { store: false })
 }
