@@ -152,6 +152,7 @@
 			dl {
 				display: grid;
 				grid-template-columns: 1fr;
+				grid-template-rows: auto;
 				gap: var(--spacing-md);
 
 				dt {
@@ -162,6 +163,7 @@
 
 				dd {
 					font-size: var(--font-size-body-sm);
+					text-wrap: pretty;
 				}
 			}
 		}
