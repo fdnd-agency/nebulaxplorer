@@ -12,4 +12,46 @@
 			the following three pillars:
 		</p>
 	</div>
+
+	<div class="navigation">
+		<a href="#">
+			<article>
+				<h3>Scientific research</h3>
+				<p>
+					Understand how compact objects, like blackholes and neutron
+					stars, capture matter from companion stars and how this
+					process produces powerful jets by observing X-ray emissions
+					from binary star systems. NEBULA-Xplorer will fill the
+					observation gap between the current XMM, Chandrah, XRISM and
+					NICER X-ray observatories, and the future NewAthena mission.
+				</p>
+			</article>
+		</a>
+
+		<a href="#">
+			<article>
+				<h3>Student education and training</h3>
+				<p>
+					give students hands-on experience in designing, building,
+					and testing a real space mission, from start to finish.
+					NEBULA-Xplorer helps training the next generation of
+					scientists, engineers, and technicians.
+				</p>
+			</article>
+		</a>
+
+		<a href="#">
+			<article>
+				<h3>Advancing Dutch space technology</h3>
+				<p>
+					develop a Dutch-controlled small satellite and its X-ray
+					telescope in collaboration with educational institutions,
+					research scientists, and industry partners, contributing to
+					the future of space research in the Netherlands.
+					NEBULA-Xplorer brings the best of Dutch space industry
+					together.
+				</p>
+			</article>
+		</a>
+	</div>
 </section>
