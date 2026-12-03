@@ -15,7 +15,7 @@
 {/snippet}
 
 {#if subheading}
-    <hgroup style={`--heading-size: ${headingSize}`}>
+    <hgroup style={`--heading-size: var(--step-${3 - headingLevel + 1})`}>
         {#if subheadingPosition === 'above'}
             <p class={['subheading', theme]}>{subheading}</p>
         {/if}
