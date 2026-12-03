@@ -1,3 +1,7 @@
+<script>
+	import ArrowIcon from '$lib/assets/icons/ArrowIcon.svelte'
+</script>
+
 <svelte:head>
 	<title>Mission - NebulaXPlorer</title>
 </svelte:head>
@@ -17,6 +21,7 @@
 	<div class="navigation">
 		<a href="#">
 			<article>
+				<span class="arrow"><ArrowIcon width={24} height={24} /></span>
 				<h3>Scientific research</h3>
 				<p>
 					Understand how compact objects, like blackholes and neutron
@@ -31,6 +36,7 @@
 
 		<a href="#">
 			<article>
+				<span class="arrow"><ArrowIcon width={24} height={24} /></span>
 				<h3>Student education and training</h3>
 				<p>
 					give students hands-on experience in designing, building,
@@ -43,6 +49,7 @@
 
 		<a href="#">
 			<article>
+				<span class="arrow"><ArrowIcon width={24} height={24} /></span>
 				<h3>Advancing Dutch space technology</h3>
 				<p>
 					develop a Dutch-controlled small satellite and its X-ray
@@ -59,6 +66,10 @@
 
 <style>
 	.three-pillars {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-lg);
+
 		.navigation {
 			display: flex;
 			flex-direction: column;
@@ -69,6 +80,22 @@
 				article {
 					background-color: var(--color-brand-darker);
 					padding: var(--spacing-md);
+					display: flex;
+					flex-direction: column;
+					gap: var(--spacing-sm);
+					position: relative;
+
+					h3 {
+						padding-inline-end: var(--spacing-lg);
+					}
+
+					.arrow {
+						position: absolute;
+						inset-block-start: var(--spacing-md);
+						inset-inline-end: var(--spacing-md);
+						display: flex;
+						rotate: -45deg;
+					}
 				}
 			}
 		}
