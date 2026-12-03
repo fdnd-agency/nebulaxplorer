@@ -23,10 +23,17 @@
 
     <h2>{technology.name}</h2>
 
-    <div class={technology.image ? imageOrientation : 'no-image'}>
-        <p>{technology.description}</p>
-
-        {#if technology.image}
+    <div class={technology.cover_image ? imageOrientation : 'no-image'}>
+        <div class="text">
+            <div class="short-description">{@html technology.short_description}</div>
+            {#each technology.description as description}
+                <div class="description">
+                    {@html description.body}
+                </div>
+            {/each}
+        </div>
+        
+        {#if technology.cover_image}
             <figure>
                 <img
                     src={technology.cover_image}
