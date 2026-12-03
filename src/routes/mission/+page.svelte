@@ -65,48 +65,48 @@
 	</div>
 </section>
 
-<section class="key-facts">
+<section class="key-facts" aria-labelledby="key-facts-title">
 	<div class="list">
-		<h2>Key facts</h2>
-		<ul>
-			<li>
-				<h3>What is it?</h3>
-				<p>Scientific X-ray observatory</p>
-			</li>
-			<li>
-				<h3>Where is this done?</h3>
-				<p>Fully developed in the Netherlands</p>
-			</li>
-			<li>
-				<h3>When will this happen?</h3>
-				<p>
+		<h2 id="key-facts-title">Key facts</h2>
+		<dl>
+			<div>
+				<dt>What is it?</dt>
+				<dd>Scientific X-ray observatory</dd>
+			</div>
+			<div>
+				<dt>Where is this done?</dt>
+				<dd>Fully developed in the Netherlands</dd>
+			</div>
+			<div>
+				<dt>When will this happen?</dt>
+				<dd>
 					Development is on its way. We expect launch to be around
 					2032 – 2034
-				</p>
-			</li>
-			<li>
-				<h3>Who are doing this?  </h3>
-				<p>
+				</dd>
+			</div>
+			<div>
+				<dt>Who is doing this?</dt>
+				<dd>
 					Students of Dutch educational institutions, Dutch industry
 					and SRON
-				</p>
-			</li>
-			<li>
-				<h3>Why we do this?</h3>
-				<p>
+				</dd>
+			</div>
+			<div>
+				<dt>Why do we do this?</dt>
+				<dd>
 					To investigate time dependent, high-energy phenomena in the
 					Universe, and to help students with assignments on a real
 					space mission
-				</p>
-			</li>
-			<li>
-				<h3>What will it deliver?</h3>
-				<p>
+				</dd>
+			</div>
+			<div>
+				<dt>What will it deliver?</dt>
+				<dd>
 					Scientific observation, and discoveries on the hot Universe.
 					A new generation of scientists, engineers and technicians
-				</p>
-			</li>
-		</ul>
+				</dd>
+			</div>
+		</dl>
 	</div>
 </section>
 
