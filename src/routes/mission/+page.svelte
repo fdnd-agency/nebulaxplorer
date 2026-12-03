@@ -169,7 +169,21 @@
 			of scientists, engineers, and explorers.
 		</p>
 	</div>
-	<div class="wheel"></div>
+	<div class="wheel">
+		<ol class="values" aria-label="Core values">
+			{#each coreValues as value, i (value.title)}
+				<li>
+					<h3>
+						<span class="number" aria-hidden="true">
+							{String(i + 1).padStart(2, '0')}
+						</span>
+						{value.title}
+					</h3>
+					<p>{value.description}</p>
+				</li>
+			{/each}
+		</ol>
+	</div>
 </section>
 
 <style>
