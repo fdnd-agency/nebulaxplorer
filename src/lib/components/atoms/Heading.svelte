@@ -15,7 +15,7 @@
 {/snippet}
 
 {#if subheading}
-    <hgroup>
+    <hgroup style={`--heading-size: var(--step-${3 - headingLevel + 1})`}>
         {#if subheadingPosition === 'above'}
             <p class={['subheading', theme]}>{subheading}</p>
         {/if}
@@ -56,6 +56,6 @@
         letter-spacing: 0.05em;
         font-family: var(--font-caption);
         text-transform: uppercase;
-        font-size: 1em;
+        font-size: calc(var(--heading-size) * 0.4);
     }
 </style>
