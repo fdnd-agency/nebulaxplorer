@@ -3,13 +3,13 @@
 	import { OrbitControls, Stars } from '@threlte/extras'
 
 	let {
-		count = 5000,
-		radius = 100,
-		depth = 50,
-		factor = 4,
-		saturation = 0,
-		fade = true,
-		speed = 1,
+		count,
+		radius,
+		depth,
+		factor,
+		saturation,
+		fade,
+		speed,
 	} = $props()
 </script>
 
