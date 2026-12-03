@@ -150,6 +150,10 @@
 	.key-facts {
 		.list {
 			dl {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: var(--spacing-md);
+
 				dt {
 					font-size: var(--step-1);
 					color: var(--color-accent-mid);
