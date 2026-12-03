@@ -34,6 +34,18 @@
 				'we have a desire to explore, question and understand the unknown, in our mission and in ourselves',
 		},
 	]
+
+	// Clicking a value scrolls its middle to the middle of the wheel
+	function centerOnClick(list) {
+		list.addEventListener('click', (event) => {
+			const item = event.target.closest('li')
+			if (!item) return
+
+			const itemMiddle = item.offsetTop + item.offsetHeight / 2
+			const wheelMiddle = list.clientHeight / 2
+			list.scrollTop = itemMiddle - wheelMiddle
+		})
+	}
 </script>
 
 <svelte:head>
@@ -172,7 +184,12 @@
 		</p>
 	</div>
 	<div class="wheel">
-		<ol class="values" aria-label="Core values" tabindex="0">
+		<ol
+			class="values"
+			aria-label="Core values"
+			tabindex="0"
+			{@attach centerOnClick}
+		>
 			{#each coreValues as value, i (value.title)}
 				<li>
 					<h3>
@@ -271,9 +288,11 @@
 				display: flex;
 				flex-direction: column;
 				gap: var(--spacing-lg);
+				padding-block: 12.5rem;
 				overflow-y: auto;
 				scroll-snap-type: y mandatory;
 				scrollbar-width: none;
+				position: relative;
 
 				li {
 					display: flex;
@@ -281,11 +300,16 @@
 					gap: var(--spacing-sm);
 					scroll-snap-align: center;
 					max-width: 65%;
+					cursor: pointer;
 
 					@supports (animation-timeline: view()) {
 						animation: circlepath linear both;
 						animation-timeline: view();
 					}
+				}
+
+				@media (prefers-reduced-motion: no-preference) {
+					scroll-behavior: smooth;
 				}
 
 				.number {
