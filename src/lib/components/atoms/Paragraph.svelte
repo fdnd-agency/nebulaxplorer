@@ -1,11 +1,18 @@
+<!--
+    Props:
+    - theme    "auto"  "light"  "dark"
+    - classes  string - extra classes
+-->
+
 <script>
 	let { 
         theme = 'auto', 
+        classes,
         children 
     } = $props()
 </script>
 
-<p class={['paragraph', theme]}>
+<p class={[classes, 'paragraph', theme]}>
 	{@render children?.()}
 </p>
 

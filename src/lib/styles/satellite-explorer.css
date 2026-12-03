@@ -304,11 +304,9 @@
    the explorer. They are here because a component's own <style> cannot reach
    inside another component. */
 
-/* Title with its kicker (Heading with a subheading) */
+/* Title with its kicker (the hgroup of a Heading with a subheading) */
 .explorer-title {
-	hgroup {
-		gap: var(--spacing-xs);
-	}
+	gap: var(--spacing-xs);
 
 	.heading:focus {
 		outline: none;
@@ -317,6 +315,11 @@
 	.heading:focus-visible {
 		outline: 2px solid var(--explorer-accent);
 	}
+}
+
+/* The lead under the title (Paragraph) */
+.explorer-intro > .explorer-lead {
+	max-width: 60ch;
 }
 
 /* The section label is a small heading: the Heading takes the label's style
