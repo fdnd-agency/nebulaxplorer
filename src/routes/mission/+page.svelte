@@ -155,6 +155,10 @@
 	}
 
 	.key-facts {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-lg);
+
 		.list {
 			dl {
 				display: grid;
