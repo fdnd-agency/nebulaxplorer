@@ -85,7 +85,7 @@
     }
 
     .breadcrumbs li.active {
-        color: var(--color-accent-dark);
+        color: var(--color-accent-mid);
     }
 
     .text :global(p) {
