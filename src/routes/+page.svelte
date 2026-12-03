@@ -5,7 +5,6 @@
 
 	let { data } = $props()
 	let organizations = $derived(data.organizations)
-
 </script>
 
 <svelte:head>
