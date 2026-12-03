@@ -1,6 +1,8 @@
 <script>
 	import ArrowIcon from '$lib/assets/icons/ArrowIcon.svelte'
-	import ComponentImage from '$lib/components/atoms/ComponentImage.svelte'
+	import Image from '$lib/components/atoms/Image.svelte'
+
+	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
 </script>
 
 <svelte:head>
@@ -108,6 +110,11 @@
 			</div>
 		</dl>
 	</div>
+	<Image
+		src={xrayReverberation}
+		rounded={false}
+		sizes="(min-width: 48rem) 50vw, 100vw"
+	/>
 </section>
 
 <style>
