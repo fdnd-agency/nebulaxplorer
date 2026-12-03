@@ -1,5 +1,6 @@
 <script>
 	import ArrowIcon from '$lib/assets/icons/ArrowIcon.svelte'
+	import ComponentImage from '$lib/components/atoms/ComponentImage.svelte'
 </script>
 
 <svelte:head>
@@ -61,6 +62,51 @@
 				</p>
 			</article>
 		</a>
+	</div>
+</section>
+
+<section class="key-facts">
+	<div class="list">
+		<h2>Key facts</h2>
+		<ul>
+			<li>
+				<h3>What is it?</h3>
+				<p>Scientific X-ray observatory</p>
+			</li>
+			<li>
+				<h3>Where is this done?</h3>
+				<p>Fully developed in the Netherlands</p>
+			</li>
+			<li>
+				<h3>When will this happen?</h3>
+				<p>
+					Development is on its way. We expect launch to be around
+					2032 – 2034
+				</p>
+			</li>
+			<li>
+				<h3>Who are doing this?  </h3>
+				<p>
+					Students of Dutch educational institutions, Dutch industry
+					and SRON
+				</p>
+			</li>
+			<li>
+				<h3>Why we do this?</h3>
+				<p>
+					To investigate time dependent, high-energy phenomena in the
+					Universe, and to help students with assignments on a real
+					space mission
+				</p>
+			</li>
+			<li>
+				<h3>What will it deliver?</h3>
+				<p>
+					Scientific observation, and discoveries on the hot Universe.
+					A new generation of scientists, engineers and technicians
+				</p>
+			</li>
+		</ul>
 	</div>
 </section>
 
