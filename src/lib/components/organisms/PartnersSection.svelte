@@ -7,19 +7,6 @@
 </script>
 
 <section>
-	<div class="prose text">
-		<Heading
-			headingLevel={2}
-			subheading="Sponsors & partners"
-			subheadingPosition="above"
-		>
-			Every star has a face
-		</Heading>
-		<Paragraph>
-			Thanks to these organisations, NEBULA-Xplorer can discover what lies
-			beyond our sight.
-		</Paragraph>
-	</div>
 	<div class="starfield-contianer">
 		<Canvas>
 			<StarField
@@ -42,6 +29,19 @@
 				speed={0}
 			/>
 		</Canvas>
+	</div>
+	<div class="prose text">
+		<Heading
+			headingLevel={2}
+			subheading="Sponsors & partners"
+			subheadingPosition="above"
+		>
+			Every star has a face
+		</Heading>
+		<Paragraph>
+			Thanks to these organisations, NEBULA-Xplorer can discover what lies
+			beyond our sight.
+		</Paragraph>
 	</div>
 	<MiniSatellite />
 </section>
