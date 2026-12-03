@@ -1,7 +1,8 @@
 <script>
-	import { Hero, PartnersSection } from '$lib/components/organisms'
+	import { Hero, PartnersSection, StarField } from '$lib/components/organisms'
 	import { MiniSatellite } from '$lib/components/molecules'
-	import missionImage from '$lib/assets/images/hero-background-01.jpg'
+
+	import { Canvas } from '@threlte/core'
 
 	let { data } = $props()
 	let organizations = $derived(data.organizations)
