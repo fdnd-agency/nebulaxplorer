@@ -60,10 +60,15 @@
 <style>
 	.three-pillars {
 		.navigation {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-md);
+
 			a {
 				text-decoration: none;
 				article {
 					background-color: var(--color-brand-darker);
+					padding: var(--spacing-md);
 				}
 			}
 		}
