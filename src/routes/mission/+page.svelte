@@ -264,6 +264,7 @@
 		.wheel {
 			height: 25rem;
 			position: relative;
+			overflow: clip;
 
 			.values {
 				height: 100%;
