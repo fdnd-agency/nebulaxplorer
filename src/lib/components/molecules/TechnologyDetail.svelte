@@ -29,15 +29,14 @@
         {#if technology.image}
             <figure>
                 <img
-                    src={technology.image}
+                    src={technology.cover_image}
                     alt={technology.name}
                     onload={checkImage}
-                    class={imageOrientation}
                 />
 
-                {#if technology.imageCredit}
+                {#if technology.cover_image_credits}
                     <figcaption>
-                    {technology.imageCredit}
+                    {technology.cover_image_credits}
                     </figcaption>
                 {/if}
             </figure>
