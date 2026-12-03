@@ -1,6 +1,7 @@
 <svelte:head>
 	<title>Mission - NebulaXPlorer</title>
 </svelte:head>
+
 <section class="three-pillars">
 	<div class="introduction">
 		<h2>A mission built on three pillars</h2>
@@ -55,3 +56,16 @@
 		</a>
 	</div>
 </section>
+
+<style>
+	.three-pillars {
+		.navigation {
+			a {
+				text-decoration: none;
+				article {
+					background-color: var(--color-brand-darker);
+				}
+			}
+		}
+	}
+</style>
