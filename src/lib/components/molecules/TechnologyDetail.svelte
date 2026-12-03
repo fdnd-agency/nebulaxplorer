@@ -81,10 +81,18 @@
         color: var(--color-accent-dark);
     }
 
+    .text :global(p) {
+        max-width: 90ch;
+    }
+
+    .short-description {
+        font-weight: bold;
+    }
+
+    .description {
+        margin-top: 1.5rem;
+    }   
     .landscape {
-        p {
-            max-width: 900px;
-        }
         img {
             width: 50%;
             max-height: 500px;
@@ -94,24 +102,12 @@
     }
     .portrait {
         display: flex;
-        align-items: flex-start;
         justify-content: space-between;
-
-        p {
-            flex: 1;
-            max-width: 900px;
-        }
         img {
             display: block;
             width: 100%;
-            max-height: 700px;
+            max-height: 800px;
             object-fit: contain;
-        }
-    }
-
-    .no-image {
-        p {
-            max-width: 900px;
         }
     }
 </style>
