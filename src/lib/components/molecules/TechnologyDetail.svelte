@@ -55,7 +55,8 @@
     /* even voor het testen */
     article {
         padding-top: 15rem;
-        margin-bottom: var(--spacing-xl)
+        margin-bottom: var(--spacing-xl);
+        container-type: inline-size;
     }
 
     /* https://www.youtube.com/watch?v=LuiDzpHH35E */
@@ -109,11 +110,16 @@
     .portrait {
         display: flex;
         justify-content: space-between;
+        gap: var(--spacing-xl);
         img {
             display: block;
             width: 100%;
             max-height: 800px;
             object-fit: contain;
+        }
+
+        @container (width < 768px) {
+            flex-direction: column;
         }
     }
 </style>
