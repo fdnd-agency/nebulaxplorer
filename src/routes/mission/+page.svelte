@@ -20,7 +20,8 @@
 		},
 		{
 			title: 'Ambition',
-			description: 'we strive for the best, in ourselves and in our mission',
+			description:
+				'we strive for the best, in ourselves and in our mission',
 		},
 		{
 			title: 'Resilience',
@@ -170,7 +171,7 @@
 		</p>
 	</div>
 	<div class="wheel">
-		<ol class="values" aria-label="Core values">
+		<ol class="values" aria-label="Core values" tabindex="0">
 			{#each coreValues as value, i (value.title)}
 				<li>
 					<h3>
@@ -244,6 +245,37 @@
 				dd {
 					font-size: var(--font-size-body-sm);
 					text-wrap: pretty;
+				}
+			}
+		}
+	}
+
+	.core-values {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-lg);
+
+		.wheel {
+			height: 25rem;
+
+			.values {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				gap: var(--spacing-lg);
+				overflow-y: auto;
+				scroll-snap-type: y mandatory;
+				scrollbar-width: none;
+
+				li {
+					display: flex;
+					flex-direction: column;
+					gap: var(--spacing-sm);
+					scroll-snap-align: center;
+				}
+
+				.number {
+					color: var(--color-accent-mid);
 				}
 			}
 		}
