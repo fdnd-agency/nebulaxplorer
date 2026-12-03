@@ -2,26 +2,10 @@
 	import { T } from '@threlte/core'
 	import { OrbitControls, Stars } from '@threlte/extras'
 
-	let {
-		count,
-		radius,
-		depth,
-		factor,
-		saturation,
-		fade,
-		speed,
-	} = $props()
+	let { count, radius, depth, factor, saturation, fade, speed } = $props()
 </script>
 
-<Stars 
-    {count} 
-    {radius} 
-    {depth} 
-    {factor} 
-    {saturation} 
-    {fade} 
-    {speed} 
-/>
+<Stars {count} {radius} {depth} {factor} {saturation} {fade} {speed} />
 
 <T.PerspectiveCamera
 	makeDefault

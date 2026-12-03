@@ -1,7 +1,5 @@
 <script>
 	import { Hero, PartnersSection, StarField } from '$lib/components/organisms'
-	import { MiniSatellite } from '$lib/components/molecules'
-
 	import { Canvas } from '@threlte/core'
 
 	let { data } = $props()
@@ -13,5 +11,3 @@
 </svelte:head>
 
 <PartnersSection {organizations} />
-
-<MiniSatellite />

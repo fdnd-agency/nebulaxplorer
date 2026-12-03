@@ -1,6 +1,6 @@
 <script>
 	import { Heading, Paragraph } from '../atoms'
-	import { Star } from '../molecules'
+	import { Star, MiniSatellite } from '../molecules'
 	import { StarField } from '$lib/components/organisms'
 	import { Canvas } from '@threlte/core'
 	let { organizations } = $props()
@@ -43,6 +43,7 @@
 			/>
 		</Canvas>
 	</div>
+	<MiniSatellite />
 </section>
 
 {#each organizations as organization}
@@ -60,7 +61,7 @@
 			position: relative;
 			align-self: center;
 			max-width: 30rem;
-			background-color: var(--color-neutral-darkest);
+			background-color: black;
 			z-index: 1;
 		}
 	}
