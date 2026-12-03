@@ -1,7 +1,7 @@
 <script>
-	import { Hero, PartnerSection } from '$lib/components/organisms'
+	import { Hero, PartnersSection } from '$lib/components/organisms'
+	import { MiniSatellite } from '$lib/components/molecules'
 	import missionImage from '$lib/assets/images/hero-background-01.jpg'
-	import PartnersSection from '$lib/components/organisms/PartnersSection.svelte'
 
 	let { data } = $props()
 	let organizations = $derived(data.organizations)
@@ -12,3 +12,5 @@
 </svelte:head>
 
 <PartnersSection {organizations} />
+
+<MiniSatellite />
