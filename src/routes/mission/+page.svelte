@@ -280,6 +280,11 @@
 					gap: var(--spacing-sm);
 					scroll-snap-align: center;
 					max-width: 65%;
+
+					@supports (animation-timeline: view()) {
+						animation: circlepath linear both;
+						animation-timeline: view();
+					}
 				}
 
 				.number {
@@ -303,6 +308,22 @@
 				border: 3px solid var(--color-neutral-lightest);
 				border-radius: 50%;
 			}
+		}
+	}
+
+	@keyframes circlepath {
+		0%,
+		100% {
+			translate: 10rem 0;
+		}
+		25%,
+		75% {
+			translate: 5rem 0;
+			opacity: 0.3;
+		}
+		50% {
+			translate: 0 0;
+			opacity: 1;
 		}
 	}
 </style>
