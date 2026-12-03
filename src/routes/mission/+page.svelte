@@ -146,4 +146,20 @@
 			}
 		}
 	}
+
+	.key-facts {
+		.list {
+			dl {
+				dt {
+					font-size: var(--step-1);
+					color: var(--color-accent-mid);
+					font-weight: bold;
+				}
+
+				dd {
+					font-size: var(--font-size-body-sm);
+				}
+			}
+		}
+	}
 </style>
