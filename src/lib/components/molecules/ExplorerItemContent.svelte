@@ -11,13 +11,13 @@
 <div class="explorer-text prose">
 	{#each blocks as block, index (index)}
 		{#if block.kind === 'lead'}
-			<div class="explorer-lead">
-				<Paragraph>{pickFor(enhanced, block.text)}</Paragraph>
-			</div>
+			<Paragraph classes="explorer-lead"
+				>{pickFor(enhanced, block.text)}</Paragraph
+			>
 		{:else if block.kind === 'note'}
-			<div class="explorer-note">
-				<Paragraph>{pickFor(enhanced, block.text)}</Paragraph>
-			</div>
+			<Paragraph classes="explorer-note"
+				>{pickFor(enhanced, block.text)}</Paragraph
+			>
 		{:else}
 			<div class="explorer-about prose">
 				{#each block.paragraphs as paragraph, paragraphIndex (paragraphIndex)}

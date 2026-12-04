@@ -135,14 +135,14 @@
 			data-scene={content.scene}
 		>
 			<div class="explorer-intro prose">
-				<div class="explorer-title">
-					<Heading headingLevel={2} subheading={pick(kicker)}
-						>{pick(title)}</Heading
-					>
-				</div>
-				<div class="explorer-lead">
-					<Paragraph>{pickFor(state.enhanced, lead)}</Paragraph>
-				</div>
+				<Heading
+					classes="explorer-title"
+					headingLevel={2}
+					subheading={pick(kicker)}>{pick(title)}</Heading
+				>
+				<Paragraph classes="explorer-lead"
+					>{pickFor(state.enhanced, lead)}</Paragraph
+				>
 				<!-- The page without the 3D model: a catalogue of the components -->
 				{#if !state.enhanced}
 					<Button
@@ -354,10 +354,6 @@
 		:global(.js-enhanced) & {
 			padding-top: 0;
 		}
-	}
-
-	.explorer-lead {
-		max-width: 60ch;
 	}
 
 	/* So the prose spacing above the note applies */
