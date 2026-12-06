@@ -101,6 +101,7 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 			rotation: gsap.utils.random(-20, 20), // willekeurige draaiing tussen -20 en 20 graden
 		});
 
+		// ----------------------------------------------------------
 		// GSAP STAP 2: gsap.to = ANIMATIE
 		// Animeert van de beginstand naar de stand hieronder.
 		// ----------------------------------------------------------
@@ -225,6 +226,94 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
   }
 </style>
 
+<!-- <script>
+	import { onMount } from "svelte";
+	import gsap from "gsap";
+
+	const images = [
+		"/img/1.jpg",
+		"/img/2.jpg",
+		"/img/3.jpg",
+		"/img/4.jpg",
+		"/img/5.jpg",
+		"/img/6.jpg",
+		"/img/7.jpg",
+		"/img/8.jpg",
+	];
+
+	let container;
+
+	onMount(() => {
+		images.forEach((src) => { new Image().src = src; });
+
+		let currentImageIndex = 0;
+		let lastX = 0;
+		let lastY = 0;
+
+		let distanceThreshold = window.innerWidth < 900 ? 100 : 180;
+
+		const onResize = () => {
+			distanceThreshold = window.innerWidth < 900 ? 100 : 180;
+		};
+
+		const onMove = (e) => {
+			const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+
+			if (distance > distanceThreshold) {
+				createTrail(e.clientX, e.clientY);
+
+				lastX = e.clientX;
+				lastY = e.clientY;
+			}
+		};
+
+		function createTrail(x, y) {
+			const img = document.createElement("img");
+
+			img.classList.add("image-trail");
+			img.src = images[currentImageIndex];
+
+			container.appendChild(img);
+
+			currentImageIndex = (currentImageIndex + 1) % images.length;
+
+			gsap.set(img, {
+				x: x - 120,
+				y: y - 90,
+				scale: 1.05,
+				opacity: 1,
+				rotation: gsap.utils.random(-20, 20),
+			});
+
+			gsap.to(img, {
+				scale: 0.2,
+				opacity: 0,
+				duration: 1,
+				delay: 0.3,
+				ease: "power2.in",
+				onComplete: () => img.remove(),
+			});
+		}
+
+		window.addEventListener("resize", onResize);
+		window.addEventListener("mousemove", onMove);
+
+		return () => {
+			window.removeEventListener("resize", onResize);
+			window.removeEventListener("mousemove", onMove);
+		};
+	});
+</script>
+
+<div id="container" bind:this={container}>
+  <div class="heading">
+    <h1>Hover to explore the universe</h1>
+  </div>
+</div>
+
+<div class="sky"></div>
+
+<style>
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
