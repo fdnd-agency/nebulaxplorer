@@ -121,6 +121,15 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 	window.addEventListener("resize", onResize); // venster verandert van grootte
 	window.addEventListener("mousemove", onMove); // muis beweegt
 
+	// --- Opruimen ---
+    // Svelte voert deze functie uit als je de pagina verlaat.
+    // Dan stoppen we met luisteren, zodat er niets blijft draaien.
+	return () => {
+		window.removeEventListener("resize", onResize);
+		window.removeEventListener("mousemove", onMove);
+	};
+	});
+</script>
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
