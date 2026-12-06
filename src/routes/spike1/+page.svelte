@@ -49,6 +49,24 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 		distanceThreshold = window.innerWidth < 900 ? 100 : 180;
 	};
 
+	// Wordt uitgevoerd bij ELKE muisbeweging
+    // "e" bevat informatie over de beweging, zoals de muispositie
+	const onMove = (e) => {
+
+		// Afstand tussen de muis nu en de plek van de vorige foto
+    	// (zoals de stelling van Pythagoras)
+		const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+
+		// Genoeg bewogen? Dan een nieuwe foto tonen.
+		if (distance > distanceThreshold) {
+		createTrail(e.clientX, e.clientY);
+
+		// Onthoud deze plek als "plek van de laatste foto"
+		lastX = e.clientX;
+		lastY = e.clientY;
+		}
+	};
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
