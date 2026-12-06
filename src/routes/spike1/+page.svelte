@@ -101,6 +101,22 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 			rotation: gsap.utils.random(-20, 20), // willekeurige draaiing tussen -20 en 20 graden
 		});
 
+		// GSAP STAP 2: gsap.to = ANIMATIE
+		// Animeert van de beginstand naar de stand hieronder.
+		// ----------------------------------------------------------
+		gsap.to(img, {
+			scale: 0.2,        // krimp naar 20% van de grootte
+			opacity: 0,        // word onzichtbaar
+			duration: 1,       // de animatie duurt 1 seconde
+			delay: 0.3,        // wacht eerst 0,3 seconde voor het begint
+			ease: "power2.in", // begin langzaam, ga steeds sneller
+
+			// Wordt uitgevoerd als de animatie klaar is:
+			// haal de foto weer van de pagina, zodat het niet vol blijft lopen.
+			onComplete: () => img.remove(),
+		});
+	}
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
