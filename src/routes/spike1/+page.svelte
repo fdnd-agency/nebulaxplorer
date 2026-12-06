@@ -40,6 +40,15 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 	let lastX = 0; // plek waar de vorige foto verscheen (horizontaal)
 	let lastY = 0; // plek waar de vorige foto verscheen (verticaal)
 
+	// Hoeveel pixels de muis moet bewegen voor een nieuwe foto
+    // Smal scherm (< 900px) = 100, anders 180
+	let distanceThreshold = window.innerWidth < 900 ? 100 : 180;
+
+	// Als het venster van grootte verandert: drempel opnieuw bepalen
+	const onResize = () => {
+		distanceThreshold = window.innerWidth < 900 ? 100 : 180;
+	};
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
