@@ -88,6 +88,19 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 		// .lengt houdt bij waar die in lijsjte nummering is
 		currentImageIndex = (currentImageIndex + 1) % images.length;
 
+		// ----------------------------------------------------------
+		// GSAP STAP 1: gsap.set = BEGINSTAND
+		// Zet de foto METEEN in deze stand. Geen animatie.
+		// ----------------------------------------------------------
+		gsap.set(img, {
+			x: x - 120,        // naar de muis op de x-as. -120 = helft van de breedte (240),
+							// zodat het MIDDEN van de foto op de muis zit
+			y: y - 90,         // idem op de y-as. -90 = helft van de hoogte (180)
+			scale: 1.05,       // iets groter dan normaal (1 = normaal)
+			opacity: 1,        // zichtbaar (in de CSS staat opacity: 0, dus dit zet hem aan)
+			rotation: gsap.utils.random(-20, 20), // willekeurige draaiing tussen -20 en 20 graden
+		});
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
