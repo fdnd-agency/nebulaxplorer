@@ -23,6 +23,10 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 		"/img/8.jpg",
 	];
 
+	// Nog leeg. Svelte vult dit met het HTML-element <div id="container">
+	// via bind:this={container} verderop in de HTML.
+	let container;
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
