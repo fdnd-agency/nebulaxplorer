@@ -35,6 +35,11 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
     // De browser downloadt hem dan alvast, zodat hij later direct klaar is
 	images.forEach((src) => { new Image().src = src; });
 
+	// Dingen die de code moet onthouden 
+	let currentImageIndex = 0; // welke foto is de volgende (0 = de eerste)
+	let lastX = 0; // plek waar de vorige foto verscheen (horizontaal)
+	let lastY = 0; // plek waar de vorige foto verscheen (verticaal)
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
