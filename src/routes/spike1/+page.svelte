@@ -11,6 +11,18 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 	// gsap = de animatiebibliotheek
 	import gsap from "gsap";
 
+	// De lijst met foto's. Alles in static/img/ is bereikbaar via /img/...	
+	const images = [
+		"/img/1.jpg",
+		"/img/2.jpg",
+		"/img/3.jpg",
+		"/img/4.jpg",
+		"/img/5.jpg",
+		"/img/6.jpg",
+		"/img/7.jpg",
+		"/img/8.jpg",
+	];
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
