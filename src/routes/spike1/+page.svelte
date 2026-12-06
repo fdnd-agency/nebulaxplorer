@@ -139,6 +139,92 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 
 <div class="sky"></div>
 
+<style>
+	@font-face {
+		font-family: "Maratype";
+		src: url("fonts/Maratype.otf") format("opentype");
+	}
+
+    /* Haal standaard ruimte rondom alles weg.
+     :global = geldt voor de hele pagina, niet alleen voor dit bestand */
+  :global(*) {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding en rand tellen mee in de breedte */
+  }
+
+  /* Het hoofdvak: zo groot als het scherm */
+  #container {
+    position: relative;  /* de foto's (absolute) positioneren zich hierbinnen */
+    width: 100%;
+    height: 100vh;       /* 100vh = 100% van de hoogte van het scherm */
+    overflow: hidden;    /* knip alles af wat buiten het vak valt */
+    z-index: 1;          /* ligt BOVEN de sterren (die hebben z-index 0) */
+  }
+
+  /* Centreert de tekst in het midden van het scherm */
+  .heading {
+    display: flex;
+    align-items: center;      /* verticaal centreren */
+    justify-content: center;  /* horizontaal centreren */
+    width: 100%;
+    height: 100vh;
+
+    /* De titel zelf (genest binnen .heading) */
+    h1 {
+      font-family: "Maratype", sans-serif;
+      color: white;
+      font-size: 4rem;
+      text-shadow: 0 0 90px #f46201, 0 0 50px #ff5900; 
+    }
+  }
+
+  /* De sterrenhemel */
+  .sky {
+    position: fixed;   /* blijft op één plek in het scherm staan */
+    inset: 0;          /* rek uit tot alle vier de randen = hele scherm */
+    z-index: 0;        /* ligt ONDER de container */
+
+    /* Elke radial-gradient tekent één kleine witte stip (een ster):
+       (grootte at plek, kleur, transparant) */
+    background:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 140px, #fff, transparent),
+      radial-gradient(1px 1px at 170px 60px, #fff, transparent),
+      radial-gradient(1px 1px at 40px 200px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 250px 120px, #fff, transparent),
+      radial-gradient(1px 1px at 130px 260px, #fff, transparent);
+
+    /* Hoe groot het patroon is voordat het zich herhaalt.
+       Eerste drie sterren: 200x200, laatste drie: 310x310.
+       Zo lijken de sterren niet in een regelmatig raster te staan. */
+    background-size:
+      200px 200px,
+      200px 200px,
+      200px 200px,
+      310px 310px,
+      310px 310px,
+      310px 310px;
+
+    background-color: #000; /* zwarte achtergrond */
+  }
+
+  /* De foto's die met JavaScript worden aangemaakt.
+     :global is nodig omdat Svelte anders alleen elementen stijlt
+     die in de HTML hierboven staan en niet de elementen die JS maakt. */
+  #container :global(.image-trail) {
+    position: absolute;   /* vrij te plaatsen, dat doet GSAP met x en y */
+    top: 0;               /* beginpunt linksboven; GSAP schuift hem vanaf daar */
+    left: 0;
+    width: 240px;
+    height: 180px;
+    border-radius: 20px;  /* afgeronde hoeken */
+    object-fit: cover;    /* vul het vak zonder de foto uit te rekken */
+    pointer-events: none; /* de foto blokkeert je muis niet */
+    opacity: 0;           /* standaard onzichtbaar; gsap.set zet hem aan */
+  }
+</style>
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
