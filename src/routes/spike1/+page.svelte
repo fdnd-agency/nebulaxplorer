@@ -117,6 +117,10 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 		});
 	}
 
+	// --- De browser vertellen waar hij naar moet luisteren ---
+	window.addEventListener("resize", onResize); // venster verandert van grootte
+	window.addEventListener("mousemove", onMove); // muis beweegt
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
