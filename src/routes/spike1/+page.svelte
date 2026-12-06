@@ -27,6 +27,14 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 	// via bind:this={container} verderop in de HTML.
 	let container;
 
+	// Alles zit in onMount
+	// De code erin draait zodra de pagina in de browser staat. Dat is nodig omdat window en document alleen in de browser bestaan.
+	onMount(() => {
+	// Foto's alvast downloaden (preload)
+    // Voor elke foto maken we een onzichtbaar Image-object
+    // De browser downloadt hem dan alvast, zodat hij later direct klaar is
+	images.forEach((src) => { new Image().src = src; });
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
