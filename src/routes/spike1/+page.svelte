@@ -130,6 +130,15 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 	};
 	});
 </script>
+
+<div id="container" bind:this={container}>
+  <div class="heading">
+    <h1>Hover to explore the universe</h1>
+  </div>
+</div>
+
+<div class="sky"></div>
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
