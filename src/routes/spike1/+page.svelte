@@ -1,5 +1,83 @@
+<!-- 
+gsap.set(element, {...}) Zet iets meteen in een bepaalde stand. Geen animatie.
+gsap.to(element, {...})	 Animeert van de huidige stand naar de stand die je opgeeft.
+gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
+-->
+
+<script>
+	// Je haalt onMount (Svelte) en gsap (de animatiebibliotheek) binnen.
+	// onMount = een Svelte-functie die code uitvoert zodra de pagina in de browser staat (en niet op de server)
+	import { onMount } from "svelte";
+	// gsap = de animatiebibliotheek
+	import gsap from "gsap";
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
 	}
 
+  :global(*) {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  #container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+
+    h1 {
+      font-family: "Maratype", sans-serif;
+      color: white;
+      font-size: 4rem;
+      text-shadow: 0 0 90px #f46201, 0 0 50px #ff5900;
+    }
+  }
+
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 140px, #fff, transparent),
+      radial-gradient(1px 1px at 170px 60px, #fff, transparent),
+      radial-gradient(1px 1px at 40px 200px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 250px 120px, #fff, transparent),
+      radial-gradient(1px 1px at 130px 260px, #fff, transparent);
+
+    background-size:
+      200px 200px,
+      200px 200px,
+      200px 200px,
+      310px 310px,
+      310px 310px,
+      310px 310px;
+
+    background-color: #000;
+  }
+
+  #container :global(.image-trail) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 180px;
+    border-radius: 20px;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+  }
+</style> -->
