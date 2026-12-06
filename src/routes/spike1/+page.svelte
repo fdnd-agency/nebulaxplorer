@@ -67,6 +67,27 @@ gsap.utils.random(a, b)	 Geeft een willekeurig getal tussen a en b.
 		}
 	};
 
+	// Maakt één foto aan en laat hem verdwijnen 
+    // x en y = de plek van de muis
+	function createTrail(x, y) {
+
+		// Maak een nieuw <img>-element. Het staat nog NIET op de pagina.
+		const img = document.createElement("img");
+
+		// Geef het de CSS-klasse "image-trail" (grootte, afgeronde hoeken, enz.)
+		img.classList.add("image-trail");
+
+		// Kies welke foto: de foto op plek currentImageIndex uit de lijst
+		img.src = images[currentImageIndex];
+
+		// Zet het element nu echt op de pagina, in de container
+		container.appendChild(img);
+
+		// Ga naar de volgende foto. De % zorgt dat we na foto 8 weer bij foto 1 (index 0) beginnen.
+		// De % heet de modulo of restoperator.
+		// .lengt houdt bij waar die in lijsjte nummering is
+		currentImageIndex = (currentImageIndex + 1) % images.length;
+
 	@font-face {
 		font-family: "Maratype";
 		src: url("fonts/Maratype.otf") format("opentype");
