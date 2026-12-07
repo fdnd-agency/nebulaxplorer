@@ -43,10 +43,10 @@
 			beyond our sight.
 		</Paragraph>
 	</div>
-	<OrbitingSatellite />
-</section>
 
-<PartnerConstellation {organizations}/>
+	<OrbitingSatellite />
+	<PartnerConstellation {organizations} />
+</section>
 
 <style>
 	section {
@@ -55,6 +55,7 @@
 		padding: 3rem;
 		height: 50rem;
 		display: flex;
+
 		.text {
 			position: relative;
 			align-self: center;

@@ -3,7 +3,7 @@
 	let { organizations } = $props()
 </script>
 
-<ul>
+<ul class="partner-constellation">
 	{#each organizations as organization}
 		<li>
 			<span class="connection-line" aria-hidden="true"></span>
@@ -13,6 +13,9 @@
 </ul>
 
 <style>
+	.partner-constellation {
+		position: absolute;
+	}
 	ul {
 		list-style: none;
 		padding-left: 1.5rem;
