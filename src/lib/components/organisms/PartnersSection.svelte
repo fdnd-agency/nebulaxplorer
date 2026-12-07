@@ -46,8 +46,8 @@
 		</div>
 
 		<OrbitingSatellite />
-		<PartnerConstellation {organizations} />
 	</div>
+	<PartnerConstellation {organizations} />
 </section>
 
 <style>

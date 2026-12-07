@@ -1,11 +1,20 @@
 <script>
 	import { PartnerStar } from '../molecules'
 	let { organizations } = $props()
+
+	const xPositions = [65, 85, 45, 72, 90, 40, 60, 78, 55, 88]
 </script>
 
 <ul class="partner-constellation">
-	{#each organizations as organization}
-		<li>
+	{#each organizations as organization, i}
+		{@const xPosition = xPositions[i % xPositions.length]}
+		{@const yPosition = ((i + 0.5) / organizations.length) * 100}
+		<li
+			style={`
+		--x: ${xPosition}%; 
+		--y: ${yPosition}%;
+		`}
+		>
 			<span class="connection-line" aria-hidden="true"></span>
 			<PartnerStar {organization} />
 		</li>
@@ -15,14 +24,16 @@
 <style>
 	.partner-constellation {
 		position: absolute;
-	}
-	ul {
+		inset: 0;
 		list-style: none;
-		padding-left: 1.5rem;
+		padding: 0;
+		margin: 0;
 	}
 
 	li {
-		position: relative;
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
 		anchor-scope: --bullet, --figure;
 
 		--pulse-duration: 2s;
