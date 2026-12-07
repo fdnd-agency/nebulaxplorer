@@ -29,6 +29,10 @@
 			top: anchor(center);
 			left: anchor(right);
 			right: anchor(--figure left);
+			clip-path: inset(0 100% 0 0);
+			@media (prefers-reduced-motion: no-preference) {
+				animation: reveal 1.5s ease-out forwards;
+			}
 		}
 	}
 
