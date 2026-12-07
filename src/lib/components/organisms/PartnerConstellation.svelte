@@ -4,11 +4,12 @@
 </script>
 
 <ul>
-	<li>
-		{#each organizations as organization}
+	{#each organizations as organization}
+		<li>
+			<span class="connection-line" aria-hidden="true"></span>
 			<PartnerStar {organization} />
-		{/each}
-	</li>
+		</li>
+	{/each}
 </ul>
 
 <style>
@@ -19,22 +20,31 @@
 
 	li {
 		position: relative;
+		anchor-scope: --bullet, --figure;
+		.connection-line {
+			background-color: var(--color-neutral-lightest);
+			height: 0.1rem;
+			position-anchor: --bullet;
+			position: absolute;
+			top: anchor(center);
+			left: anchor(right);
+			right: anchor(--figure left);
+		}
 	}
 
 	li::before {
 		content: '';
 		position: absolute;
 		left: -1.5rem;
-		top: 1.8rem;
-
+		top: 2.5rem;
 		width: 1rem;
 		height: 1rem;
-
+		anchor-name: --bullet;
 		border-radius: 50%;
 		background: var(--color-neutral-lightest);
-        @media (prefers-reduced-motion:no-preference) {
-            animation: pulse 2s ease-out infinite;
-        }
+		@media (prefers-reduced-motion: no-preference) {
+			animation: pulse 2s ease-out infinite;
+		}
 	}
 	@keyframes pulse {
 		0% {

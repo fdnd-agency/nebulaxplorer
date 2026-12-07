@@ -8,7 +8,7 @@
 			src={`https://fdnd-agency.directus.app/assets/${organization.logo}`}
 			alt={organization.name}
 		/>
-		<span></span>
+		<span class="figure-underline" aria-hidden="true"></span>
 	</figure>
 </a>
 
@@ -19,12 +19,15 @@
 		width: fit-content;
 		padding: 1rem;
 		figure {
+			anchor-name: --figure;
 			clip-path: inset(0 100% 0 0);
 			animation: reveal 1.5s ease-out forwards;
 			display: flex;
 			flex-direction: column;
 			gap: var(--spacing-xs);
-			span {
+			border-left: solid var(--color-neutral-lightest) 0.12rem;
+			padding-left: var(--spacing-xs);
+			.figure-underline {
 				background-color: var(--color-accent-mid);
 				height: 0.4rem;
 				width: 100%;
