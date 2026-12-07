@@ -21,7 +21,9 @@
 		figure {
 			anchor-name: --figure;
 			clip-path: inset(0 100% 0 0);
-			animation: reveal 1.5s ease-out forwards;
+			@media (prefers-reduced-motion: no-preference) {
+				animation: reveal 1.5s ease-out forwards;
+			}
 			display: flex;
 			flex-direction: column;
 			gap: var(--spacing-xs);
