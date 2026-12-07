@@ -1,12 +1,12 @@
 <script>
 	import { Heading, Paragraph } from '../atoms'
 	import { PartnerStar, OrbitingSatellite } from '../molecules'
-	import { StarField } from '$lib/components/organisms'
+	import { StarField, PartnerConstellation } from '../organisms'
 	import { Canvas } from '@threlte/core'
 	let { organizations } = $props()
 </script>
 
-<section>
+<section class="partner-container">
 	<div class="starfield-contianer">
 		<Canvas>
 			<StarField
@@ -46,9 +46,7 @@
 	<OrbitingSatellite />
 </section>
 
-{#each organizations as organization}
-	<PartnerStar {organization} />
-{/each}
+<PartnerConstellation {organizations}/>
 
 <style>
 	section {
