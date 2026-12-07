@@ -199,10 +199,10 @@
 
 	/*typografie===================================================================================*/
 	--font-heading:
-		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans',
+		'Space Grotesk', 'Roboto', 'Verdana', 'Source Sans',
 		'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-body:
-		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue',
+		'Roboto', 'Source Sans', 'Verdana', 'Helvetica Neue',
 		Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-caption:
 		'Space Mono', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
