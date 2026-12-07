@@ -47,7 +47,7 @@
 		border-radius: 50%;
 		background: var(--color-neutral-lightest);
 		@media (prefers-reduced-motion: no-preference) {
-			animation: pulse 2s ease-out 0s forwards;
+			animation: pulse 2s ease-out 0s 2;
 		}
 	}
 </style>
