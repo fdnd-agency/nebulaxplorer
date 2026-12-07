@@ -25,7 +25,7 @@
 		content: '';
 		position: absolute;
 		left: -1.5rem;
-		top: 1.5rem;
+		top: 1.8rem;
 
 		width: 1rem;
 		height: 1rem;
