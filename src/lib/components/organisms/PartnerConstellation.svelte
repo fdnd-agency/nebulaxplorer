@@ -31,7 +31,7 @@
 			right: anchor(--figure left);
 			clip-path: inset(0 100% 0 0);
 			@media (prefers-reduced-motion: no-preference) {
-				animation: reveal 1.5s ease-out forwards;
+				animation: reveal 1.5s ease-out 2s forwards;
 			}
 		}
 	}
@@ -47,7 +47,7 @@
 		border-radius: 50%;
 		background: var(--color-neutral-lightest);
 		@media (prefers-reduced-motion: no-preference) {
-			animation: pulse 2s ease-out infinite;
+			animation: pulse 2s ease-out 0s forwards;
 		}
 	}
 </style>
