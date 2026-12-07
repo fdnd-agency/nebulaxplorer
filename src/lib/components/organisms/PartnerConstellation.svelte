@@ -54,6 +54,7 @@
 		height: 1rem;
 		anchor-name: --bullet;
 		border-radius: 50%;
+		transform: scale(1);
 		background: var(--color-neutral-lightest);
 		@media (prefers-reduced-motion: no-preference) {
 			animation: pulse var(--pulse-duration) ease-out 0s 2;
