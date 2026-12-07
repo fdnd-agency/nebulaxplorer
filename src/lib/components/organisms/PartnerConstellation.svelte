@@ -48,15 +48,15 @@
 	}
 	@keyframes pulse {
 		0% {
-			box-shadow: 0 0 0 0 hsl(from var(--color-accent-mid) h s l / 0.7);
+			box-shadow: 0 0 0 0 hsl(from var(--color-neutral-lightest) h s l / 0.7);
 		}
 
 		70% {
-			box-shadow: 0 0 0 10px hsl(from var(--color-accent-mid) h s l / 0);
+			box-shadow: 0 0 0 10px hsl(from var(--color-neutral-lightest) h s l / 0);
 		}
 
 		100% {
-			box-shadow: 0 0 0 0 hsl(from var(--color-accent-mid) h s l / 0);
+			box-shadow: 0 0 0 0 hsl(from var(--color-neutral-lightest) h s l / 0);
 		}
 	}
 </style>
