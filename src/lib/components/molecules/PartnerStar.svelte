@@ -18,31 +18,37 @@
 		display: block;
 		width: fit-content;
 		padding: 1rem;
+
 		figure {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-xs);
+
 			anchor-name: --figure;
 			clip-path: inset(0 100% 0 0);
+
+			border-left: solid var(--color-neutral-lightest) 0.12rem;
+			padding-left: var(--spacing-xs);
+
 			@media (prefers-reduced-motion: no-preference) {
 				animation: reveal var(--figure-duration) ease-out
 					var(--figure-delay) forwards;
 			}
-			display: flex;
-			flex-direction: column;
-			gap: var(--spacing-xs);
-			border-left: solid var(--color-neutral-lightest) 0.12rem;
-			padding-left: var(--spacing-xs);
+
 			.figure-underline {
-				background-color: var(--color-accent-mid);
-				height: 0.4rem;
-				width: 100%;
 				display: block;
+				width: 100%;
+				height: 0.4rem;
+				background-color: var(--color-accent-mid);
 			}
 		}
 	}
+
 	.organization img {
 		display: block;
 		width: 5rem;
-		aspect-ratio: 6/3;
 		height: auto;
+		aspect-ratio: 6/3;
 		background: black;
 		padding: 0.4rem;
 		padding-bottom: 0.5rem;
