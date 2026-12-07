@@ -21,6 +21,14 @@
 	li {
 		position: relative;
 		anchor-scope: --bullet, --figure;
+		--pulse-duration: 1s;
+		--connection-duration: 1.1s;
+		--figure-duration: 1s;
+
+		--connection-delay: var(--pulse-duration);
+		--figure-delay: calc(
+			var(--connection-delay) + var(--connection-duration)
+		);
 		.connection-line {
 			background-color: var(--color-neutral-lightest);
 			height: 0.1rem;
@@ -31,7 +39,8 @@
 			right: anchor(--figure left);
 			clip-path: inset(0 100% 0 0);
 			@media (prefers-reduced-motion: no-preference) {
-				animation: reveal 1.5s ease-out 2s forwards;
+				animation: reveal var(--connection-duration) ease-out
+					var(--connection-delay) forwards;
 			}
 		}
 	}
@@ -47,7 +56,7 @@
 		border-radius: 50%;
 		background: var(--color-neutral-lightest);
 		@media (prefers-reduced-motion: no-preference) {
-			animation: pulse 2s ease-out 0s 2;
+			animation: pulse var(--pulse-duration) ease-out 0s 2;
 		}
 	}
 </style>

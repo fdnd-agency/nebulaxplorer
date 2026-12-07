@@ -22,7 +22,8 @@
 			anchor-name: --figure;
 			clip-path: inset(0 100% 0 0);
 			@media (prefers-reduced-motion: no-preference) {
-				animation: reveal 1.5s ease-out 3.5s forwards;
+				animation: reveal var(--figure-duration) ease-out
+					var(--figure-delay) forwards;
 			}
 			display: flex;
 			flex-direction: column;
