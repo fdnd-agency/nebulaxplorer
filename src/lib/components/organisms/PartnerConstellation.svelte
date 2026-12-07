@@ -21,11 +21,11 @@
 	li {
 		position: relative;
 		anchor-scope: --bullet, --figure;
-		--pulse-duration: 1s;
-		--connection-duration: 1.1s;
+		--pulse-duration: 2s;
+		--connection-duration: 1s;
 		--figure-duration: 1s;
 
-		--connection-delay: var(--pulse-duration);
+		--connection-delay: calc(var(--pulse-duration) / 2);
 		--figure-delay: calc(
 			var(--connection-delay) + var(--connection-duration)
 		);
