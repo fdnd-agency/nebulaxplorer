@@ -44,9 +44,4 @@
 		padding: 0.4rem;
 		padding-bottom: 0.5rem;
 	}
-	@keyframes reveal {
-		to {
-			clip-path: inset(0 0 0 0);
-		}
-	}
 </style>

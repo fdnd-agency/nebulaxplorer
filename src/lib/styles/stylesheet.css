@@ -192,15 +192,18 @@
 	);
 
 	color-scheme: light dark;
-	--background: light-dark(var(--color-neutral-lightest), var(--color-brand-darkest));
+	--background: light-dark(
+		var(--color-neutral-lightest),
+		var(--color-brand-darkest)
+	);
 
 	/*typografie===================================================================================*/
 	--font-heading:
-		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
-		Helvetica, 'Arial Black', Arial, sans-serif;
+		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans',
+		'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-body:
-		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue', Helvetica,
-		'Arial Black', Arial, sans-serif;
+		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue',
+		Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-caption:
 		'Space Mono', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
 		Helvetica, 'Arial Black', Arial, sans-serif;
@@ -372,4 +375,24 @@ a {
 	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
+}
+
+@keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 hsl(from var(--color-neutral-lightest) h s l / 0.7);
+	}
+
+	70% {
+		box-shadow: 0 0 0 10px hsl(from var(--color-neutral-lightest) h s l / 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 hsl(from var(--color-neutral-lightest) h s l / 0);
+	}
+}
+
+@keyframes reveal {
+	to {
+		clip-path: inset(0 0 0 0);
+	}
 }
