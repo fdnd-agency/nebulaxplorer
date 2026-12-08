@@ -97,9 +97,11 @@
 				}
 
 				dt {
+					font-family: var(--font-heading);
 					font-size: var(--step-1);
-					color: var(--color-accent-mid);
 					font-weight: bold;
+					text-wrap: balance;
+					color: var(--color-accent-mid);
 				}
 
 				dd {
