@@ -11,10 +11,11 @@
 		<h2>A mission built on three pillars</h2>
 		<p>
 			NEBULA-Xplorer is the Netherlands Educational Satellite for
-			Exploration of Binary Linked Astrophysics. Our motto is “ad astra
-			ingenio iuventutis” which stands for “to the starts by the genius of
-			youth”. This is largely reflected in our mission, which stands on
-			the following three pillars:
+			Exploration of Binary Linked Astrophysics. Our motto is “<b>
+				ad astra ingenio iuventutis
+			</b>” which stands for “<b>to the starts by the genius of youth</b
+			>”. This is largely reflected in our mission, which stands on the
+			following three pillars:
 		</p>
 	</div>
 
@@ -69,6 +70,14 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-lg);
+
+		.introduction {
+			p {
+				b {
+					color: var(--color-accent-mid);
+				}
+			}
+		}
 
 		.navigation {
 			display: flex;
