@@ -61,33 +61,36 @@
 
 <style>
 	.key-facts {
+		container: key-facts / inline-size;
 		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-lg);
-
-		@media (min-width: 48rem) {
-			flex-direction: row-reverse;
-			align-items: center;
-			gap: var(--spacing-xl);
-		}
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-xl);
 
 		.list,
 		.visual {
-			flex: 1 1 0;
-			min-width: 0;
+			flex: 1 1 100%;
+		}
+
+		@container key-facts (min-width: 64rem) {
+			.list,
+			.visual {
+				flex-basis: 0;
+			}
+
+			.visual {
+				order: -1;
+			}
 		}
 
 		.list {
-			container: key-facts / inline-size;
-
 			dl {
 				display: grid;
 				grid-template-columns: 1fr;
-				gap: var(--spacing-lg) var(--spacing-xl);
+				gap: var(--spacing-lg);
 
 				@container key-facts (min-width: 36rem) {
-					grid-template-columns: repeat(2, 1fr);
-					grid-template-rows: repeat(3, auto);
+					grid-template-columns: 1fr 1fr;
 				}
 
 				div {
