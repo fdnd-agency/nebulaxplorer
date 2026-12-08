@@ -65,6 +65,18 @@
 		flex-direction: column;
 		gap: var(--spacing-lg);
 
+		@media (min-width: 48rem) {
+			flex-direction: row-reverse;
+			align-items: center;
+			gap: var(--spacing-xl);
+		}
+
+		.list,
+		.visual {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+
 		.list {
 			dl {
 				display: grid;
