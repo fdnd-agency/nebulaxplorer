@@ -96,9 +96,16 @@
 					gap: var(--spacing-sm);
 					padding: var(--spacing-md);
 					background-color: var(--color-brand-darker);
+					border: 1px solid var(--color-brand-darker);
+					transition: 0.3s;
 
 					@container pillars (min-width: 48rem) {
 						padding-block-start: var(--spacing-2xl);
+					}
+
+					&:hover {
+						background-color: var(--color-brand-dark);
+						border: 1px solid var(--color-accent-mid);
 					}
 
 					h3 {
