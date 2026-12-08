@@ -67,6 +67,7 @@
 
 <style>
 	.three-pillars {
+		container: pillars / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-lg);
@@ -80,22 +81,28 @@
 		}
 
 		.navigation {
-			display: flex;
-			flex-direction: column;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
 			gap: var(--spacing-md);
 
 			a {
 				text-decoration: none;
+
 				article {
-					background-color: var(--color-brand-darker);
-					padding: var(--spacing-md);
+					position: relative;
+					block-size: 100%;
 					display: flex;
 					flex-direction: column;
 					gap: var(--spacing-sm);
-					position: relative;
+					padding: var(--spacing-md);
+					background-color: var(--color-brand-darker);
+
+					@container pillars (min-width: 48rem) {
+						padding-block-start: var(--spacing-2xl);
+					}
 
 					h3 {
-						padding-inline-end: var(--spacing-lg);
+						padding-inline-end: var(--spacing-xl);
 					}
 
 					.arrow {
