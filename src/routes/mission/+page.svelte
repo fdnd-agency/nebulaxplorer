@@ -50,11 +50,13 @@
 			</div>
 		</dl>
 	</div>
-	<Image
-		src={xrayReverberation}
-		rounded={false}
-		sizes="(min-width: 48rem) 50vw, 100vw"
-	/>
+	<div class="visual">
+		<Image
+			src={xrayReverberation}
+			rounded={false}
+			sizes="(min-width: 48rem) 50vw, 100vw"
+		/>
+	</div>
 </section>
 
 <style>
