@@ -78,11 +78,23 @@
 		}
 
 		.list {
+			container: key-facts / inline-size;
+
 			dl {
 				display: grid;
 				grid-template-columns: 1fr;
-				grid-template-rows: auto;
-				gap: var(--spacing-md);
+				gap: var(--spacing-lg) var(--spacing-xl);
+
+				@container key-facts (min-width: 36rem) {
+					grid-template-columns: repeat(2, 1fr);
+					grid-template-rows: repeat(3, auto);
+				}
+
+				div {
+					display: flex;
+					flex-direction: column;
+					gap: var(--spacing-xs);
+				}
 
 				dt {
 					font-size: var(--step-1);
