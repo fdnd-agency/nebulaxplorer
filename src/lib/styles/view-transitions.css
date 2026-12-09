@@ -16,7 +16,12 @@
 
 @keyframes acid-reveal {
 	from {
-		clip-path: circle(0% at 0% 100%);
+		clip-path: circle(0% at 50% 50%);
+	}
+	to {
+		clip-path: circle(75% at 50% 50%);
+	}
+}
 
 @keyframes acid-blob {
 	from {
