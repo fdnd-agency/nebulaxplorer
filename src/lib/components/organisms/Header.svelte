@@ -1,7 +1,7 @@
 <script>
 	import { HamburgerButton, SkipLink } from '../atoms'
 	import { Navigation, Search } from '../molecules'
-	import logo from '$lib/assets/logos/sron-logo.webp'
+	import logo from '$lib/assets/logos/sron-logo.webp?enhanced&w=480;240'
 
 	let { pages } = $props()
 
@@ -30,7 +30,7 @@
 		<Search />
 	</section>
 
-	<img src={logo} alt="SRON logo" />
+	<enhanced:img src={logo} alt="SRON logo" />
 
 	<section id="menu" popover ontoggle={handleToggle}>
 		<div class="menu-close">

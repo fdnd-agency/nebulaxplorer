@@ -1,6 +1,6 @@
 <script>
-    import sronLogo from '$lib/assets/logos/SRON_Academy_OnSpaceBlue-1024x422.png';
-    import sronWhiteLogo from '$lib/assets/logos/SRON_Full_White.webp';
+    import sronLogo from '$lib/assets/logos/SRON_Academy_OnSpaceBlue-1024x422.png?enhanced&w=460;230';
+    import sronWhiteLogo from '$lib/assets/logos/SRON_Full_White.webp?enhanced&w=400;200';
 
     import blueSky from '$lib/assets/images/Social_Icon_BlueSky.png';
     import instagram from '$lib/assets/images/Social_Icon_Instagram.png';
@@ -10,9 +10,9 @@
 <footer>
 	<div class="footer-top">
 		<a href="/"
-			><img
+			><enhanced:img
 				class="logosron"
-				src="{sronLogo}"
+				src={sronLogo}
 				alt="logo of sron academy"
 				width="230"
 				height="100"
@@ -34,9 +34,9 @@
 		</address>
 
 		<a href="https://www.sron.nl/"
-			><img
+			><enhanced:img
 				class="white-logo-sron"
-				src="{sronWhiteLogo}"
+				src={sronWhiteLogo}
 				alt="full white logo of sron"
 				width="200"
 				height="45"
