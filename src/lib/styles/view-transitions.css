@@ -20,10 +20,21 @@
 	}
 
 	@supports (clip-path: shape(from 0 0, line to 0 0)) {
-		::view-transition-new(root) {
-			animation-name: acid-blob;
+		::view-transition {
+			background: hsl(var(--accent-h) 100% 55%);
+		}
+
+		::view-transition-image-pair(root) {
 			--blob-x: random(20%, 80%);
 			--blob-y: random(20%, 80%);
+		}
+
+		::view-transition-old(root) {
+			animation: acid-blob 500ms ease-in reverse both;
+		}
+
+		::view-transition-new(root) {
+			animation: acid-blob 600ms ease-out 400ms both;
 		}
 	}
 }
