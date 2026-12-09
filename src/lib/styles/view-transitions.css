@@ -27,7 +27,21 @@
 
 	@supports (clip-path: shape(from 0 0, line to 0 0)) {
 		::view-transition {
-			background: hsl(var(--accent-h) 100% 55%);
+			--acid-hot: hsl(var(--accent-h) 100% 55%);
+			--acid-cool: hsl(var(--secondary-h) 100% 50%);
+			--acid-ink: var(--color-brand-darkest);
+
+			--acid-angle: random(0deg, 360deg);
+
+			background:
+				linear-gradient(
+					var(--acid-angle),
+					transparent 50%,
+					var(--acid-hot) 50%
+				),
+				radial-gradient(circle, var(--acid-ink) 35%, transparent 37%) 0
+					0 / 1rem 1rem,
+				var(--acid-cool);
 		}
 
 		::view-transition-image-pair(root) {
