@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-old(root) {
+		animation: none;
+	}
+
+	::view-transition-new(root) {
+		animation: acid-reveal 1s ease-in-out;
+	}
+}
+
+@keyframes acid-reveal {
+	from {
+		clip-path: circle(0% at 0% 100%);
+	}
+	to {
+		clip-path: circle(100% at 50% 50%);
+	}
+}

@@ -1,9 +1,10 @@
 <script>
 	import favicon from '$lib/assets/favicon.svg'
 	import '$lib/styles/stylesheet.css'
+	import '$lib/styles/view-transitions.css'
 	import { pages } from '$lib/data/pages'
 	import { Hero, Footer, Locations, Header } from '$lib/components/organisms'
-	
+
 	let { children } = $props()
 
 	import { onNavigate } from '$app/navigation'
@@ -29,7 +30,7 @@
 <Hero {pages} />
 
 <main id="main">
-  {@render children()}
+	{@render children()}
 </main>
 
 <Locations />
