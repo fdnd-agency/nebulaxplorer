@@ -1,12 +1,12 @@
 @property --blob-x {
 	syntax: '<percentage>';
-	inherits: false;
+	inherits: true;
 	initial-value: 50%;
 }
 
 @property --blob-y {
 	syntax: '<percentage>';
-	inherits: false;
+	inherits: true;
 	initial-value: 50%;
 }
 
