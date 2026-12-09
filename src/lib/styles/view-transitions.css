@@ -51,19 +51,15 @@
 @keyframes acid-blob {
 	from {
 		clip-path: shape(
-			from var(--blob-x) calc(var(--blob-y) - 3%),
-			curve to calc(var(--blob-x) + 3%) var(--blob-y) with
-				calc(var(--blob-x) + 4%) calc(var(--blob-y) - 5%) /
-				calc(var(--blob-x) + 5%) calc(var(--blob-y) - 2%),
-			curve to var(--blob-x) calc(var(--blob-y) + 3%) with
-				calc(var(--blob-x) + 2%) calc(var(--blob-y) + 3%) /
-				calc(var(--blob-x) + 3%) calc(var(--blob-y) + 5%),
-			curve to calc(var(--blob-x) - 3%) var(--blob-y) with
-				calc(var(--blob-x) - 4%) calc(var(--blob-y) + 4%) /
-				calc(var(--blob-x) - 5%) calc(var(--blob-y) + 1%),
-			curve to var(--blob-x) calc(var(--blob-y) - 3%) with
-				calc(var(--blob-x) - 2%) calc(var(--blob-y) - 1%) /
-				calc(var(--blob-x) - 3%) calc(var(--blob-y) - 4%),
+			from var(--blob-x) var(--blob-y),
+			curve to var(--blob-x) var(--blob-y) with var(--blob-x)
+				var(--blob-y) / var(--blob-x) var(--blob-y),
+			curve to var(--blob-x) var(--blob-y) with var(--blob-x)
+				var(--blob-y) / var(--blob-x) var(--blob-y),
+			curve to var(--blob-x) var(--blob-y) with var(--blob-x)
+				var(--blob-y) / var(--blob-x) var(--blob-y),
+			curve to var(--blob-x) var(--blob-y) with var(--blob-x)
+				var(--blob-y) / var(--blob-x) var(--blob-y),
 			close
 		);
 	}
