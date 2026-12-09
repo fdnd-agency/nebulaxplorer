@@ -10,6 +10,12 @@
 	initial-value: 50%;
 }
 
+@property --acid-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 135deg;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	::view-transition-old(root) {
 		animation: none;
