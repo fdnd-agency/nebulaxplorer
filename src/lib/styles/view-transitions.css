@@ -11,8 +11,26 @@
 @keyframes acid-reveal {
 	from {
 		clip-path: circle(0% at 0% 100%);
+
+@keyframes acid-blob {
+	from {
+		clip-path: shape(
+			from 50% 47%,
+			curve to 53% 50% with 54% 45% / 55% 48%,
+			curve to 50% 53% with 52% 53% / 53% 55%,
+			curve to 47% 50% with 46% 54% / 45% 51%,
+			curve to 50% 47% with 48% 49% / 47% 46%,
+			close
+		);
 	}
 	to {
-		clip-path: circle(100% at 50% 50%);
+		clip-path: shape(
+			from 60% -40%,
+			curve to 150% 40% with 120% -50% / 140% 0%,
+			curve to 40% 150% with 160% 110% / 90% 160%,
+			curve to -50% 60% with 0% 140% / -60% 120%,
+			curve to 60% -40% with -40% 0% / 0% -60%,
+			close
+		);
 	}
 }
