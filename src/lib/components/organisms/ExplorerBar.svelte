@@ -101,6 +101,8 @@
 			gap: var(--spacing-sm);
 			padding: var(--spacing-md) var(--spacing-lg) var(--spacing-sm)
 				2.5rem;
+			/* The list scrolls under the path: a line keeps them apart */
+			border-bottom: 1px solid var(--explorer-line);
 
 			@container satellite (width < 720px) {
 				position: relative;
