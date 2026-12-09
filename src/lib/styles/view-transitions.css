@@ -22,6 +22,8 @@
 	@supports (clip-path: shape(from 0 0, line to 0 0)) {
 		::view-transition-new(root) {
 			animation-name: acid-blob;
+			--blob-x: random(20%, 80%);
+			--blob-y: random(20%, 80%);
 		}
 	}
 }
