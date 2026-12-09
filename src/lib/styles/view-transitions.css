@@ -1,3 +1,15 @@
+@property --blob-x {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 50%;
+}
+
+@property --blob-y {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 50%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	::view-transition-old(root) {
 		animation: none;
