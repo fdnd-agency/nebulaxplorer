@@ -24,9 +24,11 @@
 
 	let scrollElement = $state()
 	let scrollTimeout = null
+	let scrollRequestNumber = 0
 
 	function scrollToNode(id, smooth) {
 		clearTimeout(scrollTimeout)
+		const requestNumber = ++scrollRequestNumber
 		const reduceMotion = window.matchMedia(
 			'(prefers-reduced-motion: reduce)',
 		).matches
@@ -60,7 +62,12 @@
 				behavior,
 			})
 		}
-		scrollTimeout = setTimeout(scroll, animate ? 280 : 0)
+		// Measure once the web fonts are in: text in the fallback font wraps
+		// differently, so the rows would move after the scroll
+		document.fonts.ready.then(() => {
+			if (requestNumber !== scrollRequestNumber) return
+			scrollTimeout = setTimeout(scroll, animate ? 280 : 0)
+		})
 	}
 
 	$effect(() => {
