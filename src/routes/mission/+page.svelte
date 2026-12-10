@@ -105,9 +105,26 @@
 
 <style>
 	.core-values {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-lg);
+		container: core-values / inline-size;
+
+		.content {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-lg);
+
+			@container core-values (min-width: 48rem) {
+				flex-direction: row;
+				align-items: center;
+				gap: var(--spacing-xl);
+			}
+		}
+
+		.introduction,
+		.wheel {
+			@container core-values (min-width: 48rem) {
+				flex: 1;
+			}
+		}
 
 		.wheel {
 			height: 25rem;
