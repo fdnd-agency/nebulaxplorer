@@ -4,7 +4,6 @@
 
 	let { items = [], label, hubLabel } = $props()
 
-	// Clicking an item scrolls its middle to the middle of the wheel
 	function centerOnClick(list) {
 		list.addEventListener('click', (event) => {
 			const item = event.target.closest('li')
@@ -52,6 +51,10 @@
 			scroll-snap-type: y mandatory;
 			scrollbar-width: none;
 			position: relative;
+
+			&:focus-visible {
+				outline-offset: -0.3em;
+			}
 
 			@media (prefers-reduced-motion: no-preference) {
 				scroll-behavior: smooth;
