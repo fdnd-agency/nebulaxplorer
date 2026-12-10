@@ -12,5 +12,8 @@
 			smooth to 50% 15%,
 			close
 		);
+		mix-blend-mode: difference;
+	}
+
 	}
 }
