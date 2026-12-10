@@ -1,4 +1,3 @@
-/* Width of the transparent scan line: 0px = solid page, 2px = stripes */
 @property --stripe {
 	syntax: '<length>';
 	inherits: false;
@@ -14,7 +13,8 @@
 		::view-transition-group(root) {
 			animation:
 				flow 1600ms ease-in-out both,
-				scan 1600ms ease-in-out both;
+				scan 1600ms ease-in-out both,
+				roll 1600ms linear both;
 			mask-image: repeating-linear-gradient(
 				to bottom,
 				#000 0 calc(4px - var(--stripe)),
@@ -40,22 +40,29 @@
 			0%,
 			100% {
 				--stripe: 0px;
-				filter: invert(0);
+				filter: invert(0) hue-rotate(0deg) saturate(1);
 			}
 
-			40%,
+			40% {
+				--stripe: 2px;
+				filter: invert(1) hue-rotate(0deg) saturate(3);
+			}
+
 			70% {
 				--stripe: 2px;
-				filter: invert(1);
+				filter: invert(1) hue-rotate(180deg) saturate(3);
 			}
 		}
 
-		/*
-			Every curve has its own control point (no smooth to): a curve always stays
-			inside the area of its points and control points, so with everything
-			between 10% and 90% the shards can never leave the screen.
-			All four keyframes use the same commands, so the browser can morph them.
-		*/
+		@keyframes roll {
+			from {
+				mask-position: 0 0;
+			}
+			to {
+				mask-position: 0 48px;
+			}
+		}
+
 		@keyframes flow {
 			0%,
 			100% {
