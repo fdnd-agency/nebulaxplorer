@@ -4,26 +4,6 @@
 	}
 
 	::view-transition-group(root) {
-		clip-path: shape(
-			from 28% 8%,
-			curve to 46% 22% with 46% 6%,
-			smooth to 28% 38%,
-			smooth to 8% 22%,
-			smooth to 28% 8%,
-			close,
-			move to 76% 5%,
-			curve to 90% 30% with 92% 8%,
-			smooth to 76% 55%,
-			smooth to 60% 30%,
-			smooth to 76% 5%,
-			close,
-			move to 50% 55%,
-			curve to 76% 72% with 74% 52%,
-			smooth to 50% 93%,
-			smooth to 24% 72%,
-			smooth to 50% 55%,
-			close
-		);
 		mix-blend-mode: difference;
 		animation: flow 1000ms ease-in-out both;
 	}
@@ -50,12 +30,55 @@
 		}
 	}
 
-	/*
-		The blobs morph from the clip-path above to a random end shape.
-		The top points stay fixed: they start and close each blob.
-	*/
 	@keyframes flow {
-		to {
+		0%,
+		100% {
+			clip-path: shape(
+				from 50% -100%,
+				curve to 200% 50% with 200% -100%,
+				smooth to 50% 200%,
+				smooth to -100% 50%,
+				smooth to 50% -100%,
+				close,
+				move to 50% -100%,
+				curve to 200% 50% with 200% -100%,
+				smooth to 50% 200%,
+				smooth to -100% 50%,
+				smooth to 50% -100%,
+				close,
+				move to 50% -100%,
+				curve to 200% 50% with 200% -100%,
+				smooth to 50% 200%,
+				smooth to -100% 50%,
+				smooth to 50% -100%,
+				close
+			);
+		}
+
+		40% {
+			clip-path: shape(
+				from 28% 8%,
+				curve to random(40%, 54%) random(14%, 30%) with 46% 6%,
+				smooth to random(20%, 36%) random(32%, 46%),
+				smooth to random(2%, 14%) random(14%, 30%),
+				smooth to 28% 8%,
+				close,
+				move to 76% 5%,
+				curve to random(84%, 98%) random(20%, 40%) with 92% 8%,
+				smooth to random(68%, 84%) random(48%, 62%),
+				smooth to random(54%, 66%) random(20%, 40%),
+				smooth to 76% 5%,
+				close,
+				move to 50% 55%,
+				curve to random(68%, 86%) random(64%, 80%) with 74% 52%,
+				smooth to random(40%, 60%) random(86%, 98%),
+				smooth to random(14%, 32%) random(64%, 80%),
+				smooth to 50% 55%,
+				close
+			);
+		}
+
+		70% {
 			clip-path: shape(
 				from 48% 20%,
 				curve to random(10%, 90%) random(10%, 90%) with 70% 16%,
