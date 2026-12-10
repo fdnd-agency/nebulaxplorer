@@ -18,6 +18,7 @@
 </script>
 
 <section class="fact-showcase" aria-labelledby="{id}-title">
+	<div class="list prose">
 		<Heading headingLevel={2} id="{id}-title">{title}</Heading>
 		<FactList {items} />
 	</div>
