@@ -383,3 +383,9 @@ a {
 	white-space: nowrap;
 	border: 0;
 }
+
+@property --num {
+	syntax: '<integer>';
+	initial-value: 0;
+	inherits: false;
+}

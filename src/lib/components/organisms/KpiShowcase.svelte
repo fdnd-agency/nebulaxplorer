@@ -1,5 +1,5 @@
 <script>
-	import { Heading, Paragraph, TextAccent } from '$lib/components/atoms'
+	import { Heading, Paragraph, TextAccent, StatCounter } from '$lib/components/atoms'
 </script>
 
 <section class="prose">
@@ -33,21 +33,21 @@
 			<tbody>
 				<tr>
 					<th scope="row" class="visually-hidden">Requirement</th>
-					<td>0.5 – 10 <span class="unit">keV</span></td>
+					<td><StatCounter numbers={[0.5]} /> – <StatCounter numbers={[10]} /> <span class="unit">keV</span></td>
 					<td>
-						100 <span class="unit">eV @ 1 keV</span><br />
-						150 <span class="unit">eV @ 6 keV</span>
+						<StatCounter numbers={[100]} /> <span class="unit">eV @ 1 keV</span><br />
+						<StatCounter numbers={[150]} /> <span class="unit">eV @ 6 keV</span>
 					</td>
-					<td>5 <span class="unit">arcmin diameter</span></td>
-					<td>10 <span class="unit">µs</span></td>
+					<td><StatCounter numbers={[5]} /> <span class="unit">arcmin diameter</span></td>
+					<td><StatCounter numbers={[10]} /> <span class="unit">µs</span></td>
 					<td>
-						50 <span class="unit">cm² @ 1 keV</span><br />
-						15 <span class="unit">cm² @ 6 keV</span>
+						<StatCounter numbers={[50]} /> <span class="unit">cm² @ 1 keV</span><br />
+						<StatCounter numbers={[15]} /> <span class="unit">cm² @ 6 keV</span>
 					</td>
 				</tr>
 				<tr class="goal">
 					<th scope="row" class="visually-hidden">Goal</th>
-					<td>0.2 – 15 <span class="unit">keV</span></td>
+					<td><StatCounter numbers={[0.2]} /> – <StatCounter numbers={[15]} /> <span class="unit">keV</span></td>
 					<td>-</td>
 					<td>-</td>
 					<td>1 <span class="unit">µs</span></td>
@@ -92,7 +92,7 @@
 					60%
 			);
 	}
-    
+
     /* Remove the border from the first data column (the one next to the row header) */
 	thead th:nth-child(2),
 	tbody th + td {
