@@ -25,6 +25,7 @@
 			close
 		);
 		mix-blend-mode: difference;
+		animation: flow 1000ms ease-in-out both;
 	}
 
 	::view-transition-image-pair(root) {
@@ -46,6 +47,35 @@
 	@keyframes acid-swap {
 		from {
 			opacity: 0;
+		}
+	}
+
+	/*
+		The blobs morph from the clip-path above to a random end shape.
+		The top points stay fixed: they start and close each blob.
+	*/
+	@keyframes flow {
+		to {
+			clip-path: shape(
+				from 48% 20%,
+				curve to random(10%, 90%) random(10%, 90%) with 70% 16%,
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to 48% 20%,
+				close,
+				move to 66% 35%,
+				curve to random(10%, 90%) random(10%, 90%) with 84% 36%,
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to 66% 35%,
+				close,
+				move to 25% 35%,
+				curve to random(10%, 90%) random(10%, 90%) with 46% 32%,
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to random(10%, 90%) random(10%, 90%),
+				smooth to 25% 35%,
+				close
+			);
 		}
 	}
 }
