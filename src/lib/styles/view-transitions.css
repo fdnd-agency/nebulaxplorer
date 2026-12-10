@@ -50,27 +50,33 @@
 			}
 		}
 
+		/*
+			Every curve has its own control point (no smooth to): a curve always stays
+			inside the area of its points and control points, so with everything
+			between 10% and 90% the shards can never leave the screen.
+			All four keyframes use the same commands, so the browser can morph them.
+		*/
 		@keyframes flow {
 			0%,
 			100% {
 				clip-path: shape(
 					from 50% -100%,
 					curve to 200% 50% with 200% -100%,
-					smooth to 50% 200%,
-					smooth to -100% 50%,
-					smooth to 50% -100%,
+					curve to 50% 200% with 200% 200%,
+					curve to -100% 50% with -100% 200%,
+					curve to 50% -100% with -100% -100%,
 					close,
 					move to 50% -100%,
 					curve to 200% 50% with 200% -100%,
-					smooth to 50% 200%,
-					smooth to -100% 50%,
-					smooth to 50% -100%,
+					curve to 50% 200% with 200% 200%,
+					curve to -100% 50% with -100% 200%,
+					curve to 50% -100% with -100% -100%,
 					close,
 					move to 50% -100%,
 					curve to 200% 50% with 200% -100%,
-					smooth to 50% 200%,
-					smooth to -100% 50%,
-					smooth to 50% -100%,
+					curve to 50% 200% with 200% 200%,
+					curve to -100% 50% with -100% 200%,
+					curve to 50% -100% with -100% -100%,
 					close
 				);
 			}
@@ -79,21 +85,21 @@
 				clip-path: shape(
 					from 28% 8%,
 					curve to random(40%, 54%) random(14%, 30%) with 46% 6%,
-					smooth to random(20%, 36%) random(32%, 46%),
-					smooth to random(2%, 14%) random(14%, 30%),
-					smooth to 28% 8%,
+					curve to random(20%, 36%) random(32%, 46%) with 46% 38%,
+					curve to random(2%, 14%) random(14%, 30%) with 10% 38%,
+					curve to 28% 8% with 6% 6%,
 					close,
 					move to 76% 5%,
 					curve to random(84%, 98%) random(20%, 40%) with 92% 8%,
-					smooth to random(68%, 84%) random(48%, 62%),
-					smooth to random(54%, 66%) random(20%, 40%),
-					smooth to 76% 5%,
+					curve to random(68%, 84%) random(48%, 62%) with 88% 52%,
+					curve to random(54%, 66%) random(20%, 40%) with 64% 58%,
+					curve to 76% 5% with 56% 2%,
 					close,
 					move to 50% 55%,
 					curve to random(68%, 86%) random(64%, 80%) with 74% 52%,
-					smooth to random(40%, 60%) random(86%, 98%),
-					smooth to random(14%, 32%) random(64%, 80%),
-					smooth to 50% 55%,
+					curve to random(40%, 60%) random(86%, 98%) with 78% 92%,
+					curve to random(14%, 32%) random(64%, 80%) with 22% 94%,
+					curve to 50% 55% with 26% 50%,
 					close
 				);
 			}
@@ -102,21 +108,27 @@
 				clip-path: shape(
 					from 48% 20%,
 					curve to random(10%, 90%) random(10%, 90%) with 70% 16%,
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to 48% 20%,
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to 48% 20% with random(10%, 90%) random(10%, 90%),
 					close,
 					move to 66% 35%,
 					curve to random(10%, 90%) random(10%, 90%) with 84% 36%,
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to 66% 35%,
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to 66% 35% with random(10%, 90%) random(10%, 90%),
 					close,
 					move to 25% 35%,
 					curve to random(10%, 90%) random(10%, 90%) with 46% 32%,
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to random(10%, 90%) random(10%, 90%),
-					smooth to 25% 35%,
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to random(10%, 90%) random(10%, 90%) with
+						random(10%, 90%) random(10%, 90%),
+					curve to 25% 35% with random(10%, 90%) random(10%, 90%),
 					close
 				);
 			}
