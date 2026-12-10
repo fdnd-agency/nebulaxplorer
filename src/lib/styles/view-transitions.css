@@ -22,4 +22,18 @@
 			transparent 2px 4px
 		);
 	}
+
+	::view-transition-old(root) {
+		animation: none;
+	}
+
+	::view-transition-new(root) {
+		animation: acid-swap 400ms step-end both;
+	}
+
+	@keyframes acid-swap {
+		from {
+			opacity: 0;
+		}
+	}
 }
