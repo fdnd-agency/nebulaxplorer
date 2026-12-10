@@ -1,3 +1,10 @@
+/* Width of the transparent scan line: 0px = solid page, 2px = stripes */
+@property --stripe {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	@supports (width: random(1px, 2px)) {
 		::view-transition {
@@ -5,15 +12,13 @@
 		}
 
 		::view-transition-group(root) {
-			filter: invert(1);
-			animation: flow 1600ms ease-in-out both;
-		}
-
-		::view-transition-image-pair(root) {
+			animation:
+				flow 1600ms ease-in-out both,
+				scan 1600ms ease-in-out both;
 			mask-image: repeating-linear-gradient(
 				to bottom,
-				#000 0 2px,
-				transparent 2px 4px
+				#000 0 calc(4px - var(--stripe)),
+				transparent 0 4px
 			);
 		}
 
@@ -28,6 +33,20 @@
 		@keyframes acid-swap {
 			from {
 				opacity: 0;
+			}
+		}
+
+		@keyframes scan {
+			0%,
+			100% {
+				--stripe: 0px;
+				filter: invert(0);
+			}
+
+			40%,
+			70% {
+				--stripe: 2px;
+				filter: invert(1);
 			}
 		}
 
