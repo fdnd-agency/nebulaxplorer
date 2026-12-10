@@ -1,15 +1,17 @@
 <script>
-	let { number, title, description } = $props()
+	import { Heading, Paragraph } from '$lib/components/atoms'
+
+	let { number, title, description, headingLevel = 3 } = $props()
 </script>
 
 <li>
-	<h3>
+	<Heading {headingLevel}>
 		<span class="number" aria-hidden="true">
 			{String(number).padStart(2, '0')}
 		</span>
 		{title}
-	</h3>
-	<p>{description}</p>
+	</Heading>
+	<Paragraph>{description}</Paragraph>
 </li>
 
 <style>

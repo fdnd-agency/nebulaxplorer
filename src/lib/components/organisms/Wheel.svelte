@@ -2,7 +2,7 @@
 	import { WheelHub } from '$lib/components/atoms'
 	import { WheelItem } from '$lib/components/molecules'
 
-	let { items = [], label, hubLabel } = $props()
+	let { items = [], label, hubLabel, headingLevel = 3 } = $props()
 
 	function centerOnClick(list) {
 		list.addEventListener('click', (event) => {
@@ -23,6 +23,7 @@
 				number={i + 1}
 				title={item.title}
 				description={item.description}
+				{headingLevel}
 			/>
 		{/each}
 	</ol>

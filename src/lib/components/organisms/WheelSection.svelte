@@ -1,16 +1,24 @@
 <script>
+	import { Heading } from '$lib/components/atoms'
 	import Wheel from './Wheel.svelte'
 
-	let { title, items = [], label = title, hubLabel, children } = $props()
+	let {
+		title,
+		items = [],
+		label = title,
+		hubLabel,
+		headingLevel = 2,
+		children,
+	} = $props()
 </script>
 
 <section class="wheel-section">
 	<div class="content">
-		<div class="introduction">
-			<h2>{title}</h2>
+		<div class="introduction prose">
+			<Heading {headingLevel}>{title}</Heading>
 			{@render children?.()}
 		</div>
-		<Wheel {items} {label} {hubLabel} />
+		<Wheel {items} {label} {hubLabel} headingLevel={headingLevel + 1} />
 	</div>
 </section>
 
