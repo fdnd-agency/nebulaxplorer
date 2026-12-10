@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition {
+		background: var(--color-brand-darkest);
+	}
+
+	::view-transition-group(root) {
+		clip-path: circle(30%);
+	}
+}
