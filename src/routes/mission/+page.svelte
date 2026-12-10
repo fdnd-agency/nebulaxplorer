@@ -132,6 +132,7 @@
 
 			@container core-values (min-width: 48rem) {
 				flex: 2;
+				margin-inline-end: calc(-1 * var(--spacing-xl));
 			}
 
 			.values {
