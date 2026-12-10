@@ -15,5 +15,11 @@
 		mix-blend-mode: difference;
 	}
 
+	::view-transition-image-pair(root) {
+		mask-image: repeating-linear-gradient(
+			to bottom,
+			#000 0 2px,
+			transparent 2px 4px
+		);
 	}
 }
