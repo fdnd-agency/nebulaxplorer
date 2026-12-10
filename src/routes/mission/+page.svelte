@@ -1,10 +1,7 @@
 <script>
 	import { TilesSection } from '$lib/components/organisms'
 	import { Paragraph, TextAccent, TextQuote } from '$lib/components/atoms'
-	import { pages } from '$lib/data/pages'
 	import { pillars } from '$lib/data/pillars'
-
-	const page = pages.find((p) => p.href === '/mission')
 </script>
 
 <svelte:head>
