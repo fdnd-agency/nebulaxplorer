@@ -221,6 +221,12 @@
 	--line-height-normal: 1.5;
 	--line-height-relaxed: 1.8;
 
+	--letter-spacing-tight: -0.02em;
+	--letter-spacing-normal: 0;
+	--letter-spacing-wide: 0.03em;
+	--letter-spacing-wider: 0.05em;
+	--letter-spacing-widest: 0.1em;
+
 	--ratio-text: 1.2;
 	--font-size-body-md: var(--step-0);
 	--font-size-body-sm: calc(var(--font-size-body-md) / var(--ratio-text));
