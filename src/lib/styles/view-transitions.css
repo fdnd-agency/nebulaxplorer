@@ -1,104 +1,106 @@
 @media (prefers-reduced-motion: no-preference) {
-	::view-transition {
-		background: var(--color-brand-darkest);
-	}
-
-	::view-transition-group(root) {
-		mix-blend-mode: difference;
-		animation: flow 1000ms ease-in-out both;
-	}
-
-	::view-transition-image-pair(root) {
-		mask-image: repeating-linear-gradient(
-			to bottom,
-			#000 0 2px,
-			transparent 2px 4px
-		);
-	}
-
-	::view-transition-old(root) {
-		animation: none;
-	}
-
-	::view-transition-new(root) {
-		animation: acid-swap 400ms step-end both;
-	}
-
-	@keyframes acid-swap {
-		from {
-			opacity: 0;
+	@supports (width: random(1px, 2px)) {
+		::view-transition {
+			background: var(--color-brand-darkest);
 		}
-	}
 
-	@keyframes flow {
-		0%,
-		100% {
-			clip-path: shape(
-				from 50% -100%,
-				curve to 200% 50% with 200% -100%,
-				smooth to 50% 200%,
-				smooth to -100% 50%,
-				smooth to 50% -100%,
-				close,
-				move to 50% -100%,
-				curve to 200% 50% with 200% -100%,
-				smooth to 50% 200%,
-				smooth to -100% 50%,
-				smooth to 50% -100%,
-				close,
-				move to 50% -100%,
-				curve to 200% 50% with 200% -100%,
-				smooth to 50% 200%,
-				smooth to -100% 50%,
-				smooth to 50% -100%,
-				close
+		::view-transition-group(root) {
+			mix-blend-mode: difference;
+			animation: flow 1000ms ease-in-out both;
+		}
+
+		::view-transition-image-pair(root) {
+			mask-image: repeating-linear-gradient(
+				to bottom,
+				#000 0 2px,
+				transparent 2px 4px
 			);
 		}
 
-		40% {
-			clip-path: shape(
-				from 28% 8%,
-				curve to random(40%, 54%) random(14%, 30%) with 46% 6%,
-				smooth to random(20%, 36%) random(32%, 46%),
-				smooth to random(2%, 14%) random(14%, 30%),
-				smooth to 28% 8%,
-				close,
-				move to 76% 5%,
-				curve to random(84%, 98%) random(20%, 40%) with 92% 8%,
-				smooth to random(68%, 84%) random(48%, 62%),
-				smooth to random(54%, 66%) random(20%, 40%),
-				smooth to 76% 5%,
-				close,
-				move to 50% 55%,
-				curve to random(68%, 86%) random(64%, 80%) with 74% 52%,
-				smooth to random(40%, 60%) random(86%, 98%),
-				smooth to random(14%, 32%) random(64%, 80%),
-				smooth to 50% 55%,
-				close
-			);
+		::view-transition-old(root) {
+			animation: none;
 		}
 
-		70% {
-			clip-path: shape(
-				from 48% 20%,
-				curve to random(10%, 90%) random(10%, 90%) with 70% 16%,
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to 48% 20%,
-				close,
-				move to 66% 35%,
-				curve to random(10%, 90%) random(10%, 90%) with 84% 36%,
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to 66% 35%,
-				close,
-				move to 25% 35%,
-				curve to random(10%, 90%) random(10%, 90%) with 46% 32%,
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to random(10%, 90%) random(10%, 90%),
-				smooth to 25% 35%,
-				close
-			);
+		::view-transition-new(root) {
+			animation: acid-swap 400ms step-end both;
+		}
+
+		@keyframes acid-swap {
+			from {
+				opacity: 0;
+			}
+		}
+
+		@keyframes flow {
+			0%,
+			100% {
+				clip-path: shape(
+					from 50% -100%,
+					curve to 200% 50% with 200% -100%,
+					smooth to 50% 200%,
+					smooth to -100% 50%,
+					smooth to 50% -100%,
+					close,
+					move to 50% -100%,
+					curve to 200% 50% with 200% -100%,
+					smooth to 50% 200%,
+					smooth to -100% 50%,
+					smooth to 50% -100%,
+					close,
+					move to 50% -100%,
+					curve to 200% 50% with 200% -100%,
+					smooth to 50% 200%,
+					smooth to -100% 50%,
+					smooth to 50% -100%,
+					close
+				);
+			}
+
+			40% {
+				clip-path: shape(
+					from 28% 8%,
+					curve to random(40%, 54%) random(14%, 30%) with 46% 6%,
+					smooth to random(20%, 36%) random(32%, 46%),
+					smooth to random(2%, 14%) random(14%, 30%),
+					smooth to 28% 8%,
+					close,
+					move to 76% 5%,
+					curve to random(84%, 98%) random(20%, 40%) with 92% 8%,
+					smooth to random(68%, 84%) random(48%, 62%),
+					smooth to random(54%, 66%) random(20%, 40%),
+					smooth to 76% 5%,
+					close,
+					move to 50% 55%,
+					curve to random(68%, 86%) random(64%, 80%) with 74% 52%,
+					smooth to random(40%, 60%) random(86%, 98%),
+					smooth to random(14%, 32%) random(64%, 80%),
+					smooth to 50% 55%,
+					close
+				);
+			}
+
+			70% {
+				clip-path: shape(
+					from 48% 20%,
+					curve to random(10%, 90%) random(10%, 90%) with 70% 16%,
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to 48% 20%,
+					close,
+					move to 66% 35%,
+					curve to random(10%, 90%) random(10%, 90%) with 84% 36%,
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to 66% 35%,
+					close,
+					move to 25% 35%,
+					curve to random(10%, 90%) random(10%, 90%) with 46% 32%,
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to random(10%, 90%) random(10%, 90%),
+					smooth to 25% 35%,
+					close
+				);
+			}
 		}
 	}
 }
