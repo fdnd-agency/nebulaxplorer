@@ -12,9 +12,9 @@
 
 		::view-transition-group(root) {
 			animation:
-				flow 1600ms ease-in-out both,
-				scan 1600ms ease-in-out both,
-				roll 1600ms linear both;
+				flow 2000ms ease-in-out both,
+				scan 2000ms ease-in-out both,
+				roll 2000ms linear both;
 			mask-image: repeating-linear-gradient(
 				to bottom,
 				#000 0 calc(4px - var(--stripe)),
@@ -27,7 +27,7 @@
 		}
 
 		::view-transition-new(root) {
-			animation: acid-swap 640ms step-end both;
+			animation: acid-swap 800ms step-end both;
 		}
 
 		@keyframes acid-swap {
