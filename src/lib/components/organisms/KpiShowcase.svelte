@@ -58,6 +58,122 @@
 	</div>
 </section>
 
+
+
+<section class="prose">
+	<div class="prose">
+		<Heading theme="dark" subheading="Mission performance">
+			What the instrument must deliver, and <TextAccent theme="dark"
+				>what we aim for</TextAccent
+			>
+		</Heading>
+
+		<Paragraph theme="dark">
+			NEBULA-Xplorer is designed to meet five key requirements, while our
+			goals push the performance even further.
+		</Paragraph>
+	</div>
+	<div class="table-container">
+		<table>
+			<caption class="visually-hidden">
+				Key Performance Indicators
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col" class="visually-hidden">Type</th>
+					<th scope="col">Energy bandpass</th>
+					<th scope="col">Energy resolution</th>
+					<th scope="col">Spatial resolution</th>
+					<th scope="col">Time-tagging resolution</th>
+					<th scope="col">Effective area</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row" class="visually-hidden">Requirement</th>
+					<td>0.5 – 10 <span class="unit">keV</span></td>
+					<td>
+						100 <span class="unit">eV @ 1 keV</span><br />
+						150 <span class="unit">eV @ 6 keV</span>
+					</td>
+					<td>5 <span class="unit">arcmin diameter</span></td>
+					<td>10<span class="unit">µs</span></td>
+					<td>
+					    50 <span class="unit">cm² @ 1 keV</span><br />
+						15 <span class="unit">cm² @ 6 keV</span>
+					</td>
+				</tr>
+				<tr class="goal">
+					<th scope="row" class="visually-hidden">Goal</th>
+					<td>0.2 – 15 <span class="unit">keV</span></td>
+					<td>-</td>
+					<td>-</td>
+					<td>1 <span class="unit">µs</span></td>
+					<td>200 <span class="unit">cm² / 60 cm²</span></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+
+
+<section class="prose">
+	<div class="prose">
+		<Heading theme="dark" subheading="Mission performance">
+			What the instrument must deliver, and <TextAccent theme="dark"
+				>what we aim for</TextAccent
+			>
+		</Heading>
+
+		<Paragraph theme="dark">
+			NEBULA-Xplorer is designed to meet five key requirements, while our
+			goals push the performance even further.
+		</Paragraph>
+	</div>
+	<div class="table-container">
+		<table>
+			<caption class="visually-hidden">
+				Key Performance Indicators
+			</caption>
+			<thead>
+				<tr>
+					<th scope="col" class="visually-hidden">Type</th>
+					<th scope="col">Energy bandpass</th>
+					<th scope="col">Energy resolution</th>
+					<th scope="col">Spatial resolution</th>
+					<th scope="col">Time-tagging resolution</th>
+					<th scope="col">Effective area</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row" class="visually-hidden">Requirement</th>
+					<td>0.5 – 10 <span class="unit">keV</span></td>
+					<td>
+						100 <span class="unit">eV @ 1 keV</span><br />
+						150 <span class="unit">eV @ 6 keV</span>
+					</td>
+					<td>5 <span class="unit">arcmin diameter</span></td>
+					<td>10<span class="unit">µs</span></td>
+					<td>
+					    50 <span class="unit">cm² @ 1 keV</span><br />
+						15 <span class="unit">cm² @ 6 keV</span>
+					</td>
+				</tr>
+				<tr class="goal">
+					<th scope="row" class="visually-hidden">Goal</th>
+					<td>0.2 – 15 <span class="unit">keV</span></td>
+					<td>-</td>
+					<td>-</td>
+					<td>1 <span class="unit">µs</span></td>
+					<td>200 <span class="unit">cm² / 60 cm²</span></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
 <style>
 	.table-container {
 		overflow-x: auto;
