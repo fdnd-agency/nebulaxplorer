@@ -192,14 +192,17 @@
 	);
 
 	color-scheme: light dark;
-	--background: light-dark(var(--color-neutral-lightest), var(--color-brand-darkest));
+	--background: light-dark(
+		var(--color-neutral-lightest),
+		var(--color-brand-darkest)
+	);
 
 	/*typografie===================================================================================*/
 	--font-heading:
-		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
+		'Space Grotesk', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
 		Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-body:
-		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue', Helvetica,
+		'Roboto', 'Source Sans', 'Verdana', 'Helvetica Neue', Helvetica,
 		'Arial Black', Arial, sans-serif;
 	--font-caption:
 		'Space Mono', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
@@ -219,9 +222,10 @@
 	--line-height-relaxed: 1.8;
 
 	--ratio-text: 1.2;
-	--font-size-body-sm: calc(var(--font-size-body-md) / var(--ratio-text));
 	--font-size-body-md: var(--step-0);
 	--font-size-body-sm: calc(var(--font-size-body-md) / var(--ratio-text));
+	--font-size-body-xs: calc(var(--font-size-body-sm) / var(--ratio-text));
+	--font-size-body-2xs: calc(var(--font-size-body-xs) / var(--ratio-text));
 	--font-size-body-lg: calc(var(--font-size-body-md) * var(--ratio-text));
 	--font-size-body-xl: calc(var(--font-size-body-lg) * var(--ratio-text));
 	--font-size-body-2xl: calc(var(--font-size-body-xl) * var(--ratio-text));
