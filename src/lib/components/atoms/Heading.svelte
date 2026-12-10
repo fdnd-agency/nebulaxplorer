@@ -4,12 +4,13 @@
         theme = 'auto', 
         subheading,
         subheadingPosition = 'above',
-        children 
+        children,
+        ...rest
     } = $props()
 </script>
 
 {#snippet title()}
-    <svelte:element this={`h${headingLevel}`} class={['heading', theme]}>
+    <svelte:element this={`h${headingLevel}`} class={['heading', theme]} {...rest}>
         {@render children?.()}
     </svelte:element>
 {/snippet}
