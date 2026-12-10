@@ -119,10 +119,9 @@
 			}
 		}
 
-		.introduction,
-		.wheel {
+		.introduction {
 			@container core-values (min-width: 48rem) {
-				flex: 1;
+				flex: 3;
 			}
 		}
 
@@ -130,6 +129,10 @@
 			height: 25rem;
 			position: relative;
 			overflow: clip;
+
+			@container core-values (min-width: 48rem) {
+				flex: 2;
+			}
 
 			.values {
 				height: 100%;
