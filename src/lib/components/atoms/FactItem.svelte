@@ -26,7 +26,7 @@
 
 	dt {
 		font-family: var(--font-heading);
-		font-size: var(--step-1);
+		font-size: var(--font-size-body-sm);
 		font-weight: bold;
 		text-wrap: balance;
 		--fact-term-text: light-dark(
