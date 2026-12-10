@@ -17,7 +17,7 @@
 		of Binary Linked Astrophysics. Our motto is
 		<TextAccent>"ad astra ingenio iuventutis"</TextAccent>
 		which stands for
-		<TextAccent>"to the starts by the genius of youth"</TextAccent>. This is
+		<TextAccent>"to the stars by the genius of youth"</TextAccent>. This is
 		largely reflected in our mission, which stands on the following three
 		pillars:
 	</Paragraph>
