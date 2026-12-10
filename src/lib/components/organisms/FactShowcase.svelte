@@ -9,7 +9,7 @@
 -->
 
 <script>
-	import { Image } from '$lib/components/atoms'
+	import { Heading, Image } from '$lib/components/atoms'
 	import { FactList } from '$lib/components/molecules'
 
 	let { title, items, image, alt = '' } = $props()
