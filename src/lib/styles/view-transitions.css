@@ -5,11 +5,23 @@
 
 	::view-transition-group(root) {
 		clip-path: shape(
-			from 50% 15%,
-			curve to 80% 45% with 78% 12%,
-			smooth to 50% 85%,
-			smooth to 20% 50%,
-			smooth to 50% 15%,
+			from 28% 8%,
+			curve to 46% 22% with 46% 6%,
+			smooth to 28% 38%,
+			smooth to 8% 22%,
+			smooth to 28% 8%,
+			close,
+			move to 76% 5%,
+			curve to 90% 30% with 92% 8%,
+			smooth to 76% 55%,
+			smooth to 60% 30%,
+			smooth to 76% 5%,
+			close,
+			move to 50% 55%,
+			curve to 76% 72% with 74% 52%,
+			smooth to 50% 93%,
+			smooth to 24% 72%,
+			smooth to 50% 55%,
 			close
 		);
 		mix-blend-mode: difference;
