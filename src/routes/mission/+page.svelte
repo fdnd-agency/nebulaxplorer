@@ -50,51 +50,55 @@
 </svelte:head>
 
 <section class="core-values">
-	<div class="introduction">
-		<h2>Six core values</h2>
-		<p>
-			Our core values are at the heart of NEBULA-Xplorer. They guide not
-			only the development of our space observatory, but also the growth
-			and development of every student contributing to the mission.
-			<br />
-			<br />
-			We believe that great achievements in space science and engineering are
-			built on collaboration, curiosity, and a shared ambition to explore the
-			unknown. By bringing together people from diverse backgrounds and disciplines,
-			we foster an inclusive environment where different perspectives are valued,
-			ideas are shared, and everyone has the opportunity to contribute and grow.
-			<br />
-			<br />
-			Through teamwork, resilience, and a commitment to continuous learning,
-			we strive to create a supportive community that empowers students to take
-			on real-world challenges and turn ambitious ideas into reality. Together,
-			we are building more than an observatory: we are shaping the next generation
-			of scientists, engineers, and explorers.
-		</p>
-	</div>
-	<div class="wheel">
-		<ol
-			class="values"
-			aria-label="Core values"
-			tabindex="0"
-			{@attach centerOnClick}
-		>
-			{#each coreValues as value, i (value.title)}
-				<li>
-					<h3>
-						<span class="number" aria-hidden="true">
-							{String(i + 1).padStart(2, '0')}
-						</span>
-						{value.title}
-					</h3>
-					<p>{value.description}</p>
-				</li>
-			{/each}
-		</ol>
+	<div class="content">
+		<div class="introduction">
+			<h2>Six core values</h2>
+			<p>
+				Our core values are at the heart of NEBULA-Xplorer. They guide
+				not only the development of our space observatory, but also the
+				growth and development of every student contributing to the
+				mission.
+				<br />
+				<br />
+				We believe that great achievements in space science and engineering
+				are built on collaboration, curiosity, and a shared ambition to explore
+				the unknown. By bringing together people from diverse backgrounds
+				and disciplines, we foster an inclusive environment where different
+				perspectives are valued, ideas are shared, and everyone has the opportunity
+				to contribute and grow.
+				<br />
+				<br />
+				Through teamwork, resilience, and a commitment to continuous learning,
+				we strive to create a supportive community that empowers students
+				to take on real-world challenges and turn ambitious ideas into reality.
+				Together, we are building more than an observatory: we are shaping
+				the next generation of scientists, engineers, and explorers.
+			</p>
+		</div>
+		<div class="wheel">
+			<ol
+				class="values"
+				aria-label="Core values"
+				tabindex="0"
+				{@attach centerOnClick}
+			>
+				{#each coreValues as value, i (value.title)}
+					<li>
+						<h3>
+							<span class="number" aria-hidden="true">
+								{String(i + 1).padStart(2, '0')}
+							</span>
+							{value.title}
+						</h3>
+						<p>{value.description}</p>
+					</li>
+				{/each}
+			</ol>
 
-		<div class="hub" aria-hidden="true">
-			<ResetIcon width={24} height={24} />
-			<p>Explore</p>
+			<div class="hub" aria-hidden="true">
+				<ResetIcon width={24} height={24} />
+				<p>Explore</p>
+			</div>
 		</div>
 	</div>
 </section>
