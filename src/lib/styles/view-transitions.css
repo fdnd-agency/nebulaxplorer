@@ -5,7 +5,7 @@
 		}
 
 		::view-transition-group(root) {
-			mix-blend-mode: difference;
+			filter: invert(1);
 			animation: flow 1600ms ease-in-out both;
 		}
 
