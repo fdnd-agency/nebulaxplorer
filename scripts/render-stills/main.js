@@ -45,6 +45,7 @@ let parts
 const satelliteVisibility = new Map()
 
 async function load() {
+	await lights.ready
 	satellite = await new Promise((resolve, reject) =>
 		loadSatellite(scene, { onLoad: resolve, onError: reject }),
 	)

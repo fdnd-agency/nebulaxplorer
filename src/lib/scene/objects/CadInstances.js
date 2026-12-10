@@ -16,11 +16,49 @@ const largestMergedGroup = 8
 // The layer of the original meshes: the camera does not draw it, but the
 // raycaster for picking still sees it
 const sourceLayer = 1
+// Building in steps: after this many ms the browser gets a turn
+const stepBudget = 30
 
 export function createCadInstances(root, getComponent) {
+	const steps = buildCadInstances(root, getComponent)
+	let step = steps.next()
+
+	while (!step.done) step = steps.next()
+
+	return step.value
+}
+
+// The same, but in steps, so the page keeps responding while the satellite
+// is prepared (on a slow phone this took most of a second in one go)
+export async function createCadInstancesInSteps(root, getComponent) {
+	const steps = buildCadInstances(root, getComponent)
+	let stepStart = performance.now()
+	let step = steps.next()
+
+	while (!step.done) {
+		if (performance.now() - stepStart > stepBudget) {
+			await yieldToBrowser()
+			stepStart = performance.now()
+		}
+		step = steps.next()
+	}
+
+	return step.value
+}
+
+function yieldToBrowser() {
+	if (globalThis.scheduler?.yield) return globalThis.scheduler.yield()
+
+	return new Promise((resolve) => setTimeout(resolve, 0))
+}
+
+// Builds the batches and pauses (`yield`) after every step
+function* buildCadInstances(root, getComponent) {
 	const { groups, sources } = collectSources(root, getComponent)
 	const renderRoot = new THREE.Group()
-	const batches = createBatches(groups, getComponent)
+
+	yield
+	const batches = yield* createBatches(groups, getComponent)
 
 	renderRoot.name = 'CAD render instances'
 	renderRoot.matrixAutoUpdate = false
@@ -95,9 +133,10 @@ function getInverseWorldMatrix(object) {
 
 // Large groups become one InstancedMesh each; small groups with the same
 // material, component and attributes are merged into one mesh
-function createBatches(groups, getComponent) {
+function* createBatches(groups, getComponent) {
 	const instanced = []
 	const merged = new Map()
+	const mergedBatches = []
 
 	for (const entries of groups.values()) {
 		if (isMergeable(entries, getComponent))
@@ -106,15 +145,19 @@ function createBatches(groups, getComponent) {
 				getMergeKey(entries[0].mesh, getComponent),
 				() => [],
 			).push(...entries)
-		else instanced.push(createInstancedBatch(entries))
+		else {
+			instanced.push(createInstancedBatch(entries))
+			yield
+		}
+	}
+	for (const entries of merged.values()) {
+		const batch = createMergedBatch(entries)
+
+		if (batch) mergedBatches.push(batch)
+		yield
 	}
 
-	return [
-		...instanced,
-		...[...merged.values()]
-			.map((entries) => createMergedBatch(entries))
-			.filter(Boolean),
-	]
+	return [...instanced, ...mergedBatches]
 }
 
 function isMergeable(entries, getComponent) {

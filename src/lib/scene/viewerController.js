@@ -64,6 +64,7 @@ export function createViewerController(
 		lastFrameTime: null,
 		pointerStart: null,
 		pointerDragged: false,
+		compilingShaders: false,
 	}
 	const markers = createMarkers(markersElement, {
 		onPreview: (id) => explorer.setPreview(id),
@@ -146,9 +147,13 @@ export function createViewerController(
 	async function handleSatelliteLoaded(satellite) {
 		const bounds = getModelStats(satellite)
 
+		runtime.compilingShaders = true
 		starfield.position.copy(bounds.center)
 		starfield.scale.setScalar(bounds.radius / 4.5)
 		await batchSatellite(satellite)
+		// The shaders depend on the reflections, so those come first
+		await lighting.ready
+		await compileShaders()
 		state.satelliteReady = true
 		state.status = null
 		applySceneState()
@@ -157,16 +162,29 @@ export function createViewerController(
 	// Fewer draw calls (CadInstances.js); without it the model still works
 	async function batchSatellite(satellite) {
 		try {
-			const { createCadInstances } =
+			const { createCadInstancesInSteps } =
 				await import('./objects/CadInstances.js')
 
-			satellite.userData.cadInstances = createCadInstances(
+			satellite.userData.cadInstances = await createCadInstancesInSteps(
 				satellite,
 				getComponentFromObject,
 			)
 		} catch (error) {
 			console.error('CAD batching unavailable', error)
 		}
+	}
+
+	// The first frame with the satellite would compile all its shaders at once
+	// and block the page. compileAsync compiles them in the background
+	// (KHR_parallel_shader_compile); until then no frame is drawn.
+	async function compileShaders() {
+		try {
+			await renderer.compileAsync(scene, camera)
+		} catch (error) {
+			console.error('Shaders could not be compiled in advance', error)
+		}
+		runtime.compilingShaders = false
+		requestRender()
 	}
 
 	// Data saver: the 3D model loads after the button in the poster
@@ -516,6 +534,7 @@ export function createViewerController(
 
 		runtime.lastFrameTime = time
 		TWEEN.update(time)
+		if (runtime.compilingShaders) return
 		drawFrame(time, frameMs)
 	}
 
