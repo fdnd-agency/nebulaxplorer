@@ -29,11 +29,20 @@
 		font-size: var(--step-1);
 		font-weight: bold;
 		text-wrap: balance;
-		color: var(--color-accent-mid);
+		--fact-term-text: light-dark(
+			var(--color-accent-dark),
+			var(--color-accent-mid)
+		);
+		color: var(--fact-term-text);
 	}
 
 	dd {
 		font-size: var(--font-size-body-sm);
 		text-wrap: pretty;
+		--fact-description-text: light-dark(
+			var(--color-brand-darkest),
+			var(--color-neutral-lightest)
+		);
+		color: var(--fact-description-text);
 	}
 </style>
