@@ -3,24 +3,34 @@
 </script>
 
 {#each numbers as n}
-	<span class="number" style:--num={n} style:--digits={String(n).length}></span>
+	<span class="visually-hidden">{n}</span>
+	<span
+		aria-hidden="true"
+		class="number"
+		style:--num={n}
+		style:--digits={String(n).length}
+	></span>
 {/each}
 
 <style>
 	.number {
-        display: inline-block;
-        min-inline-size: calc(var(--digits) * 1ch);
+		display: inline-block;
+		inline-size: calc(var(--digits) * 1ch);
 		counter-reset: n var(--num);
-		animation: count 2s forwards;
-	}
 
-	.number::after {
-		content: counter(n);
+		&::after {
+			content: counter(n);
+		}
 	}
+	@media (prefers-reduced-motion: no-preference) {
+		.number {
+			animation: count 2s forwards;
+		}
 
-	@keyframes count {
-		from {
-			--num: 0;
+		@keyframes count {
+			from {
+				--num: 0;
+			}
 		}
 	}
 </style>
