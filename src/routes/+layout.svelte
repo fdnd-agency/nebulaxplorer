@@ -11,13 +11,16 @@
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return
 
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
+	return new Promise((resolve) => {
+		document.startViewTransition({
+			update: async () => {
 				resolve()
 				await navigation.complete
-			})
+			},
+			types: ['riso']
 		})
 	})
+    })
 </script>
 
 <svelte:head>
