@@ -1,6 +1,7 @@
 <script>
 	import favicon from '$lib/assets/favicon.svg'
 	import '$lib/styles/stylesheet.css'
+	import '$lib/styles/riso-transition.css'
 	import { pages } from '$lib/data/pages'
 	import { Hero, Footer, Locations, Header } from '$lib/components/organisms'
 	

@@ -19,3 +19,79 @@
         background-size: 5px 5px;
     }
 
+    .riso-inkt-1 {
+        background-color: var(--color-accent-mid);
+        view-transition-name: riso-inkt-1;
+        view-transition-class: riso-inkt;
+    }
+
+    .riso-inkt-2 {
+        background-color: var(--color-brand-light);
+        view-transition-name: riso-inkt-2;
+        view-transition-class: riso-inkt;
+        mix-blend-mode: multiply;
+    }
+
+    .riso-inkt-3 {
+        background-color: var(--color-brand-dark);
+        view-transition-name: riso-inkt-3;
+        view-transition-class: riso-inkt;
+    }
+
+    @supports selector(:active-view-transition-type(riso)) {
+        :root:active-view-transition-type(riso) {
+
+            .riso-inkt {
+                display: block;
+            }
+
+            &::view-transition-old(root),
+            &::view-transition-new(root) {
+                animation: none;
+            }
+
+            &::view-transition-new(root) {
+                opacity: 0;
+                animation: riso-swap 0s
+                    calc(var(--riso-ms) / 2 + var(--riso-lag)) forwards;
+            }
+
+            &::view-transition-old(.riso-inkt) {
+                display: none;
+            }
+
+            &::view-transition-new(.riso-inkt) {
+                animation: riso-sweep var(--riso-ms)
+                    cubic-bezier(.65, 0, .35, 1) both;
+            }
+
+            &::view-transition-new(riso-inkt-2) {
+                animation-delay: var(--riso-lag);
+            }
+
+            &::view-transition-new(riso-inkt-3) {
+                animation-delay: calc(var(--riso-lag) * 2);
+            }
+
+            &::view-transition-group(riso-inkt-2) {
+                mix-blend-mode: multiply;
+            }
+        }
+    }
+
+    @keyframes riso-swap {
+        to { opacity: 1; }
+    }
+
+    @keyframes riso-sweep {
+        0% {
+            clip-path: polygon(-10% 0, -10% 0, -40% 100%, -40% 100%);
+        }
+        50% {
+            clip-path: polygon(-10% 0, 140% 0, 110% 100%, -40% 100%);
+        }
+        100% {
+            clip-path: polygon(140% 0, 140% 0, 110% 100%, 110% 100%);
+        }
+    }
+}
