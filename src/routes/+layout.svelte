@@ -28,6 +28,10 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<div class="riso-inkt riso-inkt-1"></div>
+<div class="riso-inkt riso-inkt-2"></div>
+<div class="riso-inkt riso-inkt-3"></div>
+
 <Header {pages} />
 
 <Hero {pages} />
