@@ -1,16 +1,5 @@
 <script>  
   let { technology } = $props();
-  let imageOrientation = $state('');
-
-  function checkImage(event) {
-    const img = event.currentTarget;
-
-    if (img.naturalWidth > img.naturalHeight) {
-        imageOrientation = 'landscape';
-    } else {
-        imageOrientation = 'portrait';
-    }
-  }
 </script>
 
 <article>
@@ -23,7 +12,7 @@
 
     <h2>{technology.name}</h2>
 
-    <div class={technology.cover_image ? imageOrientation : 'no-image'}>
+    <div class={technology.cover_image ? technology.imageOrientation : 'no-image'}>
         <div class="text">
             <div class="short-description">{@html technology.short_description}</div>
             {#each technology.description as description}
@@ -38,7 +27,6 @@
                 <img
                     src={technology.cover_image}
                     alt={technology.name}
-                    onload={checkImage}
                 />
 
                 {#if technology.cover_image_credits}
