@@ -10,12 +10,17 @@
 	import { onNavigate } from '$app/navigation'
 
 	onNavigate((navigation) => {
+		// Ccontroleer of de browser transitions ondersteunt anders normale navigatie
 		if (!document.startViewTransition) return
 
+	// promise zorgt ervoor dat svelteKit kan wachten totdat we aangeven dat de overgang mag beginnen
 	return new Promise((resolve) => {
+		// start de ingebouwde transition van de browser
 		document.startViewTransition({
 			update: async () => {
+				// geef aveltekit toestemming om de navigatie uit te voeren
 				resolve()
+				 // wacht totdat de nieuwe pagina volledig is bijgewerkt
 				await navigation.complete
 			},
 			types: ['riso']
