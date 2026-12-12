@@ -1,5 +1,12 @@
 <script>
-	let { image, alt, city, street, postalCode, phone } = $props()
+	let { 
+		image, 
+		alt, 
+		city, 
+		street, 
+		postalCode, 
+		phone 
+	} = $props()
 </script>
 
 <li class="location">
@@ -32,7 +39,6 @@
 
 	.label {
 		color: var(--color-neutral-lightest);
-		z-index: 1000;
 
 		@container (width > 30ch) {
 			width: auto;
