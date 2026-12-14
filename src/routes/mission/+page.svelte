@@ -1,4 +1,6 @@
 <script>
+	import Image from '$lib/components/atoms/Image.svelte'
+	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
 </script>
 
 <svelte:head>
@@ -22,6 +24,11 @@
 			discovery.
 		</p>
 	</div>
+	<Image
+		src={xrayReverberation}
+		rounded={false}
+		sizes="(min-width: 48rem) 50vw, 100vw"
+	/>
 </section>
 
 <style>
