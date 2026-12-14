@@ -5,6 +5,9 @@ import { getOrCreate } from '../../utils/getOrCreate.js'
 // The selected component keeps its own CAD colours with a soft orange glow;
 // everything else becomes a translucent grey "ghost", so the selection stands
 // out without hiding where it sits. Materials are made once and reused.
+// Ghosts are drawn front to back and hide what is behind them, so only the
+// nearest layer shows: dozens of layers on top of each other turn into a grey
+// haze in which no shape can be recognised.
 const highlightColor = new THREE.Color(0xffaa70)
 const ghostColor = new THREE.Color(0x607080)
 
@@ -15,7 +18,7 @@ const RIM_FRAGMENT_SHADER = `#include <emissivemap_fragment>
 	float selectionRim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
 	totalEmissiveRadiance += selectionColor * selectionRim * 0.9;`
 
-export function createSelectionHighlight(root, { ghostOpacity = 0.12 } = {}) {
+export function createSelectionHighlight(root, { ghostOpacity = 0.26 } = {}) {
 	const originals = new Map()
 	const temporaryMaterials = new Set()
 	const glowing = new Map()
@@ -138,8 +141,26 @@ function createGhostMaterial(base, ghostOpacity) {
 	material.roughness = 0.8
 	material.transparent = true
 	material.opacity = base.opacity * ghostOpacity
-	material.depthWrite = false
+	material.depthWrite = true
 	material.forceSinglePass = true
+	material.userData.ghost = true
 
 	return material
+}
+
+// For renderer.setTransparentSort: three.js's own order (back to front), with
+// the ghosts after the other transparent objects and front to back among
+// themselves
+export function sortGhostsFrontToBack(a, b) {
+	if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder
+	if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder
+
+	const aGhost = Boolean(a.material.userData.ghost)
+	const bGhost = Boolean(b.material.userData.ghost)
+
+	if (aGhost !== bGhost) return aGhost ? 1 : -1
+	if (aGhost && a.z !== b.z) return a.z - b.z
+	if (!aGhost && a.z !== b.z) return b.z - a.z
+
+	return a.id - b.id
 }
