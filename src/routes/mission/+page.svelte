@@ -34,4 +34,27 @@
 </section>
 
 <style>
+	.featured-half {
+		container: featured-half / inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-xl);
+
+		.content,
+		.visual {
+			flex: 1 1 100%;
+		}
+
+		@container featured-half (min-width: 48rem) {
+			.content,
+			.visual {
+				flex-basis: 0;
+			}
+
+			.visual {
+				order: -1;
+			}
+		}
+	}
 </style>
