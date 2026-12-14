@@ -4,7 +4,10 @@
 // simplified meshes, which are hard to see in motion, then to a lower pixel
 // ratio. It steps up again while frames keep up with the display. A step that
 // was too slow is only retried after a wait that doubles every time it fails
-// again, so it cannot flicker.
+// again, so it cannot flicker. When a third fewer pixels does not make the
+// frames any faster, the rendering is not what holds them back (for example a
+// browser that saves energy by showing 30 frames per second): quality goes back
+// to full and that pace counts as the display's.
 const sampleSize = 30
 const warmupFrames = 60
 const raiseAfterFrames = 120
@@ -13,6 +16,10 @@ const firstRetryMs = 10000
 const longestRetryMs = 120000
 // Below 50 fps motion starts to feel sluggish; faster screens are not chased
 const slowestFrameMs = 1000 / 50
+// The share of pixels at which fewer pixels must show in the frame time, and
+// how much faster the frames must be to count
+const testedPixelShare = 0.7
+const noticeableGain = 0.97
 
 export function createRenderQuality(
 	renderer,
@@ -36,6 +43,8 @@ export function createRenderQuality(
 	let measuredFrames = 0
 	let fastFrames = 0
 	let lastMoving = false
+	// The typical frame time at full detail, when quality first stepped down
+	let fullDetailMs = null
 
 	return {
 		// True once this device needs simplified meshes while moving fast
@@ -84,8 +93,12 @@ export function createRenderQuality(
 		const budget = Math.max(slowestFrameMs, frameInterval * 1.4)
 		const retryAllowed = movingMs >= (retryTimes.get(step - 1) ?? 0)
 
+		if (isPacedByDisplay(typical)) {
+			returnToFullQuality(typical)
+			return
+		}
 		if (typical > budget) {
-			if (step < lowestStep) lower()
+			if (step < lowestStep) lower(typical)
 			return
 		}
 		if (step > 0 && retryAllowed && typical < frameInterval * 1.15)
@@ -94,7 +107,24 @@ export function createRenderQuality(
 		if (fastFrames >= raiseAfterFrames) raise()
 	}
 
-	function lower() {
+	function isPacedByDisplay(typical) {
+		return (
+			fullDetailMs !== null &&
+			(getRatio(step) / fullRatio) ** 2 <= testedPixelShare &&
+			typical >= fullDetailMs * noticeableGain
+		)
+	}
+
+	function returnToFullQuality(typical) {
+		frameInterval = typical
+		fullDetailMs = null
+		step = 0
+		startNewSample()
+	}
+
+	function lower(typical) {
+		if (step === 0) fullDetailMs = typical
+
 		const previousWait = retryWaits.get(step)
 		const wait = previousWait
 			? Math.min(longestRetryMs, previousWait * 2)

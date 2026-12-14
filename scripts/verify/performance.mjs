@@ -197,11 +197,13 @@ assert.equal(ratio, 2)
 frames(30, 40)
 assert.equal(ratio, 2)
 assert(quality.isReduced())
-// Something else briefly using the GPU lowers the ratio, which recovers afterwards
+// Frames that are just as slow with a third fewer pixels are not held back by
+// the rendering, for example a browser that shows 30 frames per second to save
+// energy: quality returns to full and stays there at that pace
 frames(300, 40)
-assert(ratio < 2)
-assert(quality.isReduced())
-frames(5000, 16.7)
+assert.equal(ratio, 2)
+assert.equal(quality.isReduced(), false)
+frames(2000, 40)
 assert.equal(ratio, 2)
 assert.equal(quality.isReduced(), false)
 // A 60 Hz device whose frame cost grows with the pixels settles at the sharpest
@@ -235,9 +237,10 @@ assert([1.25, 1.5].includes(ratio))
 // Still frames are always fully sharp
 device.update(0, false)
 assert.equal(ratio, 2)
-// Consistently missed frames go down step by step, not below 0.75
+// Frames that get faster with fewer pixels but never keep up go down step by
+// step, not below 0.75
 device.update(0, true)
-for (let i = 0; i < 500; i++) device.update(60, true)
+for (let i = 0; i < 500; i++) device.update(30 + 30 * (ratio / 2) ** 2, true)
 assert.equal(ratio, 0.75)
 console.log(
 	JSON.stringify({
