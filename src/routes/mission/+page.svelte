@@ -12,18 +12,19 @@
 		<Heading headingLevel={2} id="one-mission">
 			One Mission. Six Steps. Endless Possibilities.
 		</Heading>
+		<Paragraph>
 			From defining the scientific vision to uncovering new insights,
 			every phase of NEBULA-Xplorer contributes to a shared goal: making
 			scientific exploration possible through the seamless integration of
 			satellite technology, ground operations, and science.
-			<br />
-			<br />
+		</Paragraph>
+		<Paragraph>
 			Define. Design. Build & Test. Launch. Operate. Discovver.
-			<br />
-			<br />
+		</Paragraph>
+		<Paragraph>
 			<strong>Our focus:</strong> Turn an into a mission—and a mission into
 			discovery.
-		</p>
+		</Paragraph>
 	</div>
 	<div class="visual">
 		<Image
