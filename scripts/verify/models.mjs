@@ -107,7 +107,8 @@ for (const component of ['starTrackerModule', 'xrayInstrument']) {
 		)
 		if (!selected) {
 			assert(mesh.material.transparent)
-			assert.equal(mesh.material.depthWrite, false)
+			assert.equal(mesh.material.depthWrite, true)
+			assert.equal(mesh.material.userData.ghost, true)
 			assert.equal(mesh.material.forceSinglePass, true)
 		}
 	})

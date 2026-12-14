@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { sortGhostsFrontToBack } from './objects/SelectionHighlight.js'
 
 // Sharper than this costs a lot of speed for detail that is hard to see
 const maximumPixelRatio = 2
@@ -29,6 +30,7 @@ function configureRenderer(renderer) {
 	renderer.outputColorSpace = THREE.SRGBColorSpace
 	renderer.toneMapping = THREE.ACESFilmicToneMapping
 	renderer.toneMappingExposure = 0.9
+	renderer.setTransparentSort(sortGhostsFrontToBack)
 
 	return renderer
 }

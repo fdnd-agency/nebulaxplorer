@@ -111,7 +111,7 @@ for (const mesh of renderMeshes(root)) {
 	)
 	if (component !== 'starTrackerModule') {
 		assert(mesh.material.isMeshStandardMaterial)
-		assert.equal(mesh.material.opacity, 0.12)
+		assert.equal(mesh.material.opacity, 0.26)
 	}
 }
 const sensor = originals.find(

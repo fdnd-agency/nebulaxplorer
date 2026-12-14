@@ -13,7 +13,7 @@ const shellRadii = [0.48, 0.63, 0.78]
 const focusHeight = -2.5
 // A ray dot takes this long (ms) from the top to the detector
 const rayDuration = 1800
-const ghostOpacity = 0.16
+const ghostOpacity = 0.35
 
 // Where the numbered markers sit, in the schematic's own coordinates
 const anchors = {

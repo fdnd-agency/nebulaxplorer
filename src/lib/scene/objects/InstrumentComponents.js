@@ -19,7 +19,7 @@ const componentPatterns = [
 export function createInstrumentComponents(root) {
 	const groups = new Map()
 	const meshGroups = new Map()
-	const selection = createSelectionHighlight(root, { ghostOpacity: 0.2 })
+	const selection = createSelectionHighlight(root, { ghostOpacity: 0.44 })
 
 	root.traverse((mesh) => {
 		if (mesh.isMesh) addMesh(mesh)
