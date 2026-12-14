@@ -11,6 +11,7 @@
 <FeaturedHalf
 	title="One Mission. Six Steps. Endless Possibilities."
 	image={xrayReverberation}
+	alt="Simulation of a black hole"
 >
 	<Paragraph>
 		From defining the scientific vision to uncovering new insights, every
@@ -22,7 +23,6 @@
 		Define. Design. Build & Test. Launch. Operate. Discovver.
 	</Paragraph>
 	<Paragraph>
-		<strong>Our focus:</strong> Turn an into a mission—and a mission into
-		discovery.
+		<strong>Our focus:</strong> Turn an into a mission—and a mission into discovery.
 	</Paragraph>
 </FeaturedHalf>
