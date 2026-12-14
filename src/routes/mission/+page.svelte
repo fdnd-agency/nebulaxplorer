@@ -1,5 +1,5 @@
 <script>
-	import Image from '$lib/components/atoms/Image.svelte'
+	import { Heading, Paragraph, Image } from '$lib/components/atoms'
 	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
 </script>
 
@@ -8,9 +8,10 @@
 </svelte:head>
 
 <section class="featured-half" aria-labelledby="one-mission">
-	<div class="content">
-		<h2 id="one-mission">One Mission. Six Steps. Endless Possibilities.</h2>
-		<p>
+	<div class="content prose">
+		<Heading headingLevel={2} id="one-mission">
+			One Mission. Six Steps. Endless Possibilities.
+		</Heading>
 			From defining the scientific vision to uncovering new insights,
 			every phase of NEBULA-Xplorer contributes to a shared goal: making
 			scientific exploration possible through the seamless integration of
