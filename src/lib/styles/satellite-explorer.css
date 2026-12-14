@@ -327,7 +327,7 @@
 	text-transform: inherit;
 }
 
-/* "Explore 7 components" (Button), full width on a phone */
+/* "Explore 57 components" (Button), full width on a phone */
 .button.explorer-call-to-action {
 	@container satellite (width < 700px) {
 		display: flex;
@@ -339,6 +339,12 @@
 .explorer-back {
 	min-height: 2.75rem;
 	margin-bottom: var(--spacing-sm);
+}
+
+/* "Read more" (Link) to the page of a subsystem */
+.explorer-read-more {
+	min-height: 2.75rem;
+	margin-top: var(--spacing-xs);
 }
 
 /* Buttons of the 3D view and the sheet (Button): without a label they are

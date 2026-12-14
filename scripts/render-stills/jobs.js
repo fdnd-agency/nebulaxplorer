@@ -103,7 +103,7 @@ export const locations = [
 		cutaway: true,
 	}),
 	onSatellite('star-tracker', 'starTrackerModule', [0.55, 0.35, 1]),
-	onSatellite('dawn-4u-cubedrive', 'dawn4UCubeDrive', [1, 0.45, 0.55]),
+	onSatellite('propulsion', 'dawn4UCubeDrive', [1, 0.45, 0.55]),
 	onSatellite('s-band-antenna', 'sBandAntenna', [0.6, 0.5, -1]),
 	onSatellite('sun-sensor', 'sunSensor', [0.55, 0.85, 1]),
 	// The magnetorquers sit just inside the back panel, near the -X side

@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import { createExplorerTree } from '../../src/lib/state/explorerTree.js'
 import { readExplorerItems } from '../../src/lib/state/explorerItems.js'
 import { explorerContent } from '../../src/lib/server/explorerContent.js'
-import { explorerScenes } from '../../src/lib/scene/explorerScene.js'
+import {
+	explorerScenes,
+	instrumentPartItems,
+} from '../../src/lib/scene/explorerScene.js'
 import { opticalComponents } from '../../src/lib/scene/objects/OpticalComponents.js'
 import { satelliteComponents } from '../../src/lib/scene/objects/Satellite.js'
 
@@ -148,16 +151,61 @@ for (const item of items) {
 		`${item.id} child count`,
 	)
 }
+// The tree of the SRON technology document: Satellite > Structure, Bus and
+// Payload > subsystems > parts
+const childIds = (id) => tree.getChildren(id).map((item) => item.id)
+assert.deepEqual(childIds('satellite'), ['spacecraft'])
+assert.deepEqual(childIds('spacecraft'), [
+	'structure',
+	'bus',
+	'x-ray-instrument',
+])
+assert.deepEqual(childIds('bus'), [
+	'power-system',
+	'command-and-data-handling',
+	'attitude-and-control',
+	'communication',
+	'thermal-subsystem',
+	'propulsion',
+])
+assert.deepEqual(childIds('x-ray-instrument'), [
+	'instrument-mounts',
+	'focal-plane-assembly',
+	'optical-unit',
+	'instrument-electronics',
+])
 assert.deepEqual(
 	tree.getPath('instrument-detectors').map((item) => item.id),
 	[
 		'satellite',
+		'spacecraft',
 		'x-ray-instrument',
-		'instrument-components',
+		'focal-plane-assembly',
 		'instrument-detectors',
 	],
 )
-assert.equal(tree.getChildren('satellite').length, satelliteComponents.length)
+// Every subsystem links to its own page, and suppliers are named
+const contentItems = []
+const collectContent = (item) => {
+	contentItems.push(item)
+	item.children?.forEach(collectContent)
+}
+collectContent(explorerContent)
+const subsystems = contentItems.filter((item) => item.slug)
+assert.equal(subsystems.length, 9, 'subsystems with a page')
+for (const { slug } of subsystems)
+	assert(page.includes(`href="/technology/${slug}"`), `read more: ${slug}`)
+assert(page.includes('SparkWing – Airbus (NL)'), 'supplier')
+// A part without a 3D part of its own shows its parent: its parent's part,
+// or the whole satellite
+for (const item of contentItems)
+	for (const child of item.children ?? [])
+		if (child.scene === 'satellite')
+			assert.equal(
+				item.scene,
+				'satellite',
+				`${child.id} under ${item.id}`,
+			)
 // The anchors other pages and the site navigation link to
 for (const id of [
 	'x-ray-instrument',
@@ -171,6 +219,13 @@ const contentTree = createExplorerTree(readExplorerItems(explorerContent))
 assert.equal(contentTree.resolve('xray-instrument'), 'x-ray-instrument')
 assert.equal(contentTree.resolve('star-tracker-module'), 'star-tracker')
 assert.equal(contentTree.resolve('sun-sensor'), 'sun-sensor')
+assert.equal(contentTree.resolve('dawn-4u-cubedrive'), 'propulsion')
+assert.equal(
+	contentTree.resolve('instrument-components'),
+	'focal-plane-assembly',
+)
+assert.equal(contentTree.resolve('instrument-support'), 'instrument-mounts')
+assert.equal(contentTree.resolve('optical-primary'), 'optical-path')
 assert.equal(contentTree.resolve('unknown'), null)
 // Every image the page without JavaScript shows exists: the close-ups in all
 // widths, the "On the spacecraft" view of every main component and every
@@ -184,15 +239,21 @@ const collect = (item) => {
 	item.children?.forEach(collect)
 }
 collect(explorerContent)
-assert(stills.length >= 20, `${stills.length} stills`)
+assert(stills.length >= 14, `${stills.length} stills`)
 const media = (path) =>
 	fs.access(new URL(`../../static/media/${path}`, import.meta.url))
 for (const name of new Set(stills))
 	for (const width of [320, 640, 1200])
 		await media(`components/${name}-${width}.webp`)
-assert.equal(located.length, 14, 'location views')
-for (const item of explorerContent.children)
-	assert(item.location && item.summary, `${item.id} view and summary`)
+assert.equal(located.length, 13, 'location views')
+for (const component of satelliteComponents) {
+	const item = contentItems.find(
+		(item) =>
+			item.scene === 'satellite-component' &&
+			item.component === component,
+	)
+	assert(item?.location && item.summary, `${component} view and summary`)
+}
 for (const item of located) {
 	for (const width of [640, 1200])
 		await media(`locations/${item.id}-${width}.webp`)
@@ -201,12 +262,6 @@ for (const item of located) {
 		`${item.id} label inside the image`,
 	)
 }
-const instrumentParts = explorerContent.children[0].children[0]
-assert(instrumentParts.map, 'instrument map')
-for (const part of instrumentParts.children)
-	assert(instrumentParts.map.anchors[part.id], `${part.id} on the map`)
-for (const width of [640, 1200, 1600])
-	await media(`components/instrument-map-${width}.webp`)
 const { hero } = explorerContent
 for (const file of [
 	hero.animation,
@@ -218,15 +273,20 @@ for (const file of [
 for (const component of satelliteComponents)
 	assert(tree.find('satellite-component', component), component)
 for (const component of instrumentComponents)
-	assert(tree.find('instrument-component', component), component)
+	assert(
+		tree.find(
+			'instrument-component',
+			instrumentPartItems[component] ?? component,
+		),
+		component,
+	)
 assert(/role="status"[^>]*data-explorer-status/.test(page), 'status region')
 
 console.log(
 	JSON.stringify({
 		items: items.length,
 		depth: Math.max(...items.map((item) => tree.getDepth(item.id))),
-		satelliteComponents: tree.getChildren('satellite').length,
-		instrumentComponents: tree.getChildren('instrument-components').length,
-		checks: 'balanced nested markup, unique ids, nesting defines hierarchy, scene mapping, heading levels, numbers, child counts, expandable bodies, status region',
+		subsystems: subsystems.length,
+		checks: 'balanced nested markup, unique ids, nesting defines hierarchy, tree of the technology document, scene mapping, parent fallback, read more links, suppliers, heading levels, numbers, child counts, expandable bodies, status region',
 	}),
 )

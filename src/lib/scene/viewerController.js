@@ -303,11 +303,10 @@ export function createViewerController(
 
 	// Markers ---------------------------------------------------------------
 
-	// A numbered marker for every part of the selected item
+	// A numbered marker for every part of the selected item that has a part
+	// of its own in the model
 	function updateMarkers(item) {
-		const anchors = explorerScene.getMarkerAnchors(
-			tree.getChildren(item.id),
-		)
+		const anchors = explorerScene.getMarkerAnchors(getMarkedChildren(item))
 		const activeObject = explorerScene.getActiveObject()
 
 		markers.set(anchors.map(createMarker))
@@ -315,6 +314,19 @@ export function createViewerController(
 			anchors.length && activeObject
 				? getModelStats(activeObject).center
 				: null
+	}
+
+	// A part without a 3D part of its own shows the part of its parent: it
+	// gets no marker, and two parts never share one
+	function getMarkedChildren(item) {
+		const shown = new Set([`${item.scene} ${item.component}`])
+
+		return tree.getChildren(item.id).filter((child) => {
+			const key = `${child.scene} ${child.component}`
+			if (!child.component || shown.has(key)) return false
+			shown.add(key)
+			return true
+		})
 	}
 
 	function createMarker({ id, position }) {

@@ -36,9 +36,13 @@ export default defineConfig({
       // The Technology page is prerendered so it works without JavaScript.
       // Footer.svelte links these five images from src/, which do not exist
       // after a build. Until the footer imports them, their 404 is reported as
-      // a warning; every other error still fails the build.
+      // a warning; every other error still fails the build. The "Read more"
+      // links of the explorer lead to the component pages of #701
+      // (/technology/[slug]); until those pages are on this branch their 404
+      // is a warning too.
       handleHttpError: ({ status, path, message }) => {
-        if (status === 404 && footerImages.includes(path)) {
+        const componentPage = /^\/technology\/[a-z-]+$/.test(path)
+        if (status === 404 && (footerImages.includes(path) || componentPage)) {
           console.warn(message)
           return
         }

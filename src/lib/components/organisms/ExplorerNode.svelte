@@ -30,12 +30,18 @@
 	// instrument part with a location view opens when its link is followed
 	// (CSS :target), with "On the spacecraft" and "Close-up"
 	const catalogue = $derived(!state.enhanced)
-	const disclosure = $derived(catalogue && depth >= 2 && children.length > 0)
 	const exhibit = $derived(catalogue && Boolean(item.location))
-	const scope = $derived(depth === 1 ? 'spacecraft' : 'instrument')
-	const backHref = $derived(
-		depth === 1 ? '#explorer-components-title' : `#${parentId}`,
+	const disclosure = $derived(
+		catalogue && depth >= 2 && children.length > 0 && !exhibit,
 	)
+	const scope = $derived(
+		scene === 'instrument-component' ? 'instrument' : 'spacecraft',
+	)
+	const backHref = $derived(
+		parentId ? `#${parentId}` : '#explorer-components-title',
+	)
+	// The subsystems have their own page with the whole text
+	const readMoreHref = $derived(item.slug ? `/technology/${item.slug}` : null)
 </script>
 
 {#snippet label()}{#if exhibit && image}<span class="explorer-node-thumb"
@@ -64,7 +70,9 @@
 			{#if exhibit}
 				<Link
 					href={backHref}
-					text={text(depth === 1 ? 'allComponents' : 'allParts')}
+					text={text(
+						scope === 'instrument' ? 'allParts' : 'allComponents',
+					)}
 					size="sm"
 					color="var(--explorer-text)"
 					classes="explorer-back"
@@ -87,6 +95,20 @@
 				</figure>
 			{/if}
 			<ExplorerItemContent {blocks} enhanced={state.enhanced} />
+			{#if readMoreHref}
+				<Link
+					href={readMoreHref}
+					text={text('readMore')}
+					hiddenText={text('readMoreAbout').replace(
+						'{name}',
+						pick(title),
+					)}
+					size="sm"
+					color="var(--explorer-text)"
+					bold
+					classes="explorer-read-more"
+				/>
+			{/if}
 			{#if children.length}
 				<ol class="explorer-tree">
 					{#each children as child, index (child.id)}

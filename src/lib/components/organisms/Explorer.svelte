@@ -22,6 +22,15 @@
 		children,
 	} = $derived(content)
 	const visible = $derived(state.enhanced && explorer.isVisible())
+	// Every component in the list, at every level
+	const componentCount = $derived(countItems(children))
+
+	function countItems(items) {
+		return items.reduce(
+			(count, item) => count + 1 + countItems(item.children ?? []),
+			0,
+		)
+	}
 
 	let scrollElement = $state()
 	let scrollTimeout = null
@@ -147,7 +156,7 @@
 						href="#explorer-components-title"
 						text={pick(exploreComponents).replace(
 							'{count}',
-							String(children.length),
+							String(componentCount),
 						)}
 						variant="secondary-solid"
 						classes="explorer-call-to-action"

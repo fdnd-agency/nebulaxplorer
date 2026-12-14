@@ -8,7 +8,7 @@ export const componentViews = {
 		'star-tracker': {
 			anchor: [0.4975, 0.5567],
 		},
-		'dawn-4u-cubedrive': {
+		propulsion: {
 			anchor: [0.5725, 0.5433],
 		},
 		's-band-antenna': {

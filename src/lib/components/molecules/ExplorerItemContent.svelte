@@ -1,6 +1,6 @@
 <script>
 	import { Paragraph } from '$lib/components/atoms'
-	import { pickFor } from '$lib/state/language.svelte.js'
+	import { pickFor, text } from '$lib/state/language.svelte.js'
 
 	let {
 		blocks,
@@ -14,6 +14,22 @@
 			<div class="explorer-lead">
 				<Paragraph>{pickFor(enhanced, block.text)}</Paragraph>
 			</div>
+		{:else if block.kind === 'supplier'}
+			<!-- Who makes the part, from the SRON technology document -->
+			<dl class="explorer-supplier">
+				{#if block.underInvestigation}
+					<dt>{text('underInvestigation')}</dt>
+				{:else}
+					<dt>
+						{text(
+							block.names.length > 1 ? 'suppliers' : 'supplier',
+						)}
+					</dt>
+					{#each block.names as name (name)}
+						<dd>{name}</dd>
+					{/each}
+				{/if}
+			</dl>
 		{:else if block.kind === 'note'}
 			<div class="explorer-note">
 				<Paragraph>{pickFor(enhanced, block.text)}</Paragraph>
@@ -34,5 +50,18 @@
 <style>
 	.explorer-text {
 		max-width: 62ch;
+	}
+
+	.explorer-supplier {
+		margin: var(--spacing-sm) 0 0;
+		font-size: var(--font-size-body-sm);
+
+		dt {
+			color: var(--explorer-text-muted);
+		}
+
+		dd {
+			margin: 0;
+		}
 	}
 </style>
