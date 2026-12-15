@@ -21,7 +21,7 @@
 
 	<div class="cards">
 		<article>
-			<div class="count">01/06</div>
+			<div class="count"><span>01/06</span></div>
 			<div class="card-content">
 				<img src={DefineIcon} alt="" />
 				<h3>DEFINE - Establish the Mission Vision</h3>
