@@ -1,6 +1,11 @@
+<script>
+	import DefineIcon from '$lib/assets/icons/define-icon.png'
+</script>
+
 <svelte:head>
 	<title>Mission - NebulaXPlorer</title>
 </svelte:head>
+
 <section>
 	<div class="introduction">
 		<h2>From concept to discoveries</h2>
@@ -13,4 +18,29 @@
 			discovery.
 		</p>
 	</div>
+
+	<div class="cards">
+		<article>
+			<div class="count">01/06</div>
+			<div class="card-content">
+				<img src={DefineIcon} alt="" />
+				<h3>DEFINE - Establish the Mission Vision</h3>
+				<p>
+					Every successful mission starts with a clear purpose. In
+					this first phase, we define the scientific objectives of
+					NEBULA-Xplorer, identify the questions we aim to answer, and
+					translate our vision into concrete mission requirements. We
+					establish the mission's scope, identify the key challenges,
+					and define the requirements for the satellite, ground
+					segment, and scientific operations. By aligning science
+					goals with technical capabilities and available resources,
+					we build a solid foundation for the entire mission. Our
+					focus: Defining what we want to discover and what it will
+					take to get there.
+				</p>
+			</div>
+		</article>
+	</div>
 </section>
+
+<style></style>
