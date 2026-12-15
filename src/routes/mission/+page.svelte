@@ -23,8 +23,11 @@
 		<article>
 			<div class="count"><span>01/06</span></div>
 			<div class="card-content">
-				<img src={DefineIcon} alt="" />
-				<h3>DEFINE - Establish the Mission Vision</h3>
+				<div>
+					<img src={DefineIcon} alt="" />
+					<h3>DEFINE - Establish the Mission Vision</h3>
+				</div>
+
 				<p>
 					Every successful mission starts with a clear purpose. In
 					this first phase, we define the scientific objectives of
