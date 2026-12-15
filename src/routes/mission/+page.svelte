@@ -61,6 +61,26 @@
 				}
 			}
 
+			.card-content {
+				padding: var(--spacing-md);
+				background-color: var(--color-brand-darker);
+				display: flex;
+				flex-direction: column;
+				gap: var(--spacing-md);
+
+				div {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					gap: var(--spacing-md);
+					justify-content: space-between;
+
+					img {
+						width: 75px;
+						height: 100%;
+					}
+				}
+			}
 		}
 	}
 </style>
