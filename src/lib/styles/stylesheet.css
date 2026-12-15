@@ -192,15 +192,18 @@
 	);
 
 	color-scheme: light dark;
-	--background: light-dark(var(--color-neutral-lightest), var(--color-brand-darkest));
+	--background: light-dark(
+		var(--color-neutral-lightest),
+		var(--color-brand-darkest)
+	);
 
 	/*typografie===================================================================================*/
 	--font-heading:
-		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
-		Helvetica, 'Arial Black', Arial, sans-serif;
+		'Space Grotesk Variable', 'Roboto', 'Verdana', 'Source Sans',
+		'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-body:
-		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue', Helvetica,
-		'Arial Black', Arial, sans-serif;
+		'Roboto Variable', 'Source Sans', 'Verdana', 'Helvetica Neue',
+		Helvetica, 'Arial Black', Arial, sans-serif;
 	--font-caption:
 		'Space Mono', 'Roboto', 'Verdana', 'Source Sans', 'Helvetica Neue',
 		Helvetica, 'Arial Black', Arial, sans-serif;

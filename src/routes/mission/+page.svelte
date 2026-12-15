@@ -51,7 +51,7 @@
 		article {
 			.count {
 				background-color: var(--color-accent-mid);
-				padding: var(--spacing-xs) var(--spacing-sm);
+				padding: var(--spacing-xs) var(--spacing-md);
 
 				span {
 					color: var(--color-brand-darkest);
