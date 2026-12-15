@@ -20,7 +20,7 @@
 		technology, ground operations, and science.
 	</Paragraph>
 	<Paragraph>
-		Define. Design. Build & Test. Launch. Operate. Discovver.
+		Define. Design. Build & Test. Launch. Operate. Discover.
 	</Paragraph>
 	<Paragraph>
 		<strong>Our focus:</strong> Turn an into a mission—and a mission into discovery.
