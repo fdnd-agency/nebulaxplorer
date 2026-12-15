@@ -53,6 +53,14 @@
 				background-color: var(--color-accent-mid);
 				padding: var(--spacing-xs) var(--spacing-sm);
 
+				span {
+					color: var(--color-brand-darkest);
+					font-size: var(--font-size-body-sm);
+					font-family: var(--font-heading);
+					font-weight: 600;
+				}
+			}
+
 		}
 	}
 </style>
