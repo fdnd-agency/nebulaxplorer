@@ -32,13 +32,13 @@
 					Every successful mission starts with a clear purpose. In
 					this first phase, we define the scientific objectives of
 					NEBULA-Xplorer, identify the questions we aim to answer, and
+					translate our vision into concrete mission requirements.
 					<br />
-					<br />
-					translate our vision into concrete mission requirements. We establish
-					the mission's scope, identify the key challenges, and define the
-					requirements for the satellite, ground segment, and scientific
-					operations. By aligning science goals with technical capabilities
-					and available resources, we build a solid foundation for the entire
+					<br />We establish the mission's scope, identify the key
+					challenges, and define the requirements for the satellite,
+					ground segment, and scientific operations. By aligning
+					science goals with technical capabilities and available
+					resources, we build a solid foundation for the entire
 					mission.
 					<br />
 					<br />
@@ -69,22 +69,27 @@
 			}
 
 			.card-content {
-				padding: var(--spacing-md);
+				padding: var(--spacing-lg);
 				background-color: var(--color-brand-darker);
 				display: flex;
 				flex-direction: column;
 				gap: var(--spacing-md);
+
+				@media (min-width: 1024px) {
+					flex-direction: row;
+					justify-content: space-between;
+				}
 
 				div {
 					display: flex;
 					flex-direction: row;
 					align-items: center;
 					gap: var(--spacing-md);
-					justify-content: space-between;
 
 					img {
 						width: 75px;
 						height: 100%;
+						object-fit: contain;
 					}
 				}
 			}
