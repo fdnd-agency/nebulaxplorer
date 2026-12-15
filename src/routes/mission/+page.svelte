@@ -46,4 +46,13 @@
 	</div>
 </section>
 
-<style></style>
+<style>
+	.cards {
+		article {
+			.count {
+				background-color: var(--color-accent-mid);
+				padding: var(--spacing-xs) var(--spacing-sm);
+
+		}
+	}
+</style>
