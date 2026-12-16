@@ -2,6 +2,7 @@
 	import DefineIcon from '$lib/assets/icons/define-icon.png'
 	import DesignIcon from '$lib/assets/icons/design-icon.png'
 	import BuildIcon from '$lib/assets/icons/build-icon.png'
+	import LaunchIcon from '$lib/assets/icons/launch-icon.png'
 </script>
 
 <svelte:head>
@@ -106,6 +107,35 @@
 					<br />
 					<strong>Our focus:</strong> Building a reliable mission and verifying
 					its readiness for flight and scientific operations.
+				</p>
+			</div>
+		</article>
+
+		<article>
+			<div class="count"><span>04/06</span></div>
+			<div class="card-content">
+				<div>
+					<img src={LaunchIcon} alt="" />
+					<h3>LAUNCH — Begin the Journey into Space</h3>
+				</div>
+
+				<p>
+					Launch marks the transition from development to the
+					operational mission. After final readiness reviews and
+					pre-launch preparations, NEBULA-Xplorer is deployed into
+					space, beginning its journey towards achieving its
+					scientific objectives.
+					<br />
+					<br />
+					The launch phase includes coordinating launch preparations, verifying
+					spacecraft readiness, and establishing the initial connection
+					with the satellite after deployment. Once contact is confirmed,
+					the team begins commissioning the spacecraft, checking its subsystems,
+					and preparing it for routine operations.
+					<br />
+					<br />
+					<strong>Our focus:</strong> Safely deploying NEBULA-Xplorer and
+					preparing the satellite for its mission.
 				</p>
 			</div>
 		</article>
