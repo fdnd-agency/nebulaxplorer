@@ -32,6 +32,19 @@ const representationsByScene = {
 }
 
 // The items that show the X-rays, and the items of the optics with a marker
+// Parts in the model that the list shows as part of another item: a click on
+// one selects that item
+export const instrumentPartItems = {
+	support: 'mounts',
+	structure: 'mounts',
+	baffles: 'detectors',
+	calibration: 'detectors',
+}
+export const satellitePartItems = {
+	starTrackerModule: 'attitude-and-control',
+	sunSensor: 'attitude-and-control',
+	magnetorquers: 'attitude-and-control',
+}
 const rayScenes = new Set(['optical-path', 'optical-component'])
 const opticsPartScenes = new Set(['optical-component', 'cad-part'])
 
@@ -409,6 +422,9 @@ export function createExplorerScene({ scene, camera, controls }) {
 		)
 		const component = hit && getComponentFromObject(hit.object)
 
+		if (satellitePartItems[component])
+			return { id: satellitePartItems[component] }
+
 		return component ? { scene: 'satellite-component', component } : null
 	}
 
@@ -418,7 +434,12 @@ export function createExplorerScene({ scene, camera, controls }) {
 		)
 		const component = hit && instrumentComponents.getComponent(hit.object)
 
-		return component ? { scene: 'instrument-component', component } : null
+		return component
+			? {
+					scene: 'instrument-component',
+					component: instrumentPartItems[component] ?? component,
+				}
+			: null
 	}
 
 	// In the overview of the CAD parts only parts with a CAD model can be

@@ -38,6 +38,10 @@ const interfaceCopy = {
 		chooseView: 'View',
 		allComponents: 'All components',
 		allParts: 'All instrument parts',
+		parts: 'Parts',
+		underInvestigation: 'Supplier under investigation',
+		readMore: 'Read more',
+		readMoreAbout: ' about {name}',
 		locationAlt:
 			'{name} outlined in blue on the NEBULA Xplorer satellite; the rest of the satellite is dimmed.',
 		locationAltInstrument:
@@ -84,6 +88,10 @@ const interfaceCopy = {
 		chooseView: 'Weergave',
 		allComponents: 'Alle onderdelen',
 		allParts: 'Alle instrumentonderdelen',
+		parts: 'Onderdelen',
+		underInvestigation: 'Leverancier wordt nog onderzocht',
+		readMore: 'Lees meer',
+		readMoreAbout: ' over {name}',
 		locationAlt:
 			'{name} blauw omlijnd op de NEBULA Xplorer-satelliet; de rest van de satelliet is gedimd.',
 		locationAltInstrument:
