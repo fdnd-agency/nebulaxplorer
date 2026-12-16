@@ -3,6 +3,8 @@
 	import DesignIcon from '$lib/assets/icons/design-icon.png'
 	import BuildIcon from '$lib/assets/icons/build-icon.png'
 	import LaunchIcon from '$lib/assets/icons/launch-icon.png'
+	import OperateIcon from '$lib/assets/icons/operate-icon.png'
+	import DiscoverIcon from '$lib/assets/icons/discover-icon.png'
 </script>
 
 <svelte:head>
@@ -139,6 +141,37 @@
 				</p>
 			</div>
 		</article>
+
+		<article>
+			<div class="count"><span>05/06</span></div>
+			<div class="card-content">
+				<div>
+					<img src={LaunchIcon} alt="" />
+					<h3>OPERATE — Keep the Mission Running</h3>
+				</div>
+
+				<p>
+					Once the satellite is in space, the focus shifts to reliable
+					operations and the continuous delivery of scientific data.
+					The mission operations team monitors the spacecraft, manages
+					communications, sends commands, and ensures that the
+					satellite continues to function as intended.
+					<br />
+					<br />
+					Ground operations coordinate spacecraft health monitoring, scheduling,
+					telemetry analysis, and data reception. Meanwhile, the science
+					team oversees observations, monitors data quality, and manages
+					the flow of scientific information from the satellite to researchers.
+					Close coordination between spacecraft operations and science activities
+					helps maximise mission performance and scientific return.
+					<br />
+					<br />
+					<strong>Our focus:</strong> Maintaining spacecraft health, coordinating
+					ground operations, and delivering high-quality scientific data.
+				</p>
+			</div>
+		</article>
+
 	</div>
 </section>
 
