@@ -15,20 +15,22 @@
 </script>
 
 <section>
-	<div class="introduction">
-		<Heading headingLevel={2}>{title}</Heading>
-		<Paragraph>{intro}</Paragraph>
-	</div>
+	<Heading headingLevel={2}>{title}</Heading>
+	<Paragraph>{intro}</Paragraph>
 
-	<div class="cards">
+	<!-- role="list" keeps list semantics in Safari/VoiceOver despite list-style: none -->
+	<ol role="list">
 		{#each cards as card, index}
-			<Card {...card} index={index + 1} total={cards.length} />
+			<li>
+				<Card {...card} index={index + 1} total={cards.length} />
+			</li>
 		{/each}
-	</div>
+	</ol>
 </section>
 
 <style>
-	.introduction {
-		margin-bottom: var(--spacing-xl);
+	ol {
+		list-style: none;
+		margin-top: var(--spacing-xl);
 	}
 </style>

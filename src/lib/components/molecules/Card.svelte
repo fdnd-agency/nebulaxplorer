@@ -2,9 +2,9 @@
     Props:
     - index        number - position of the card, shown as "01/06"
     - total        number - total amount of cards
-    - icon         string - image path (decorative, alt = "")
+    - icon         enhanced image import (`?enhanced`), decorative (alt = "")
     - title        string - card heading
-    - paragraphs   string[] - body text, separated by an empty line
+    - paragraphs   string[] - body text, one <p> per item
     - focus        string - optional "Our focus:" closing line
     - headingLevel number - default = 3
 
@@ -30,25 +30,27 @@
 <article>
 	<div class="count"><span>{pad(index)}/{pad(total)}</span></div>
 	<div class="card-content">
-		<div>
-			<img src={icon} alt="" />
+		<div class="card-title">
+			<enhanced:img src={icon} alt="" loading="lazy" />
 			<Heading {headingLevel} theme="dark">{title}</Heading>
 		</div>
 
-		<Paragraph theme="dark">
-			{#each paragraphs as paragraph, i}
-				{#if i > 0}<br /><br />{/if}{paragraph}
+		<div class="card-text">
+			{#each paragraphs as paragraph}
+				<Paragraph theme="dark">{paragraph}</Paragraph>
 			{/each}
 			{#if focus}
-				<br /><br />
-				<strong>Our focus:</strong> {focus}
+				<Paragraph theme="dark"><strong>Our focus:</strong> {focus}</Paragraph>
 			{/if}
-		</Paragraph>
+		</div>
 	</div>
 </article>
 
 <style>
 	article {
+		container-type: inline-size;
+		container-name: card;
+
 		.count {
 			background-color: var(--color-accent-mid);
 			padding: var(--spacing-xs) var(--spacing-md);
@@ -68,23 +70,34 @@
 			flex-direction: column;
 			gap: var(--spacing-md);
 
-			@media (min-width: 1024px) {
+			@container card (min-width: 60rem) {
 				flex-direction: row;
 				justify-content: space-between;
 			}
+		}
 
-			div {
-				display: flex;
-				flex-direction: row;
-				align-items: center;
-				gap: var(--spacing-md);
+		.card-title {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: var(--spacing-md);
 
-				img {
-					width: 75px;
-					height: 100%;
-					object-fit: contain;
-				}
+			picture {
+				flex-shrink: 0;
 			}
+
+			img {
+				display: block;
+				width: 75px;
+				height: auto;
+				object-fit: contain;
+			}
+		}
+
+		.card-text {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-md);
 		}
 	}
 </style>

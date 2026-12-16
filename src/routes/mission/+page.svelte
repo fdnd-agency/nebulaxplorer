@@ -1,19 +1,19 @@
 <script>
 	import { CardSection } from '$lib/components/organisms'
 
-	import DefineIcon from '$lib/assets/icons/define-icon.png'
-	import DesignIcon from '$lib/assets/icons/design-icon.png'
-	import BuildIcon from '$lib/assets/icons/build-icon.png'
-	import LaunchIcon from '$lib/assets/icons/launch-icon.png'
-	import OperateIcon from '$lib/assets/icons/operate-icon.png'
-	import DiscoverIcon from '$lib/assets/icons/discover-icon.png'
+	import DefineIcon from '$lib/assets/icons/define-icon.png?enhanced'
+	import DesignIcon from '$lib/assets/icons/design-icon.png?enhanced'
+	import BuildIcon from '$lib/assets/icons/build-icon.png?enhanced'
+	import LaunchIcon from '$lib/assets/icons/launch-icon.png?enhanced'
+	import OperateIcon from '$lib/assets/icons/operate-icon.png?enhanced'
+	import DiscoverIcon from '$lib/assets/icons/discover-icon.png?enhanced'
 
 	const intro = `Developing a space mission takes more than building a satellite. It requires a clear scientific vision, careful engineering, reliable ground operations, and a dedicated team to turn data from space into new discoveries. NEBULA-Xplorer follows six key steps, guiding the mission from its initial concept to scientific exploration and discovery.`
 
 	const steps = [
 		{
 			icon: DefineIcon,
-			title: 'DEFINE - Establish the Mission Vision',
+			title: 'DEFINE — Establish the Mission Vision',
 			paragraphs: [
 				`Every successful mission starts with a clear purpose. In this first phase, we define the scientific objectives of NEBULA-Xplorer, identify the questions we aim to answer, and translate our vision into concrete mission requirements.`,
 				`We establish the mission's scope, identify the key challenges, and define the requirements for the satellite, ground segment, and scientific operations. By aligning science goals with technical capabilities and available resources, we build a solid foundation for the entire mission.`,
@@ -22,7 +22,7 @@
 		},
 		{
 			icon: DesignIcon,
-			title: 'DESIGN - Engineer the Mission',
+			title: 'DESIGN — Engineer the Mission',
 			paragraphs: [
 				`With the objectives established, we transform the mission concept into a detailed design. This phase brings together the satellite, ground infrastructure, and scientific planning into one integrated system.`,
 				`We develop the satellite architecture, select suitable technologies for the instrument, and design the subsystems needed to support the mission. In parallel, we plan the ground segment, including communication links, mission control infrastructure, and data processing workflows. Scientific requirements guide these decisions to ensure that the mission will deliver meaningful and usable data.`,
@@ -31,7 +31,7 @@
 		},
 		{
 			icon: BuildIcon,
-			title: 'BUILD & TEST - Turn Design into Reality',
+			title: 'BUILD & TEST — Turn Design into Reality',
 			paragraphs: [
 				`Once the design is ready, we begin building and integrating the mission's components. The satellite hardware, onboard software, ground systems, and scientific data pipelines are developed and brought together.`,
 				`Rigorous testing verifies that each component performs as expected and that the complete system works reliably. We evaluate the satellite's functionality, validate communication and command procedures, test ground operations, and verify that scientific data can be received, processed, and analysed. Environmental and system-level testing help demonstrate that the spacecraft is ready for the challenges of launch and operation in space.`,
@@ -48,7 +48,7 @@
 			focus: `Safely deploying NEBULA-Xplorer and preparing the satellite for its mission.`,
 		},
 		{
-			icon: LaunchIcon,
+			icon: OperateIcon,
 			title: 'OPERATE — Keep the Mission Running',
 			paragraphs: [
 				`Once the satellite is in space, the focus shifts to reliable operations and the continuous delivery of scientific data. The mission operations team monitors the spacecraft, manages communications, sends commands, and ensures that the satellite continues to function as intended.`,
