@@ -1,5 +1,6 @@
 <script>
 	import DefineIcon from '$lib/assets/icons/define-icon.png'
+	import DesignIcon from '$lib/assets/icons/design-icon.png'
 </script>
 
 <svelte:head>
@@ -44,6 +45,36 @@
 					<br />
 					<strong>Our focus:</strong> Defining what we want to discover
 					and what it will take to get there.
+				</p>
+			</div>
+		</article>
+
+		<article>
+			<div class="count"><span>02/06</span></div>
+			<div class="card-content">
+				<div>
+					<img src={DesignIcon} alt="" />
+					<h3>DESIGN - Engineer the Mission</h3>
+				</div>
+
+				<p>
+					With the objectives established, we transform the mission
+					concept into a detailed design. This phase brings together
+					the satellite, ground infrastructure, and scientific
+					planning into one integrated system.
+					<br />
+					<br />
+					We develop the satellite architecture, select suitable technologies
+					for the instrument, and design the subsystems needed to support
+					the mission. In parallel, we plan the ground segment, including
+					communication links, mission control infrastructure, and data
+					processing workflows. Scientific requirements guide these decisions
+					to ensure that the mission will deliver meaningful and usable
+					data.
+					<br />
+					<br />
+					<strong>Our focus:</strong> Designing a satellite, ground segment,
+					and science system that work together seamlessly.
 				</p>
 			</div>
 		</article>
