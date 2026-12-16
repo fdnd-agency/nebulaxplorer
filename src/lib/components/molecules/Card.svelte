@@ -40,7 +40,9 @@
 				<Paragraph theme="dark">{paragraph}</Paragraph>
 			{/each}
 			{#if focus}
-				<Paragraph theme="dark"><strong>Our focus:</strong> {focus}</Paragraph>
+				<Paragraph theme="dark"
+					><strong>Our focus:</strong> {focus}</Paragraph
+				>
 			{/if}
 		</div>
 	</div>
@@ -68,11 +70,12 @@
 			background-color: var(--color-brand-darker);
 			display: flex;
 			flex-direction: column;
-			gap: var(--spacing-md);
+			gap: var(--spacing-lg);
 
 			@container card (min-width: 60rem) {
-				flex-direction: row;
-				justify-content: space-between;
+				display: grid;
+				grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+				gap: var(--spacing-2xl);
 			}
 		}
 
