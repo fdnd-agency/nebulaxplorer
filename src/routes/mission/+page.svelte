@@ -172,6 +172,35 @@
 			</div>
 		</article>
 
+		<article>
+			<div class="count"><span>06/06</span></div>
+			<div class="card-content">
+				<div>
+					<img src={DiscoverIcon} alt="" />
+					<h3>DISCOVER — Turn Data into Scientific Insight</h3>
+				</div>
+
+				<p>
+					The ultimate goal of NEBULA-Xplorer is to transform
+					observations into discoveries. Data collected by the
+					satellite is received on the ground, processed, calibrated,
+					and analysed to extract meaningful scientific information.
+					<br />
+					<br />
+					The science team studies the results, evaluates them against the
+					mission's objectives, and investigates new patterns, signals,
+					and phenomena. As the mission progresses, these findings can lead
+					to new questions, improved scientific models, and opportunities
+					for further exploration. By making its results accessible to the
+					wider scientific community, NEBULA-Xplorer aims to extend the
+					impact of the mission beyond the spacecraft itself.
+					<br />
+					<br />
+					<strong>Our focus:</strong> Transforming space-based observations
+					into knowledge, insight, and scientific discovery.
+				</p>
+			</div>
+		</article>
 	</div>
 </section>
 
