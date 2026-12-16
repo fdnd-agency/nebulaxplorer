@@ -18,8 +18,7 @@
 	<Heading headingLevel={2}>{title}</Heading>
 	<Paragraph>{intro}</Paragraph>
 
-	<!-- role="list" keeps list semantics in Safari/VoiceOver despite list-style: none -->
-	<ol role="list">
+	<ol>
 		{#each cards as card, index}
 			<li>
 				<Card {...card} index={index + 1} total={cards.length} />
@@ -32,5 +31,8 @@
 	ol {
 		list-style: none;
 		margin-top: var(--spacing-xl);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-lg);
 	}
 </style>
