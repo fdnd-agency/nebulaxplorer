@@ -6,6 +6,7 @@ import { explorerContent } from '../../src/lib/server/explorerContent.js'
 import {
 	explorerScenes,
 	instrumentPartItems,
+	satellitePartItems,
 } from '../../src/lib/scene/explorerScene.js'
 import { opticalComponents } from '../../src/lib/scene/objects/OpticalComponents.js'
 import { satelliteComponents } from '../../src/lib/scene/objects/Satellite.js'
@@ -152,7 +153,7 @@ for (const item of items) {
 	)
 }
 // The tree of the SRON technology document: Satellite > Structure, Bus and
-// Payload > subsystems > parts
+// Payload > subsystems; the parts of a subsystem are listed in its text
 const childIds = (id) => tree.getChildren(id).map((item) => item.id)
 assert.deepEqual(childIds('satellite'), ['spacecraft'])
 assert.deepEqual(childIds('spacecraft'), [
@@ -175,15 +176,15 @@ assert.deepEqual(childIds('x-ray-instrument'), [
 	'instrument-electronics',
 ])
 assert.deepEqual(
-	tree.getPath('instrument-detectors').map((item) => item.id),
-	[
-		'satellite',
-		'spacecraft',
-		'x-ray-instrument',
-		'focal-plane-assembly',
-		'instrument-detectors',
-	],
+	tree.getPath('focal-plane-assembly').map((item) => item.id),
+	['satellite', 'spacecraft', 'x-ray-instrument', 'focal-plane-assembly'],
 )
+for (const id of [
+	...childIds('bus'),
+	'structure',
+	...childIds('x-ray-instrument'),
+])
+	assert.deepEqual(childIds(id), [], `${id} has no parts in the tree`)
 // Every subsystem links to its own page, and suppliers are named
 const contentItems = []
 const collectContent = (item) => {
@@ -195,17 +196,14 @@ const subsystems = contentItems.filter((item) => item.slug)
 assert.equal(subsystems.length, 9, 'subsystems with a page')
 for (const { slug } of subsystems)
 	assert(page.includes(`href="/technology/${slug}"`), `read more: ${slug}`)
+for (const id of [...childIds('bus'), 'structure'])
+	assert(
+		contentItems
+			.find((item) => item.id === id)
+			.blocks.some((block) => block.kind === 'parts'),
+		`${id} lists its parts`,
+	)
 assert(page.includes('SparkWing – Airbus (NL)'), 'supplier')
-// A part without a 3D part of its own shows its parent: its parent's part,
-// or the whole satellite
-for (const item of contentItems)
-	for (const child of item.children ?? [])
-		if (child.scene === 'satellite')
-			assert.equal(
-				item.scene,
-				'satellite',
-				`${child.id} under ${item.id}`,
-			)
 // The anchors other pages and the site navigation link to
 for (const id of [
 	'x-ray-instrument',
@@ -213,19 +211,23 @@ for (const id of [
 	'sun-sensor',
 	'solar-panel',
 ])
-	assert(tree.has(id) && new RegExp(`id="${id}"`).test(page), id)
-// Earlier anchors still lead to the same item
+	assert(new RegExp(`id="${id}"`).test(page), id)
+// Earlier anchors still lead to the item that holds them
 const contentTree = createExplorerTree(readExplorerItems(explorerContent))
 assert.equal(contentTree.resolve('xray-instrument'), 'x-ray-instrument')
-assert.equal(contentTree.resolve('star-tracker-module'), 'star-tracker')
-assert.equal(contentTree.resolve('sun-sensor'), 'sun-sensor')
+assert.equal(contentTree.resolve('star-tracker-module'), 'attitude-and-control')
+assert.equal(contentTree.resolve('sun-sensor'), 'attitude-and-control')
+assert.equal(contentTree.resolve('solar-panel'), 'power-system')
+assert.equal(contentTree.resolve('s-band-antenna'), 'communication')
 assert.equal(contentTree.resolve('dawn-4u-cubedrive'), 'propulsion')
+assert.equal(contentTree.resolve('thrusters'), 'propulsion')
+assert.equal(contentTree.resolve('shutter'), 'structure')
 assert.equal(
 	contentTree.resolve('instrument-components'),
 	'focal-plane-assembly',
 )
 assert.equal(contentTree.resolve('instrument-support'), 'instrument-mounts')
-assert.equal(contentTree.resolve('optical-primary'), 'optical-path')
+assert.equal(contentTree.resolve('optical-primary'), 'optical-unit')
 assert.equal(contentTree.resolve('unknown'), null)
 // Every image the page without JavaScript shows exists: the close-ups in all
 // widths, the "On the spacecraft" view of every main component and every
@@ -239,21 +241,16 @@ const collect = (item) => {
 	item.children?.forEach(collect)
 }
 collect(explorerContent)
-assert(stills.length >= 14, `${stills.length} stills`)
+assert(stills.length >= 8, `${stills.length} stills`)
 const media = (path) =>
 	fs.access(new URL(`../../static/media/${path}`, import.meta.url))
 for (const name of new Set(stills))
 	for (const width of [320, 640, 1200])
 		await media(`components/${name}-${width}.webp`)
-assert.equal(located.length, 13, 'location views')
-for (const component of satelliteComponents) {
-	const item = contentItems.find(
-		(item) =>
-			item.scene === 'satellite-component' &&
-			item.component === component,
-	)
-	assert(item?.location && item.summary, `${component} view and summary`)
-}
+assert.equal(located.length, 7, 'location views')
+for (const item of contentItems)
+	if (item.scene === 'satellite-component')
+		assert(item.location && item.summary, `${item.id} view and summary`)
 for (const item of located) {
 	for (const width of [640, 1200])
 		await media(`locations/${item.id}-${width}.webp`)
@@ -270,8 +267,14 @@ for (const file of [
 	...[900, 1350].map((width) => `${hero.tall.still}-${width}.webp`),
 ])
 	await fs.access(new URL(`../../static${file}`, import.meta.url))
+// A click on any part of the model selects an item
 for (const component of satelliteComponents)
-	assert(tree.find('satellite-component', component), component)
+	assert(
+		satellitePartItems[component]
+			? tree.has(satellitePartItems[component])
+			: tree.find('satellite-component', component),
+		component,
+	)
 for (const component of instrumentComponents)
 	assert(
 		tree.find(
@@ -287,6 +290,6 @@ console.log(
 		items: items.length,
 		depth: Math.max(...items.map((item) => tree.getDepth(item.id))),
 		subsystems: subsystems.length,
-		checks: 'balanced nested markup, unique ids, nesting defines hierarchy, tree of the technology document, scene mapping, parent fallback, read more links, suppliers, heading levels, numbers, child counts, expandable bodies, status region',
+		checks: 'balanced nested markup, unique ids, nesting defines hierarchy, tree of the technology document, scene mapping, parts listed per subsystem, read more links, suppliers, heading levels, numbers, child counts, expandable bodies, status region',
 	}),
 )

@@ -442,6 +442,8 @@ export function createViewerController(
 
 		const target = explorerScene.pick(raycaster, getSelectedItem())
 
+		if (target?.id) return tree.get(target.id)
+
 		return target && tree.find(target.scene, target.component)
 	}
 

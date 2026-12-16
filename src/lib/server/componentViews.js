@@ -11,7 +11,7 @@ export const componentViews = {
 		propulsion: {
 			anchor: [0.5725, 0.5433],
 		},
-		's-band-antenna': {
+		communication: {
 			anchor: [0.5375, 0.5833],
 		},
 		'sun-sensor': {
@@ -20,10 +20,10 @@ export const componentViews = {
 		magnetorquers: {
 			anchor: [0.4225, 0.69],
 		},
-		'solar-panel': {
+		'power-system': {
 			anchor: [0.5575, 0.2367],
 		},
-		'instrument-detectors': {
+		'focal-plane-assembly': {
 			anchor: [0.5125, 0.17],
 		},
 		'instrument-baffles': {

@@ -32,9 +32,19 @@ const representationsByScene = {
 }
 
 // The items that show the X-rays, and the items of the optics with a marker
-// Instrument parts in the model that the list shows as part of another one:
-// the support panel belongs to the structure of the payload
-export const instrumentPartItems = { support: 'mounts' }
+// Parts in the model that the list shows as part of another item: a click on
+// one selects that item
+export const instrumentPartItems = {
+	support: 'mounts',
+	structure: 'mounts',
+	baffles: 'detectors',
+	calibration: 'detectors',
+}
+export const satellitePartItems = {
+	starTrackerModule: 'attitude-and-control',
+	sunSensor: 'attitude-and-control',
+	magnetorquers: 'attitude-and-control',
+}
 const rayScenes = new Set(['optical-path', 'optical-component'])
 const opticsPartScenes = new Set(['optical-component', 'cad-part'])
 
@@ -411,6 +421,9 @@ export function createExplorerScene({ scene, camera, controls }) {
 			raycaster.intersectObjects(getSelectableComponentMeshes(), false),
 		)
 		const component = hit && getComponentFromObject(hit.object)
+
+		if (satellitePartItems[component])
+			return { id: satellitePartItems[component] }
 
 		return component ? { scene: 'satellite-component', component } : null
 	}
