@@ -1,6 +1,7 @@
 <script>
 	import DefineIcon from '$lib/assets/icons/define-icon.png'
 	import DesignIcon from '$lib/assets/icons/design-icon.png'
+	import BuildIcon from '$lib/assets/icons/build-icon.png'
 </script>
 
 <svelte:head>
@@ -75,6 +76,36 @@
 					<br />
 					<strong>Our focus:</strong> Designing a satellite, ground segment,
 					and science system that work together seamlessly.
+				</p>
+			</div>
+		</article>
+
+		<article>
+			<div class="count"><span>03/06</span></div>
+			<div class="card-content">
+				<div>
+					<img src={BuildIcon} alt="" />
+					<h3>BUILD & TEST - Turn Design into Reality</h3>
+				</div>
+
+				<p>
+					Once the design is ready, we begin building and integrating
+					the mission's components. The satellite hardware, onboard
+					software, ground systems, and scientific data pipelines are
+					developed and brought together.
+					<br />
+					<br />
+					Rigorous testing verifies that each component performs as expected
+					and that the complete system works reliably. We evaluate the satellite's
+					functionality, validate communication and command procedures,
+					test ground operations, and verify that scientific data can be
+					received, processed, and analysed. Environmental and system-level
+					testing help demonstrate that the spacecraft is ready for the
+					challenges of launch and operation in space.
+					<br />
+					<br />
+					<strong>Our focus:</strong> Building a reliable mission and verifying
+					its readiness for flight and scientific operations.
 				</p>
 			</div>
 		</article>
