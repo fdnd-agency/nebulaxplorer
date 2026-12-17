@@ -4,6 +4,7 @@ export { default as Tile } from './Tile.svelte'
 export { default as LocationCard } from './LocationCard.svelte'
 export { default as Navigation } from './Navigation.svelte';
 export { default as Search } from './Search.svelte';
+export { default as FactList } from './FactList.svelte'
 
 // Satellite explorer (/technology)
 export { default as ComponentViews } from './ComponentViews.svelte'
