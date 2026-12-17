@@ -12,6 +12,7 @@ export { default as HamburgerButton } from './HamburgerButton.svelte';
 export { default as NavigationLink } from './NavigationLink.svelte';
 export { default as SkipLink } from "./SkipLink.svelte";
 export { default as WheelHub } from './WheelHub.svelte'
+export { default as FactItem } from './FactItem.svelte'
 
 // Satellite explorer (/technology)
 export { default as ComponentImage } from './ComponentImage.svelte';
