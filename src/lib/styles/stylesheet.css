@@ -192,7 +192,10 @@
 	);
 
 	color-scheme: light dark;
-	--background: light-dark(var(--color-neutral-lightest), var(--color-brand-darkest));
+	--background: light-dark(
+		var(--color-neutral-lightest),
+		var(--color-brand-darkest)
+	);
 
 	/*typography===================================================================================*/
 	--font-heading:
