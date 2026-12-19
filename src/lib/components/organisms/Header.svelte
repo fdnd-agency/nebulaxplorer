@@ -150,4 +150,14 @@
 			}
 		}
 	}
+
+	@keyframes progress-bar {
+		to { scale: 1 1; }
+	}
+
+	@keyframes fly {
+		0%   { opacity: 0; translate: 0 0; }
+		3%   { opacity: 1; }
+		100% { opacity: 1; left: 100%; translate: -100% 0; }
+	}
 </style>
