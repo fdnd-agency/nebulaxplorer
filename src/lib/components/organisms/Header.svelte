@@ -138,4 +138,16 @@
 		width: auto;
 		margin-left: auto;
 	}
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) {
+			.progress-bar::before {
+				animation: progress-bar linear both;
+				animation-timeline: scroll(root);
+			}
+			.rocket {
+				animation: fly linear both;
+				animation-timeline: scroll(root);
+			}
+		}
+	}
 </style>
