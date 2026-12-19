@@ -138,6 +138,31 @@
 		width: auto;
 		margin-left: auto;
 	}
+	.progress-bar {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 0.2rem;
+		pointer-events: none;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: var(--color-accent-dark);
+			transform-origin: left;
+			scale: 0 1;
+		}
+	}
+	.rocket {
+		position: absolute;
+		left: 0;
+		bottom: -6px;
+		width: 1.2rem;
+		height: auto;
+		opacity: 0;
+	}
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: scroll()) {
 			.progress-bar::before {
