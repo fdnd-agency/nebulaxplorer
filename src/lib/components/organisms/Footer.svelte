@@ -195,4 +195,13 @@
         font-size: 1rem;
         max-width: none;
     }
+    @media (prefers-color-scheme: light) {
+        .white-logo-sron,
+        .social-icons img {
+            filter: brightness(0);
+        }
+        .logosron {
+            filter: invert(1) hue-rotate(180deg);
+        }
+    }
 </style>
