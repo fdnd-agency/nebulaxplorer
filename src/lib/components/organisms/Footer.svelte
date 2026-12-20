@@ -97,7 +97,6 @@
 
 <style>
     .footer-top {
-        margin: var(--spacing-lg) var(--spacing-xl);
         margin: var(--spacing-lg) var(--spacing-md);
         --location-text: light-dark(
             var(--color-brand-darkest),
@@ -136,7 +135,6 @@
     }
 
     .footer-nav {
-        margin: var(--spacing-lg) var(--spacing-xl);
         margin: var(--spacing-lg) var(--spacing-md);
         --nav-text: light-dark(
             var(--color-brand-darkest),
