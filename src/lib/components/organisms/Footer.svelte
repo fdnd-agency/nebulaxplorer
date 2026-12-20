@@ -98,8 +98,12 @@
 <style>
     .footer-top {
         margin: var(--spacing-lg) var(--spacing-xl);
-        color: var(--color-neutral-lightest);
-
+        margin: var(--spacing-lg) var(--spacing-md);
+        --location-text: light-dark(
+            var(--color-brand-darkest),
+            var(--color-neutral-lightest)
+        );
+        color: var(--location-text);
         @media (width > 850px) {
             display: grid;
             grid-template-columns: 1fr auto auto auto;
@@ -133,9 +137,13 @@
 
     .footer-nav {
         margin: var(--spacing-lg) var(--spacing-xl);
-        color: var(--color-neutral-lightest);
+        margin: var(--spacing-lg) var(--spacing-md);
+        --nav-text: light-dark(
+            var(--color-brand-darkest),
+            var(--color-neutral-lightest)
+        );
+        color: var(--nav-text);
         text-transform: uppercase;
-        
         border-top: 3px solid;
         border-top-color: var(--color-accent-mid);
         padding-top: var(--spacing-lg);
@@ -167,7 +175,7 @@
             align-items: center;
             column-gap: var(--spacing-lg);
             margin: var(--spacing-lg) var(--spacing-xl);
-            color: var(--color-neutral-lightest);
+            color: var( --nav-text);
             text-transform: uppercase;
         }
     }
