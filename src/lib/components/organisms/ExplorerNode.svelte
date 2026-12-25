@@ -123,7 +123,12 @@
 			></span>{/each}
 	{/if}
 	{#if disclosure}
-		<details class="explorer-disclosure" open={item.openWithoutScript}>
+		<!-- Branches of the same item share a name, so one is open at a time -->
+		<details
+			class="explorer-disclosure"
+			name="{parentId}-branches"
+			open={item.openWithoutScript}
+		>
 			<summary class="explorer-disclosure-summary"
 				><svelte:element
 					this={headingLevel}
