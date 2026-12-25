@@ -50,7 +50,11 @@ export function createScene(
         vec2 uv = vec2(0.5 + longitude / 1.1, 0.5 + latitude / 0.65);
         uv += vec2(sin(skyTime * 0.007), cos(skyTime * 0.005)) * 0.003;
         vec4 texel = texture2D(skyMap, uv);
+        // The sky is a flat image, not a panorama: it fades to the dark
+        // background behind the satellite and towards straight up or down,
+        // where every column of the image would meet in one point
         float fade = 1.0 - smoothstep(2.7, 3.1415927, abs(longitude));
+        fade *= 1.0 - smoothstep(0.7, 1.25, abs(latitude));
         gl_FragColor = vec4(texel.rgb * 0.22 * fade, 1.0);
         #include <colorspace_fragment>
       }
