@@ -1,5 +1,5 @@
 // Image imports
-import heroFallback from '$lib/assets/images/hero-background-01.jpg'
+import heroFallback from '$lib/assets/images/hero-background-01.jpg?enhanced&w=1200;800;400'
 
 // Pages
 export const pages = [

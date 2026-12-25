@@ -5,7 +5,10 @@
 <footer class="explorer-credits">
 	<p>
 		<span>{text('missionCredit')}</span>
-		<img src="/media/sron-logo.png" width="66" height="16" alt="SRON" />
+		<enhanced:img
+			src="$lib/assets/logos/sron-logo-credits.png?w=132;66"
+			alt="SRON"
+		/>
 	</p>
 </footer>
 
