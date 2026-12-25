@@ -6,20 +6,41 @@ import { pick, restoreLanguage, text } from './language.svelte.js'
 import { getExplorerPage } from '../utils/explorerPage.js'
 import { readLayoutMode } from '../utils/layoutMode.js'
 
+// Where a selection can come from that folds the phone sheet back
 const selectionSources = new Set(['list', 'marker', 'canvas'])
 
-function readHash() {
-	try {
-		return decodeURIComponent(window.location.hash.slice(1))
-	} catch {
-		return ''
-	}
-}
-
+// The explorer's state and everything that changes it: the selected item,
+// the address bar (#item), focus, the phone sheet and full screen. The 3D
+// view follows this state (viewerController.js).
 export function createExplorer(content) {
 	const items = readExplorerItems(content)
 	const tree = createExplorerTree(items)
 	const state = createViewerState(tree.rootId)
+
+	return {
+		content,
+		tree,
+		state,
+		isMobile,
+		isDocked,
+		isVisible,
+		getTitle,
+		getFullTitle,
+		getPath,
+		focusItem,
+		navigate,
+		toggleSelectedItem,
+		setPreview,
+		setSheetState,
+		setExplorerHidden,
+		toggleFullscreen,
+		handleKeydown,
+		handlePopstate,
+		initialize,
+		enhance,
+		showFallback,
+		connect,
+	}
 
 	function isMobile() {
 		return state.layoutMode === 'sheet'
@@ -56,7 +77,9 @@ export function createExplorer(content) {
 	function getHashId() {
 		const hash = readHash()
 		const id = tree.resolve(hash)
+
 		if (id && id !== hash) history.replaceState(history.state, '', `#${id}`)
+
 		return id ?? ''
 	}
 
@@ -66,16 +89,19 @@ export function createExplorer(content) {
 
 	async function focusItem(id) {
 		await tick()
-		if (id === tree.rootId) {
-			const title = document.querySelector('.explorer-title .heading')
-			title.tabIndex = -1
-			title.focus({ preventScroll: true })
-			return
-		}
-		document
-			.getElementById(id)
-			?.querySelector(':scope > .explorer-node-heading a')
-			?.focus({ preventScroll: true })
+		if (id === tree.rootId) focusTitle()
+		else
+			document
+				.getElementById(id)
+				?.querySelector(':scope > .explorer-node-heading a')
+				?.focus({ preventScroll: true })
+	}
+
+	function focusTitle() {
+		const title = document.querySelector('.explorer-title .heading')
+
+		title.tabIndex = -1
+		title.focus({ preventScroll: true })
 	}
 
 	function requestScroll(id, smooth = true) {
@@ -86,8 +112,11 @@ export function createExplorer(content) {
 		}
 	}
 
+	// Screen readers hear the selection: "02, Sun Sensor, selected". The
+	// message is emptied first, so the same message is read again.
 	function announce(id) {
 		const parts = [tree.getNumber(id), getFullTitle(id), text('selected')]
+
 		state.announcement = ''
 		setTimeout(() => {
 			state.announcement = parts.filter(Boolean).join(', ')
@@ -103,16 +132,19 @@ export function createExplorer(content) {
 	// so the part itself is in view
 	function revealSelection(id, source, keyboard) {
 		if (!isMobile() || !selectionSources.has(source) || keyboard) return
+
 		if (tree.getChildren(id).length === 0) setSheetState(SHEET_STATES.PEEK)
 	}
 
+	// Selects an item (from the list, a marker, the model, the breadcrumb or
+	// Back and Forward)
 	function navigate(
 		id,
 		{ source = 'list', push = true, focus = false, keyboard = false } = {},
 	) {
 		const nextId = tree.resolve(id) ?? tree.rootId
-		const previousId = state.selectedId
-		const changed = nextId !== previousId
+		const changed = nextId !== state.selectedId
+
 		if (push && changed) history.pushState(null, '', `#${nextId}`)
 		if (changed) state.breadcrumbExpanded = false
 		state.selectedId = nextId
@@ -134,10 +166,13 @@ export function createExplorer(content) {
 		if (state.previewId !== id) state.previewId = id
 	}
 
+	// Esc goes one level up in the explorer, or folds the phone sheet back
 	function handleKeydown(event) {
-		if (event.key !== 'Escape' || !state.enhanced) return
 		const parent = tree.getParent(state.selectedId)
 		const explorer = document.getElementById('explorer')
+
+		if (event.key !== 'Escape' || !state.enhanced) return
+
 		if (parent && explorer?.contains(document.activeElement)) {
 			event.preventDefault()
 			navigate(parent.id, {
@@ -145,14 +180,13 @@ export function createExplorer(content) {
 				focus: true,
 				keyboard: true,
 			})
-			return
-		}
-		if (isMobile() && state.sheetState === SHEET_STATES.EXPANDED)
+		} else if (isMobile() && state.sheetState === SHEET_STATES.EXPANDED)
 			setSheetState(SHEET_STATES.PEEK)
 	}
 
 	function handlePopstate() {
 		if (!state.enhanced) return
+
 		navigate(getHashId(), { source: 'history', push: false })
 		showViewer()
 	}
@@ -170,15 +204,19 @@ export function createExplorer(content) {
 	}
 
 	function initialize(layoutMode) {
-		state.layoutMode = layoutMode
 		const initialId = getHashId() || tree.rootId
+
+		state.layoutMode = layoutMode
 		state.selectedId = initialId
 		requestScroll(initialId, false)
 	}
 
+	// The 3D view is running: the page switches from the version without
+	// JavaScript to the viewer layout
 	function enhance() {
 		const page = getExplorerPage()
 		const layoutMode = readLayoutMode()
+
 		initialize(layoutMode)
 		state.enhanced = true
 		page.dataset.layout = layoutMode
@@ -203,16 +241,11 @@ export function createExplorer(content) {
 				.catch(() => {})
 	}
 
+	// Starts listening to the page; returns the function that stops it
 	function connect() {
 		const page = getExplorerPage()
 		const coarsePointer = window.matchMedia('(pointer: coarse)')
-		const updatePointer = () => {
-			state.coarsePointer = coarsePointer.matches
-		}
-		const updateFullscreen = () => {
-			state.fullscreen = document.fullscreenElement === page
-			if (!state.fullscreen) state.explorerHidden = false
-		}
+
 		// Not on iPhones: Safari only shows video full screen there
 		state.fullscreenAvailable = Boolean(document.fullscreenEnabled)
 		page.classList.add('js')
@@ -223,8 +256,21 @@ export function createExplorer(content) {
 		document.addEventListener('fullscreenchange', updateFullscreen)
 		document.addEventListener('keydown', handleKeydown)
 		window.addEventListener('popstate', handlePopstate)
+
 		// The explorer is one page of the site: stop listening when it closes
-		return () => {
+		return disconnect
+
+		function updatePointer() {
+			state.coarsePointer = coarsePointer.matches
+		}
+
+		// Leaving full screen shows the explorer again
+		function updateFullscreen() {
+			state.fullscreen = document.fullscreenElement === page
+			if (!state.fullscreen) state.explorerHidden = false
+		}
+
+		function disconnect() {
 			coarsePointer.removeEventListener('change', updatePointer)
 			document.removeEventListener('fullscreenchange', updateFullscreen)
 			if (document.fullscreenElement === page) document.exitFullscreen()
@@ -232,29 +278,12 @@ export function createExplorer(content) {
 			window.removeEventListener('popstate', handlePopstate)
 		}
 	}
+}
 
-	return {
-		content,
-		tree,
-		state,
-		isMobile,
-		isDocked,
-		isVisible,
-		getTitle,
-		getFullTitle,
-		getPath,
-		focusItem,
-		navigate,
-		toggleSelectedItem,
-		setPreview,
-		setSheetState,
-		setExplorerHidden,
-		toggleFullscreen,
-		handleKeydown,
-		handlePopstate,
-		initialize,
-		enhance,
-		showFallback,
-		connect,
+function readHash() {
+	try {
+		return decodeURIComponent(window.location.hash.slice(1))
+	} catch {
+		return ''
 	}
 }

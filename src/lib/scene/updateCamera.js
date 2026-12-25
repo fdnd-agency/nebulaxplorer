@@ -1,5 +1,6 @@
 import TWEEN from 'three/examples/jsm/libs/tween.module.js'
 import * as THREE from 'three'
+import { getFitDistance } from './camera.js'
 
 let cameraTween
 
@@ -12,57 +13,13 @@ export function isCameraMoving() {
 	return Boolean(cameraTween?.isPlaying())
 }
 
-function startOrbitTween(
-	controls,
-	camera,
-	endTarget,
-	endDirection,
-	endDistance,
-	duration,
-) {
-	const startTarget = controls.target.clone()
-	const startDirection = camera.position.clone().sub(startTarget).normalize()
-	const startDistance = camera.position.distanceTo(startTarget)
-	const orbitRotation = new THREE.Quaternion().setFromUnitVectors(
-		startDirection,
-		endDirection,
-	)
-	const orbitQuaternion = new THREE.Quaternion()
-	const orbitDirection = new THREE.Vector3()
-	const target = new THREE.Vector3()
-
-	if (duration === 0) {
-		camera.position
-			.copy(endTarget)
-			.addScaledVector(endDirection, endDistance)
-		controls.target.copy(endTarget)
-		controls.update()
-		return
-	}
-
-	cameraTween = new TWEEN.Tween({ progress: 0 })
-		.to({ progress: 1 }, duration)
-		.easing(TWEEN.Easing.Cubic.InOut)
-		.onUpdate(({ progress }) => {
-			target.lerpVectors(startTarget, endTarget, progress)
-			orbitQuaternion.identity().slerp(orbitRotation, progress)
-			orbitDirection.copy(startDirection).applyQuaternion(orbitQuaternion)
-			camera.position
-				.copy(target)
-				.addScaledVector(
-					orbitDirection,
-					THREE.MathUtils.lerp(startDistance, endDistance, progress),
-				)
-			controls.target.copy(target)
-			controls.update()
-		})
-		.onComplete(() => {
-			cameraTween = undefined
-		})
-		.start()
-}
-
+// Flies the camera to a framing of a whole model (getModelFraming). During
+// the flight the camera's limits are wide enough for where it starts and
+// where it ends; at the end they become the framing's own limits.
 export function moveCamera(controls, camera, framing, duration = 1000) {
+	const direction = framing.position.clone().sub(framing.target)
+	const distance = direction.length()
+
 	stopCameraTween()
 	camera.up.set(0, 1, 0)
 	camera.near = Math.min(camera.near, framing.near)
@@ -70,29 +27,13 @@ export function moveCamera(controls, camera, framing, duration = 1000) {
 	camera.updateProjectionMatrix()
 	controls.minDistance = Math.min(controls.minDistance, framing.minDistance)
 	controls.maxDistance = Math.max(controls.maxDistance, framing.maxDistance)
-	const direction = framing.position.clone().sub(framing.target)
-	const distance = direction.length()
-	startOrbitTween(
+	flyCamera(
 		controls,
 		camera,
-		framing.target,
-		direction.normalize(),
-		distance,
+		{ target: framing.target, direction: direction.normalize(), distance },
 		duration,
+		() => settleCamera(controls, camera, framing),
 	)
-	const settle = () => {
-		camera.near = framing.near
-		camera.far = framing.far
-		camera.updateProjectionMatrix()
-		controls.minDistance = framing.minDistance
-		controls.maxDistance = framing.maxDistance
-	}
-	if (cameraTween)
-		cameraTween.onComplete(() => {
-			cameraTween = undefined
-			settle()
-		})
-	else settle()
 }
 
 // Flies the camera to a selected component. The distance is a mix of the
@@ -107,9 +48,33 @@ export function updateCamera(
 	duration = 1100,
 	{ aspect = camera.aspect } = {},
 ) {
+	const maximumDistance = focus.satelliteRadius * 2.75
+	const distance = focus.detailView
+		? getCloseUpDistance(camera, focus, aspect)
+		: getComponentDistance(controls, camera, focus, aspect)
+
 	stopCameraTween()
 	camera.up.set(0, 1, 0)
+	if (focus.detailView) {
+		controls.minDistance = distance * 0.65
+		controls.maxDistance = maximumDistance
+	} else {
+		controls.minDistance = focus.satelliteRadius * 0.75
+		controls.maxDistance = Math.max(controls.maxDistance, distance * 1.25)
+	}
+	flyCamera(
+		controls,
+		camera,
+		{
+			target: focus.componentCenter,
+			direction: focus.direction,
+			distance,
+		},
+		duration,
+	)
+}
 
+function getComponentDistance(controls, camera, focus, aspect) {
 	const currentDistance = camera.position.distanceTo(controls.target)
 	const minimumDistance = Math.max(
 		focus.satelliteRadius * 1.2,
@@ -121,31 +86,78 @@ export function updateCamera(
 		minimumDistance,
 		maximumDistance,
 	)
-	let distance = THREE.MathUtils.clamp(
+	const distance = THREE.MathUtils.clamp(
 		THREE.MathUtils.lerp(currentDistance, componentDistance, 0.35),
 		minimumDistance,
 		maximumDistance,
 	)
-	const verticalFov = THREE.MathUtils.degToRad(camera.fov)
-	const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect)
-	const limitingFov = Math.min(verticalFov, horizontalFov)
-	const fitDistance =
-		(focus.componentRadius / Math.sin(limitingFov / 2)) * 1.15
-	distance = Math.max(distance, fitDistance)
-	controls.maxDistance = Math.max(controls.maxDistance, distance * 1.25)
-	if (focus.detailView) {
-		distance = (focus.componentRadius / Math.sin(limitingFov / 2)) * 2.5
-		controls.minDistance = distance * 0.65
-		controls.maxDistance = maximumDistance
-	} else {
-		controls.minDistance = focus.satelliteRadius * 0.75
-	}
-	startOrbitTween(
-		controls,
-		camera,
-		focus.componentCenter,
-		focus.direction,
+
+	return Math.max(
 		distance,
-		duration,
+		getFitDistance(camera, focus.componentRadius, aspect) * 1.15,
 	)
+}
+
+function getCloseUpDistance(camera, focus, aspect) {
+	return getFitDistance(camera, focus.componentRadius, aspect) * 2.5
+}
+
+// The camera circles around to the new side while it moves to the new target
+// and distance, instead of flying straight through the model
+function flyCamera(controls, camera, end, duration, onComplete = () => {}) {
+	if (duration === 0) {
+		placeCamera(controls, camera, end.target, end.direction, end.distance)
+		onComplete()
+		return
+	}
+
+	cameraTween = createOrbitTween(controls, camera, end, duration)
+		.onComplete(() => {
+			cameraTween = undefined
+			onComplete()
+		})
+		.start()
+}
+
+function createOrbitTween(controls, camera, end, duration) {
+	const startTarget = controls.target.clone()
+	const startDirection = camera.position.clone().sub(startTarget).normalize()
+	const startDistance = camera.position.distanceTo(startTarget)
+	const orbitRotation = new THREE.Quaternion().setFromUnitVectors(
+		startDirection,
+		end.direction,
+	)
+	const orbitQuaternion = new THREE.Quaternion()
+	const direction = new THREE.Vector3()
+	const target = new THREE.Vector3()
+
+	return new TWEEN.Tween({ progress: 0 })
+		.to({ progress: 1 }, duration)
+		.easing(TWEEN.Easing.Cubic.InOut)
+		.onUpdate(({ progress }) => {
+			target.lerpVectors(startTarget, end.target, progress)
+			orbitQuaternion.identity().slerp(orbitRotation, progress)
+			direction.copy(startDirection).applyQuaternion(orbitQuaternion)
+			placeCamera(
+				controls,
+				camera,
+				target,
+				direction,
+				THREE.MathUtils.lerp(startDistance, end.distance, progress),
+			)
+		})
+}
+
+function placeCamera(controls, camera, target, direction, distance) {
+	camera.position.copy(target).addScaledVector(direction, distance)
+	controls.target.copy(target)
+	controls.update()
+}
+
+function settleCamera(controls, camera, framing) {
+	camera.near = framing.near
+	camera.far = framing.far
+	camera.updateProjectionMatrix()
+	controls.minDistance = framing.minDistance
+	controls.maxDistance = framing.maxDistance
 }

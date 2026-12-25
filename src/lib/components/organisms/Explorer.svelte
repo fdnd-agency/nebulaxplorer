@@ -5,6 +5,7 @@
 	import { ArrowIcon } from '$lib/assets/icons'
 	import { SHEET_STATES } from '$lib/state/viewerState.svelte.js'
 	import { pick, pickFor, text } from '$lib/state/language.svelte.js'
+	import { prefersReducedMotion } from '$lib/utils/preferences.js'
 
 	let { explorer } = $props()
 
@@ -27,10 +28,7 @@
 
 	function scrollToNode(id, smooth) {
 		clearTimeout(scrollTimeout)
-		const reduceMotion = window.matchMedia(
-			'(prefers-reduced-motion: reduce)',
-		).matches
-		const animate = smooth && !reduceMotion
+		const animate = smooth && !prefersReducedMotion()
 		const behavior = animate ? 'smooth' : 'auto'
 		const scroll = () => {
 			const link =

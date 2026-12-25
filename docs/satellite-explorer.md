@@ -176,10 +176,25 @@ No 3D model is downloaded. More in [`responsive-design.md`](responsive-design.md
 | Highlight of the selection | `src/lib/scene/objects/SelectionHighlight.js` |
 | Performance (draw calls, simplified meshes, quality steps) | `src/lib/scene/objects/CadInstances.js`, `objects/MotionDetail.js`, `renderQuality.js` |
 | The link between page and 3D scene | `src/lib/scene/viewerController.js` |
+| Shared helpers of the 3D code | `src/lib/scene/cadNames.js` (CAD names), `bounds.js` (sizes of models), `objectTree.js` (parents, visibility), `geometry.js`, `materials.js`, `modelLoader.js` |
+| Visitor settings (reduced motion, data saver) and small helpers | `src/lib/utils/preferences.js`, `src/lib/utils/getOrCreate.js` |
 | Components | `src/lib/components/{atoms,molecules,organisms}/`, exported from each folder's `index.js` |
 | Styling | each component's own `<style>`; shared tokens, states and markers in `src/lib/styles/satellite-explorer.css` |
 | Models | `src/lib/assets/models/` (`satellite/`, `instrument/` and `cad/` are loaded; `source/` is the input for the conversion) |
 | Images | `static/media/` |
+
+## How the JavaScript is written
+
+The JavaScript follows the [FDND conventions](https://docs.fdnd.nl/conventies.html#preferred-coding-style):
+
+- **Order in every function:** first the variables, then the code, then the function declarations. A function that makes something (`createExplorer`, `createViewerController`) returns its object before its own functions, which works because function declarations are hoisted.
+- **One job per function (SRP):** a long function is split into small functions with a name that says what they do, like `createSkyMaterial` or `getSunSensorFocus`.
+- **No repeated code (DRY):** code that more files need lives in one helper (see the table above), for example `getObjectPath` for CAD names and `prefersReducedMotion` for the motion setting.
+- **Constants at the top of the file:** numbers with a meaning get a name (`orbitResumeDelay`, `largestMergedGroup`), and shader code is a constant ending in `_SHADER`.
+- **One thing per line:** no `a = b = c` and no `i++` inside an expression.
+- Formatting is the team's Prettier config (tabs, single quotes, no semicolons).
+
+`npm run verify:satellite` checks the models, the component mapping and the camera after a change.
 
 ## Known problems and open tasks
 
