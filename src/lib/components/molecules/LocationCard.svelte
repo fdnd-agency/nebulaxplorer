@@ -60,14 +60,19 @@
 	address {
 		margin: 0.75rem var(--spacing-md);
 		font-style: normal;
-		color: var(--color-neutral-lightest);
-
+		/* color: var(--color-neutral-lightest); */
+		--location-text: light-dark(
+            var(--color-brand-darkest),
+            var(--color-neutral-lightest)
+        );
+		color: var(--location-text);
 		a {
 			text-decoration: none;
 		}
 
 		@container (width > 30ch) {
 			display: flex;
+			color: var(--color-neutral-lightest);
 			justify-content: center;
 			text-align: center;
 			font-size: var(--font-size-body-md);
