@@ -1,5 +1,15 @@
 <script>
-	import { CardSection } from '$lib/components/organisms'
+	import {
+		CardSection,
+		FactShowcase,
+		FeaturedHalf,
+		TilesSection,
+		WheelSection,
+	} from '$lib/components/organisms'
+	import { Paragraph, TextAccent, TextQuote } from '$lib/components/atoms'
+	import { coreValues } from '$lib/data/coreValues'
+	import { pillars } from '$lib/data/pillars'
+	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
 
 	import DefineIcon from '$lib/assets/icons/define-icon.png?enhanced'
 	import DesignIcon from '$lib/assets/icons/design-icon.png?enhanced'
@@ -66,14 +76,6 @@
 			focus: `Transforming space-based observations into knowledge, insight, and scientific discovery.`,
 		},
 	]
-	import { Paragraph } from '$lib/components/atoms'
-	import { FeaturedHalf } from '$lib/components/organisms'
-	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
-	import { WheelSection } from '$lib/components/organisms'
-	import { coreValues } from '$lib/data/coreValues'
-	import { FactShowcase } from '$lib/components/organisms'
-	import xrayReverberation from '$lib/assets/images/x-ray-reverberation.jpg?enhanced'
-
 	const keyFacts = [
 		{ term: 'What is it?', description: 'Scientific X-ray observatory' },
 		{
@@ -101,9 +103,6 @@
 				'Scientific observation, and discoveries on the hot Universe. A new generation of scientists, engineers and technicians',
 		},
 	]
-	import { TilesSection } from '$lib/components/organisms'
-	import { Paragraph, TextAccent, TextQuote } from '$lib/components/atoms'
-	import { pillars } from '$lib/data/pillars'
 </script>
 
 <svelte:head>
